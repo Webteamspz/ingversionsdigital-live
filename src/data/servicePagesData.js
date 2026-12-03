@@ -1148,4 +1148,202 @@ export default {
       ],
     },
   },
+  "ada-compliance": {
+    eyebrow: "Accessibility",
+    title: "ADA Compliance for Shopify Stores",
+    h1: "ADA & WCAG 2.2 Accessibility Fixes for Shopify",
+    keywords: [
+      "WCAG 2.2 AA",
+      "ADA website accessibility",
+      "Shopify accessibility",
+      "Screen reader testing",
+      "Keyboard navigation",
+      "Colour contrast",
+      "Alt text",
+    ],
+    intro:
+      "Accessibility problems block real shoppers from buying and expose your store to complaints. We audit your Shopify store against WCAG 2.2 Level AA, fix the issues in your theme code, and re-test, so more people can browse, add to cart and check out.",
+    seoKeywords: [
+      "ADA compliance Shopify",
+      "Shopify accessibility audit",
+      "WCAG 2.2 audit",
+      "ADA website compliance services",
+      "ecommerce accessibility",
+      "website accessibility agency India",
+      "accessibility remediation",
+    ],
+    seoTitle: "ADA Compliance & WCAG 2.2 Fixes for Shopify | Ingversions",
+    seoDescription:
+      "Shopify accessibility audit and fixes for WCAG 2.2 AA: automated and manual testing, screen reader checks, theme code fixes and a re-test report.",
+    flow: "qa",
+    assure: ["Free 30-minute call", "Free Chrome extension", "No long contract"],
+    cta: { label: "Book A Free Accessibility Call", href: CALENDLY },
+    includedHeading: "What our accessibility service covers",
+    included: [
+      {
+        title: "Automated WCAG scan",
+        desc: "Every key template (home, collection, product, cart and checkout steps you control) scanned against WCAG 2.2 Level A and AA rules with our ADA Lens checker.",
+      },
+      {
+        title: "Manual expert review",
+        desc: "Keyboard-only navigation, focus order, screen reader checks (NVDA and VoiceOver), zoom to 200% and mobile gestures, which automated tools can't judge.",
+      },
+      {
+        title: "Prioritised issue report",
+        desc: "Each issue listed with the WCAG criterion it fails, where it happens, how serious it is for shoppers, and the fix.",
+      },
+      {
+        title: "Theme code fixes",
+        desc: "We fix the issues in your Shopify Liquid theme: labels, alt text, contrast, headings, focus states, modals, menus and product option pickers.",
+      },
+      {
+        title: "Re-test and sign-off",
+        desc: "Every fix re-tested on real devices and browsers, with a before-and-after report you can keep on file.",
+      },
+      {
+        title: "Ongoing monitoring",
+        desc: "Optional monthly re-scans so new apps, sections and content don't bring issues back.",
+      },
+    ],
+    faqHeading: "ADA Compliance FAQs",
+    faq: [
+      {
+        q: "Does the ADA apply to Shopify stores?",
+        a: "In the US, courts and the Department of Justice have treated many business websites as places that must be accessible to people with disabilities, and WCAG Level AA is the standard most often used to measure that. We're not lawyers and can't give legal advice, but meeting WCAG 2.2 AA is the practical way to lower your risk and serve more shoppers.",
+      },
+      {
+        q: "What is WCAG 2.2 Level AA?",
+        a: "The Web Content Accessibility Guidelines are the international standard for accessible websites. Level AA covers things like readable colour contrast, full keyboard use, clear form labels, text alternatives for images and content that works with screen readers.",
+      },
+      {
+        q: "Will an accessibility overlay or widget make my store compliant?",
+        a: "No. Overlays sit on top of the page and don't fix the underlying code, and many disability advocates find they make sites harder to use. We fix the theme itself.",
+      },
+      {
+        q: "Can you guarantee full ADA compliance?",
+        a: "No one can honestly certify a site as legally compliant. What we deliver is a store that meets WCAG 2.2 AA on the pages we test, with a report that documents the work.",
+      },
+      {
+        q: "Does accessibility help conversion rate?",
+        a: "Usually, yes. Clearer labels, better contrast, larger tap targets and working keyboard flows make the store easier for every shopper, not only those using assistive technology.",
+      },
+      {
+        q: "Is ADA Lens really free?",
+        a: "Yes. The extension and every check in it are free, with no account and no limit on scans. The optional AI features use your own AI key, and several providers (Google Gemini, Groq, OpenRouter, Mistral) have free tiers.",
+      },
+      {
+        q: "Do I need an AI key to use ADA Lens?",
+        a: "No. Every check, score, report and copy-paste fix prompt works without one. An AI key adds an AI review of what to fix first, AI checks on alt text, link text, headings, labels and captions, and AI-written fixes for individual issues.",
+      },
+      {
+        q: "Can I check my store myself first?",
+        a: "Yes. Our free ADA Lens Chrome extension (see above) scans any page against WCAG 2.2 AA and suggests a fix for each issue it finds.",
+      },
+    ],
+    related: {
+      heading: "Start with a free check",
+      links: [
+        { label: "ADA Lens privacy policy", href: "/ada-compliance/privacy" },
+        { label: "Quality assurance for Shopify releases", href: "/quality-assurance" },
+        { label: "Shopify development", href: "/shopify-development" },
+        { label: "Free QA checklist (PDF)", href: "/free-qa-checklist" },
+      ],
+    },
+  },
+  "cro-audit": {
+    eyebrow: "CRO Audit",
+    title: "Shopify CRO Audit",
+    h1: "Shopify CRO Audit: Find Where Your Store Loses Sales",
+    keywords: [
+      "Conversion audit",
+      "Funnel analysis",
+      "Heatmaps",
+      "Session recordings",
+      "UX review",
+      "Test roadmap",
+      "GA4",
+    ],
+    intro:
+      "Before you test or redesign anything, find out exactly where shoppers drop off and why. Our CRO audit reviews your analytics, funnel, pages and speed, then hands you a prioritised list of fixes and A/B test ideas ranked by expected revenue impact.",
+    seoKeywords: [
+      "Shopify CRO audit",
+      "conversion rate audit",
+      "ecommerce CRO audit",
+      "Shopify conversion audit",
+      "website conversion audit",
+      "CRO audit agency",
+      "CRO audit India",
+    ],
+    seoTitle: "Shopify CRO Audit | Conversion Rate Audit by Ingversions",
+    seoDescription:
+      "Shopify CRO audit that finds where your store loses sales: GA4 funnel analysis, heatmaps, recordings, UX and speed review, and a prioritised test roadmap.",
+    flow: "ab-testing",
+    assure: ["Free 30-minute call", "Free Chrome extension", "No long contract"],
+    cta: { label: "Book Your CRO Audit Call", href: CALENDLY },
+    includedHeading: "What the CRO audit includes",
+    included: [
+      {
+        title: "Analytics and tracking check",
+        desc: "We confirm GA4, your testing tool and key events are tracking correctly, so every finding rests on numbers you can trust.",
+      },
+      {
+        title: "Funnel drop-off analysis",
+        desc: "Home to collection, product, cart and checkout, split by device and traffic source, to find the steps that lose the most buyers.",
+      },
+      {
+        title: "Heatmaps and recordings",
+        desc: "Clarity or Hotjar data reviewed to see where shoppers hesitate, rage-click or leave.",
+      },
+      {
+        title: "Page-by-page UX review",
+        desc: "Product pages, collections, cart, navigation and mobile layouts reviewed against proven ecommerce best practice.",
+      },
+      {
+        title: "Speed and accessibility",
+        desc: "Core Web Vitals and a WCAG 2.2 scan, because slow or hard-to-use pages lose sales before shoppers ever see your offer.",
+      },
+      {
+        title: "Prioritised test roadmap",
+        desc: "Every finding turned into a fix or an A/B test idea, scored by expected impact and effort, with a Loom walkthrough of the results.",
+      },
+    ],
+    faqHeading: "CRO Audit FAQs",
+    faq: [
+      {
+        q: "What is a CRO audit?",
+        a: "A conversion rate optimization audit is a structured review of your store's data and pages to find what stops visitors from buying. The output is a prioritised list of fixes and A/B test ideas, not a vague list of opinions.",
+      },
+      {
+        q: "What do I get at the end?",
+        a: "A written report with every finding, screenshots and the evidence behind it, a prioritised roadmap of fixes and tests, and a recorded walkthrough of the results.",
+      },
+      {
+        q: "What access do you need?",
+        a: "Read access to GA4 and Shopify analytics, your heatmap or recording tool if you have one, and your testing tool. We don't need to change anything on your store to run the audit.",
+      },
+      {
+        q: "How long does an audit take?",
+        a: "We agree the timeline when we scope your store. It depends on the number of templates, markets and how much data is available.",
+      },
+      {
+        q: "Can you build the tests and fixes afterwards?",
+        a: "Yes. We can design, build and QA the tests from the roadmap, or hand the roadmap to your own team.",
+      },
+      {
+        q: "How is this different from a free automated scan?",
+        a: "Automated tools spot technical issues. An audit combines your real customer data with a human review of each step, so the recommendations are specific to your store and your shoppers.",
+      },
+    ],
+    related: {
+      heading: "Tools and results",
+      links: [
+        { label: "Shopify CRO case studies", href: "/case-studies" },
+        { label: "Free A/B test calculator", href: "/ab-test-calculator" },
+        { label: "CRO revenue calculator", href: "/cro-revenue-calculator" },
+        { label: "Shopify CRO agency", href: "/shopify-cro-agency" },
+        { label: "ADA compliance for Shopify", href: "/ada-compliance" },
+        { label: "ADA Lens privacy policy", href: "/cro-audit/privacy" },
+      ],
+    },
+  },
 };

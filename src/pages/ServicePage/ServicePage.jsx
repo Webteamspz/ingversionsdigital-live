@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Puzzle } from "lucide-react";
 import Layout from "../../layouts/Layout";
 import SEO from "../../components/SEO/SEO";
 import ProcessFlow from "../../components/ProcessFlow/ProcessFlow";
@@ -10,6 +10,7 @@ import seo from "../../data/seoData";
 import siteData from "../../data/siteData";
 import { brandPlans, devPlans } from "../../data/pricingData";
 import pages, { servicePageCopy as copy } from "../../data/servicePagesData";
+import extensions, { extensionCopy } from "../../data/extensionsData";
 import WasPrice from "../../components/WasPrice/WasPrice";
 import useOccasion from "../../hooks/useOccasion";
 import { planPrice } from "../../utils/occasions";
@@ -62,10 +63,13 @@ const ServicePage = ({ slug }) => {
   const page = pages[slug];
   const visual = VISUALS[page.flow];
   const occasion = useOccasion();
-  const plans = pricingItems(page.pricing).map((item) => ({
-    ...item,
-    ...planPrice(item, occasion),
-  }));
+  const ext = extensions[slug];
+  const plans = page.pricing
+    ? pricingItems(page.pricing).map((item) => ({
+        ...item,
+        ...planPrice(item, occasion),
+      }))
+    : [];
   const hasExplore = page.related || page.posts?.length;
 
   return (
@@ -89,17 +93,19 @@ const ServicePage = ({ slug }) => {
                     {page.cta.label}
                     <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
                   </SmartLink>
-                  <Link
-                    to={copy.secondaryCta.href}
-                    className={styles.btnGhost}
-                    data-cta={copy.secondaryCta.label}
-                    data-cta-loc={`${page.title} Hero`}
-                  >
-                    {copy.secondaryCta.label}
-                  </Link>
+                  {page.pricing && (
+                    <Link
+                      to={copy.secondaryCta.href}
+                      className={styles.btnGhost}
+                      data-cta={copy.secondaryCta.label}
+                      data-cta-loc={`${page.title} Hero`}
+                    >
+                      {copy.secondaryCta.label}
+                    </Link>
+                  )}
                 </div>
                 <ul className={styles.assure}>
-                  {copy.assure.map((a) => (
+                  {(page.assure ?? copy.assure).map((a) => (
                     <li key={a}>{a}</li>
                   ))}
                 </ul>
@@ -161,75 +167,158 @@ const ServicePage = ({ slug }) => {
             </div>
           </section>
 
-          <ProcessFlow tabIds={[page.flow]} />
-
-          <section className={styles.pricing} aria-labelledby="service-pricing">
-            <div className="container">
-              <div className={styles.head}>
-                <span className={styles.eyebrow}>{copy.pricingEyebrow}</span>
-                <h2 id="service-pricing" className={styles.h2}>
-                  {page.pricingHeading}
-                </h2>
-                {page.pricingSub && <p className={styles.headSub}>{page.pricingSub}</p>}
-              </div>
-              <div className={`${styles.pricingGrid} ${plans.length === 3 ? styles.three : ""}`}>
-                {plans.map((item) => (
-                  <article
-                    key={item.name}
-                    className={`${styles.priceCard} ${item.badge ? styles.featured : ""}`}
-                  >
-                    {item.badge && <span className={styles.badge}>{item.badge}</span>}
-                    <h3 className={styles.priceName}>{item.name}</h3>
-                    <p className={styles.price}>
-                      {item.price}
-                      {item.period && <span className={styles.period}>{item.period}</span>}
-                      {item.originalPrice && <s className={styles.was}>{item.originalPrice}</s>}
-                      <WasPrice
-                        was={item.was}
-                        percent={item.percent}
-                        className={styles.was}
-                        corner
-                      />
-                    </p>
-                    <p className={styles.priceDesc}>{item.desc}</p>
-                    <SmartLink
-                      href={item.cta.href}
-                      className={styles.priceCta}
-                      label={item.cta.label}
-                      loc={`${page.title} Pricing`}
-                    >
-                      {item.cta.label}
-                      <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
-                    </SmartLink>
-                    <ul className={styles.features}>
-                      {item.features.map((f) => (
-                        <li key={f}>
-                          <span className={styles.tick} aria-hidden="true">
-                            <Check size={12} strokeWidth={3.5} />
-                          </span>
-                          {f}
+          {ext && (
+            <section
+              id="extension"
+              className={styles.extension}
+              aria-labelledby="extension-heading"
+            >
+              <div className="container">
+                <div className={styles.head}>
+                  <span className={styles.eyebrow}>{extensionCopy.eyebrow}</span>
+                  <h2 id="extension-heading" className={styles.h2}>
+                    {ext.heading}
+                  </h2>
+                  <p className={styles.headSub}>{ext.sub}</p>
+                </div>
+                {ext.facts && (
+                  <ul className={styles.extFacts}>
+                    {extensionCopy.facts.map((f) => (
+                      <li key={f.value}>
+                        <strong>{f.value}</strong>
+                        <span>{f.label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <ul className={styles.extGrid}>
+                  {ext.features.map((f) => (
+                    <li key={f.title} className={styles.includedCard}>
+                      <h3>{f.title}</h3>
+                      <p>{f.desc}</p>
+                    </li>
+                  ))}
+                </ul>
+                {ext.steps?.length > 0 && (
+                  <>
+                    <h3 className={styles.extStepsHeading}>{extensionCopy.stepsHeading}</h3>
+                    <ol className={styles.extSteps}>
+                      {ext.steps.map((st) => (
+                        <li key={st.title}>
+                          <img
+                            src={st.img}
+                            alt={st.alt}
+                            width="400"
+                            height="800"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <h4>{st.title}</h4>
+                          <p>{st.desc}</p>
                         </li>
                       ))}
-                    </ul>
-                  </article>
-                ))}
+                    </ol>
+                  </>
+                )}
+                <div className={styles.extActions}>
+                  {ext.chromeStoreUrl ? (
+                    <a
+                      href={ext.chromeStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.btnPrimary}
+                      data-cta={ext.install}
+                      data-cta-loc={`${page.title} Extension`}
+                    >
+                      <Puzzle size={18} strokeWidth={2.5} aria-hidden="true" />
+                      {ext.install}
+                    </a>
+                  ) : (
+                    <span className={styles.extSoon}>{extensionCopy.comingSoon}</span>
+                  )}
+                  <Link to={`/${slug}/privacy`} className={styles.textLink}>
+                    {extensionCopy.privacyLink}
+                  </Link>
+                </div>
+                <p className={styles.extNote}>{ext.note}</p>
               </div>
-              <div className={styles.seeAllRow}>
-                <Link
-                  to="/pricing"
-                  className={styles.textLink}
-                  data-cta={copy.seeAllPricing}
-                  data-cta-loc={`${page.title} Pricing`}
-                >
-                  {copy.seeAllPricing}
-                  <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
-                </Link>
+            </section>
+          )}
+
+          <ProcessFlow tabIds={[page.flow]} />
+
+          {plans.length > 0 && (
+            <section className={styles.pricing} aria-labelledby="service-pricing">
+              <div className="container">
+                <div className={styles.head}>
+                  <span className={styles.eyebrow}>{copy.pricingEyebrow}</span>
+                  <h2 id="service-pricing" className={styles.h2}>
+                    {page.pricingHeading}
+                  </h2>
+                  {page.pricingSub && <p className={styles.headSub}>{page.pricingSub}</p>}
+                </div>
+                <div className={`${styles.pricingGrid} ${plans.length === 3 ? styles.three : ""}`}>
+                  {plans.map((item) => (
+                    <article
+                      key={item.name}
+                      className={`${styles.priceCard} ${item.badge ? styles.featured : ""}`}
+                    >
+                      {item.badge && <span className={styles.badge}>{item.badge}</span>}
+                      <h3 className={styles.priceName}>{item.name}</h3>
+                      <p className={styles.price}>
+                        {item.price}
+                        {item.period && <span className={styles.period}>{item.period}</span>}
+                        {item.originalPrice && <s className={styles.was}>{item.originalPrice}</s>}
+                        <WasPrice
+                          was={item.was}
+                          percent={item.percent}
+                          className={styles.was}
+                          corner
+                        />
+                      </p>
+                      <p className={styles.priceDesc}>{item.desc}</p>
+                      <SmartLink
+                        href={item.cta.href}
+                        className={styles.priceCta}
+                        label={item.cta.label}
+                        loc={`${page.title} Pricing`}
+                      >
+                        {item.cta.label}
+                        <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
+                      </SmartLink>
+                      <ul className={styles.features}>
+                        {item.features.map((f) => (
+                          <li key={f}>
+                            <span className={styles.tick} aria-hidden="true">
+                              <Check size={12} strokeWidth={3.5} />
+                            </span>
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+                <div className={styles.seeAllRow}>
+                  <Link
+                    to="/pricing"
+                    className={styles.textLink}
+                    data-cta={copy.seeAllPricing}
+                    data-cta-loc={`${page.title} Pricing`}
+                  >
+                    {copy.seeAllPricing}
+                    <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          )}
 
           {hasExplore && (
-            <section className={styles.explore} aria-labelledby="explore-heading">
+            <section
+              className={`${styles.explore} ${plans.length ? "" : styles.exploreTight}`}
+              aria-labelledby="explore-heading"
+            >
               <div className="container">
                 <div className={styles.head}>
                   <span className={styles.eyebrow}>{copy.exploreEyebrow}</span>
