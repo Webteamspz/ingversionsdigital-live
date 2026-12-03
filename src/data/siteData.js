@@ -1786,7 +1786,6 @@ export default {
           { name: "A/B Test Calculator", href: "/ab-test-calculator" },
           { name: "A/B Test Simulator", href: "/ab-test-simulator" },
           { name: "Free QA Checklist (PDF)", href: "/free-qa-checklist" },
-          { name: "ADA Lens Accessibility Checker", href: "/ada-lens" },
           ...Object.entries(tools).map(([slug, t]) => ({ name: t.name, href: `/${slug}` })),
         ],
       },
@@ -1794,7 +1793,7 @@ export default {
     legal: [
       { name: "Privacy Policy", href: "/privacy-policy" },
       { name: "Terms of Service", href: "/terms-of-service" },
-      { name: "ADA Lens Privacy", href: "/ada-lens/privacy" },
+      { name: "ADA Lens Privacy", href: "/ada-compliance/privacy" },
       { name: "Cookie Settings", action: "cookie-settings" },
     ],
     address: "2599, Shiv Krupa Association, Kansad, Sachin, Surat 394230 India",

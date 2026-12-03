@@ -315,29 +315,26 @@ const seo = {
     path: "/free-qa-checklist",
     breadcrumb: [home, { name: "Free QA Checklist", path: "/free-qa-checklist" }],
   },
-  adaLens: {
-    title: "ADA Lens: Free WCAG 2.2 Accessibility Checker | Ingversions",
-    description:
-      "ADA Lens is a free Chrome extension that checks any web page against WCAG 2.2 Level AA, finds conversion blockers and gives a ready-to-paste fix for each issue. Built for Shopify.",
-    keywords: [
-      "accessibility checker",
-      "WCAG 2.2 checker",
-      "ADA compliance checker",
-      "Shopify accessibility",
-      "Chrome accessibility extension",
-    ],
-    path: "/ada-lens",
-    breadcrumb: [home, { name: "ADA Lens", path: "/ada-lens" }],
-  },
-  adaLensPrivacy: {
+  "ada-compliance/privacy": {
     title: "ADA Lens Privacy Policy | Ingversions Digital",
     description:
-      "How the ADA Lens Chrome extension handles data: scans run in your browser, no account, and optional AI checks send text only to the AI provider you choose.",
-    path: "/ada-lens/privacy",
+      "ADA Lens collects no data. What the extension reads, what it stores in your browser, and how optional AI fixes work.",
+    path: "/ada-compliance/privacy",
     breadcrumb: [
       home,
-      { name: "ADA Lens", path: "/ada-lens" },
-      { name: "Privacy", path: "/ada-lens/privacy" },
+      { name: "ADA Compliance", path: "/ada-compliance" },
+      { name: "Privacy", path: "/ada-compliance/privacy" },
+    ],
+  },
+  "cro-audit/privacy": {
+    title: "ADA Lens Privacy Policy (Conversion Checks) | Ingversions",
+    description:
+      "ADA Lens collects no data. What the extension reads during a conversion scan, what it stores in your browser, and how optional AI fixes work.",
+    path: "/cro-audit/privacy",
+    breadcrumb: [
+      home,
+      { name: "CRO Audit", path: "/cro-audit" },
+      { name: "Privacy", path: "/cro-audit/privacy" },
     ],
   },
   thankYou: {

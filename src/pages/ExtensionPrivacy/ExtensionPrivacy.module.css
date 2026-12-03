@@ -1,0 +1,14 @@
+/* Doubled class names outrank `.legalPage p { margin: 0 }` from Legal.module.css. */
+.updated.updated {
+  margin-top: 12px;
+  font-weight: 700;
+}
+.back.back {
+  margin: 40px 0 96px;
+  font-weight: 700;
+}
+@media (max-width: 767.98px) {
+  .back.back {
+    margin: 32px 0 64px;
+  }
+}

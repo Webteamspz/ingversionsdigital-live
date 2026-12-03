@@ -1176,10 +1176,7 @@ export default {
     seoDescription:
       "Shopify accessibility audit and fixes for WCAG 2.2 AA: automated and manual testing, screen reader checks, theme code fixes and a re-test report.",
     flow: "qa",
-    pricing: "engagement",
-    pricingHeading: "Priced to the size of your store",
-    pricingSub:
-      "Every accessibility project is quoted after a free first scan. Choose how you'd like to work with us.",
+    assure: ["Free 30-minute call", "Free Chrome extension", "No long contract"],
     cta: { label: "Book A Free Accessibility Call", href: CALENDLY },
     includedHeading: "What our accessibility service covers",
     included: [
@@ -1231,14 +1228,22 @@ export default {
         a: "Usually, yes. Clearer labels, better contrast, larger tap targets and working keyboard flows make the store easier for every shopper, not only those using assistive technology.",
       },
       {
+        q: "Is ADA Lens really free?",
+        a: "Yes. The extension and every check in it are free, with no account and no limit on scans. The optional AI features use your own AI key, and several providers (Google Gemini, Groq, OpenRouter, Mistral) have free tiers.",
+      },
+      {
+        q: "Do I need an AI key to use ADA Lens?",
+        a: "No. Every check, score, report and copy-paste fix prompt works without one. An AI key adds an AI review of what to fix first, AI checks on alt text, link text, headings, labels and captions, and AI-written fixes for individual issues.",
+      },
+      {
         q: "Can I check my store myself first?",
-        a: "Yes. Our free ADA Lens Chrome extension scans any page against WCAG 2.2 AA and suggests a fix for each issue it finds.",
+        a: "Yes. Our free ADA Lens Chrome extension (see above) scans any page against WCAG 2.2 AA and suggests a fix for each issue it finds.",
       },
     ],
     related: {
       heading: "Start with a free check",
       links: [
-        { label: "ADA Lens: free WCAG 2.2 accessibility checker", href: "/ada-lens" },
+        { label: "ADA Lens privacy policy", href: "/ada-compliance/privacy" },
         { label: "Quality assurance for Shopify releases", href: "/quality-assurance" },
         { label: "Shopify development", href: "/shopify-development" },
         { label: "Free QA checklist (PDF)", href: "/free-qa-checklist" },
@@ -1273,10 +1278,7 @@ export default {
     seoDescription:
       "Shopify CRO audit that finds where your store loses sales: GA4 funnel analysis, heatmaps, recordings, UX and speed review, and a prioritised test roadmap.",
     flow: "ab-testing",
-    pricing: "engagement",
-    pricingHeading: "A clear, fixed scope",
-    pricingSub:
-      "Every audit is scoped to your store and traffic before we start. Choose the engagement that suits you.",
+    assure: ["Free 30-minute call", "Free Chrome extension", "No long contract"],
     cta: { label: "Book Your CRO Audit Call", href: CALENDLY },
     includedHeading: "What the CRO audit includes",
     included: [
@@ -1339,7 +1341,8 @@ export default {
         { label: "Free A/B test calculator", href: "/ab-test-calculator" },
         { label: "CRO revenue calculator", href: "/cro-revenue-calculator" },
         { label: "Shopify CRO agency", href: "/shopify-cro-agency" },
-        { label: "ADA Lens: free accessibility checker", href: "/ada-lens" },
+        { label: "ADA compliance for Shopify", href: "/ada-compliance" },
+        { label: "ADA Lens privacy policy", href: "/cro-audit/privacy" },
       ],
     },
   },
