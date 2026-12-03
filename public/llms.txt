@@ -28,6 +28,7 @@
 - [About Us](https://ingversionsdigital.com/about-us)
 - [Blog](https://ingversionsdigital.com/blog): Shopify development, CRO, A/B testing, and Claude + MCP for ecommerce.
 - [Free QA Checklist (PDF)](https://ingversionsdigital.com/free-qa-checklist): 14-page, 230+ point QA checklist for Shopify A/B tests (free download, email required).
+- [ADA Lens: free accessibility checker](https://ingversionsdigital.com/ada-lens): Free Chrome extension that checks any page against WCAG 2.2 Level AA (axe-core), finds conversion blockers and AI-shopping readiness issues, and gives a ready-to-paste fix (Claude Code, Cursor, any AI assistant or Shopify Liquid) for each problem. Scans run in the browser, no account. Optional AI checks use your own AI key and send text only. It does not certify ADA compliance. Privacy: https://ingversionsdigital.com/ada-lens/privacy
 - [A/B Test Calculator](https://ingversionsdigital.com/ab-test-calculator): Free sample size, MDE and significance calculator.
 - [Live A/B Test Simulator](https://ingversionsdigital.com/ab-test-simulator): Interactive 3D simulation of a real Shopify homepage A/B test.
 - [Shopify Profit Margin & Break-Even ROAS Calculator](https://ingversionsdigital.com/shopify-profit-margin-calculator): Free per-order profit and break-even ROAS calculator.
@@ -37,6 +38,8 @@
 
 ## Services & Solutions
 - [Shopify CRO agency](https://ingversionsdigital.com/shopify-cro-agency)
+- [Shopify CRO audit](https://ingversionsdigital.com/cro-audit): GA4 funnel analysis, heatmaps, UX and speed review, and a prioritised A/B test roadmap.
+- [ADA compliance for Shopify](https://ingversionsdigital.com/ada-compliance): WCAG 2.2 Level AA audit, manual screen reader and keyboard testing, and fixes in the Shopify theme code.
 - [Shopify A/B testing services](https://ingversionsdigital.com/shopify-ab-testing-services)
 - [White-label A/B testing development for agencies](https://ingversionsdigital.com/white-label-ab-testing-development-for-agencies)
 - [Convert.com Shopify A/B testing agency](https://ingversionsdigital.com/convert-com-shopify-ab-testing-agency)

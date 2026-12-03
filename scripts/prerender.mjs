@@ -27,6 +27,7 @@ try {
 
   await mkdir("dist/blog", { recursive: true });
   await mkdir("dist/case-studies", { recursive: true });
+  await mkdir("dist/ada-lens", { recursive: true });
   for (const [file, props] of pages) {
     const head = renderToString(
       createElement(HelmetProvider, null, createElement(SEO, props)),

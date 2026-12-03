@@ -25,6 +25,8 @@ const Tool = lazy(() => import("./pages/Tool/Tool.jsx"));
 const QaChecklist = lazy(() => import("./pages/QaChecklist/QaChecklist.jsx"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy/CaseStudy.jsx"));
 const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage/CaseStudiesPage.jsx"));
+const AdaLens = lazy(() => import("./pages/AdaLens/AdaLens.jsx"));
+const AdaLensPrivacy = lazy(() => import("./pages/AdaLens/AdaLensPrivacy.jsx"));
 const STUDY_PAGES = [
   "rapid-radios-shopify-cro-case-study",
   "ruff-greens-shopify-cro-case-study",
@@ -96,6 +98,8 @@ const App = () => (
         <Route path="/ab-test-calculator" element={<AbTestCalculator />} />
         <Route path="/ab-test-simulator" element={<AbSimulator />} />
         <Route path="/free-qa-checklist" element={<QaChecklist />} />
+        <Route path="/ada-lens" element={<AdaLens />} />
+        <Route path="/ada-lens/privacy" element={<AdaLensPrivacy />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />

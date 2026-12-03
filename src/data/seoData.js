@@ -315,6 +315,31 @@ const seo = {
     path: "/free-qa-checklist",
     breadcrumb: [home, { name: "Free QA Checklist", path: "/free-qa-checklist" }],
   },
+  adaLens: {
+    title: "ADA Lens: Free WCAG 2.2 Accessibility Checker | Ingversions",
+    description:
+      "ADA Lens is a free Chrome extension that checks any web page against WCAG 2.2 Level AA, finds conversion blockers and gives a ready-to-paste fix for each issue. Built for Shopify.",
+    keywords: [
+      "accessibility checker",
+      "WCAG 2.2 checker",
+      "ADA compliance checker",
+      "Shopify accessibility",
+      "Chrome accessibility extension",
+    ],
+    path: "/ada-lens",
+    breadcrumb: [home, { name: "ADA Lens", path: "/ada-lens" }],
+  },
+  adaLensPrivacy: {
+    title: "ADA Lens Privacy Policy | Ingversions Digital",
+    description:
+      "How the ADA Lens Chrome extension handles data: scans run in your browser, no account, and optional AI checks send text only to the AI provider you choose.",
+    path: "/ada-lens/privacy",
+    breadcrumb: [
+      home,
+      { name: "ADA Lens", path: "/ada-lens" },
+      { name: "Privacy", path: "/ada-lens/privacy" },
+    ],
+  },
   thankYou: {
     title: "Thank You | Ingversions Digital",
     description: "Thanks for getting in touch with Ingversions Digital.",
