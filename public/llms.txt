@@ -37,8 +37,8 @@
 
 ## Services & Solutions
 - [Shopify CRO agency](https://ingversionsdigital.com/shopify-cro-agency)
-- [Shopify CRO audit](https://ingversionsdigital.com/cro-audit): GA4 funnel analysis, heatmaps, UX and speed review, and a prioritised A/B test roadmap. Includes a free conversion and AI-readiness scan with ADA Lens, our Chrome extension. Privacy: https://ingversionsdigital.com/cro-audit/privacy
-- [ADA compliance for Shopify](https://ingversionsdigital.com/ada-compliance): WCAG 2.2 Level AA audit, manual screen reader and keyboard testing, and fixes in the Shopify theme code. Includes ADA Lens, a free Chrome extension that checks any page against WCAG 2.2 AA (axe-core), conversion blockers and AI-shopping readiness, and gives a ready-to-paste fix for each issue; scans run in the browser, no account, no tracking, and it does not certify ADA compliance. Privacy: https://ingversionsdigital.com/ada-compliance/privacy
+- [Funnel Lens: free CRO audit extension](https://ingversionsdigital.com/cro-audit): Free Chrome extension that audits any store page for conversion blockers (buy button, trust, speed, forms, product content) and gives a ready-to-paste fix for each. Coming soon to the Chrome Web Store.
+- [ADA Lens: free accessibility checker](https://ingversionsdigital.com/ada-compliance): Free Chrome extension that checks any page against WCAG 2.2 AA (axe-core), conversion blockers and AI-shopping readiness, and gives a ready-to-paste fix for each issue. Scans run in the browser; no account, no tracking. It does not certify ADA compliance. Privacy: https://ingversionsdigital.com/ada-compliance/privacy
 - [Shopify A/B testing services](https://ingversionsdigital.com/shopify-ab-testing-services)
 - [White-label A/B testing development for agencies](https://ingversionsdigital.com/white-label-ab-testing-development-for-agencies)
 - [Convert.com Shopify A/B testing agency](https://ingversionsdigital.com/convert-com-shopify-ab-testing-agency)

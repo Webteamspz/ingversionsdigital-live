@@ -26,6 +26,7 @@ const Tool = lazy(() => import("./pages/Tool/Tool.jsx"));
 const QaChecklist = lazy(() => import("./pages/QaChecklist/QaChecklist.jsx"));
 const CaseStudy = lazy(() => import("./pages/CaseStudy/CaseStudy.jsx"));
 const CaseStudiesPage = lazy(() => import("./pages/CaseStudiesPage/CaseStudiesPage.jsx"));
+const ExtensionPage = lazy(() => import("./pages/ExtensionPage/ExtensionPage.jsx"));
 const ExtensionPrivacy = lazy(() => import("./pages/ExtensionPrivacy/ExtensionPrivacy.jsx"));
 const STUDY_PAGES = [
   "rapid-radios-shopify-cro-case-study",
@@ -116,7 +117,17 @@ const App = () => (
           <Route key={slug} path={`/${slug}`} element={<Tool key={slug} slug={slug} />} />
         ))}
         {Object.keys(servicePages).map((slug) => (
-          <Route key={slug} path={`/${slug}`} element={<ServicePage key={slug} slug={slug} />} />
+          <Route
+            key={slug}
+            path={`/${slug}`}
+            element={
+              extensions[slug] ? (
+                <ExtensionPage key={slug} slug={slug} />
+              ) : (
+                <ServicePage key={slug} slug={slug} />
+              )
+            }
+          />
         ))}
         {Object.keys(extensions).map((slug) => (
           <Route
