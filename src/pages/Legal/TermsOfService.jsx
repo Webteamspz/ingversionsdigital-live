@@ -1,16 +1,7 @@
-import { ArrowRight } from "lucide-react";
 import Layout from "../../layouts/Layout";
 import SEO from "../../components/SEO/SEO";
 import seo from "../../data/seoData";
 import site from "../../data/siteData";
-import {
-  IconDocument,
-  IconList,
-  IconCopyright,
-  IconAlert,
-  IconScale,
-  IconRefresh,
-} from "./LegalIcons";
 import styles from "./Legal.module.css";
 
 const TermsOfService = () => (
@@ -32,14 +23,10 @@ const TermsOfService = () => (
           </div>
         </div>
 
-        <div className="container">
+        <div className={`container ${styles.legalBody}`}>
           <div className={styles.legalSections}>
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconDocument />
-                </div>
                 <h2 id="services">Services &amp; Engagement</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -54,11 +41,7 @@ const TermsOfService = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconList />
-                </div>
                 <h2 id="use-of-site">Use of This Site</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -80,11 +63,7 @@ const TermsOfService = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconScale />
-                </div>
                 <h2 id="payments">Payments &amp; Refunds</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -98,11 +77,7 @@ const TermsOfService = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconCopyright />
-                </div>
                 <h2 id="intellectual-property">Intellectual Property</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -116,11 +91,7 @@ const TermsOfService = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconList />
-                </div>
                 <h2 id="third-party-links">Third-Party Links &amp; Tools</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -133,11 +104,7 @@ const TermsOfService = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconAlert />
-                </div>
                 <h2 id="liability">Limitation of Liability</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -151,11 +118,7 @@ const TermsOfService = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconScale />
-                </div>
                 <h2 id="governing-law">Governing Law</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -168,11 +131,7 @@ const TermsOfService = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconRefresh />
-                </div>
                 <h2 id="changes">Changes</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -185,15 +144,12 @@ const TermsOfService = () => (
             </div>
           </div>
 
-          <hr className={styles.legalDivider} />
-
-          <div className={styles.legalContactCard}>
+          <div className={styles.legalContact}>
             <h2 id="contact">Contact</h2>
             <p>Questions about these terms? We're happy to help.</p>
-            <a href={`mailto:${site.footer.email}`} className={styles.legalContactBtn}>
-              Start the conversation
-              <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
-            </a>
+            <p>
+              Email us at <a href={`mailto:${site.footer.email}`}>{site.footer.email}</a>.
+            </p>
           </div>
         </div>
       </div>

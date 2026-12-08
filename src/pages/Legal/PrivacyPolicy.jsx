@@ -1,9 +1,7 @@
-import { ArrowRight } from "lucide-react";
 import Layout from "../../layouts/Layout";
 import SEO from "../../components/SEO/SEO";
 import seo from "../../data/seoData";
 import site from "../../data/siteData";
-import { IconShield, IconList, IconCookie, IconUsers, IconRefresh } from "./LegalIcons";
 import styles from "./Legal.module.css";
 
 const PrivacyPolicy = () => (
@@ -31,14 +29,10 @@ const PrivacyPolicy = () => (
           </div>
         </div>
 
-        <div className="container">
+        <div className={`container ${styles.legalBody}`}>
           <div className={styles.legalSections}>
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconList />
-                </div>
                 <h2 id="information-we-collect">Information We Collect</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -64,11 +58,7 @@ const PrivacyPolicy = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconCookie />
-                </div>
                 <h2 id="cookies-tracking">Cookies &amp; Tracking Technologies</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -142,11 +132,7 @@ const PrivacyPolicy = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconShield />
-                </div>
                 <h2 id="how-we-use-it">How We Use It</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -163,11 +149,7 @@ const PrivacyPolicy = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconUsers />
-                </div>
                 <h2 id="sharing">Sharing</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -203,11 +185,7 @@ const PrivacyPolicy = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconShield />
-                </div>
                 <h2 id="data-retention">Data Retention</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -221,11 +199,7 @@ const PrivacyPolicy = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconUsers />
-                </div>
                 <h2 id="your-rights">Your Rights</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -255,11 +229,7 @@ const PrivacyPolicy = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconShield />
-                </div>
                 <h2 id="security">Security &amp; Data Breaches</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -274,11 +244,7 @@ const PrivacyPolicy = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconShield />
-                </div>
                 <h2 id="childrens-privacy">Children's Privacy</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -292,11 +258,7 @@ const PrivacyPolicy = () => (
             </div>
 
             <div className={styles.legalSection}>
-              <span className={styles.legalCornerFold} aria-hidden="true" />
               <div className={styles.legalSectionHead}>
-                <div className={styles.legalIconWrap}>
-                  <IconRefresh />
-                </div>
                 <h2 id="changes">Changes to This Policy</h2>
               </div>
               <div className={styles.legalSectionBody}>
@@ -309,15 +271,12 @@ const PrivacyPolicy = () => (
             </div>
           </div>
 
-          <hr className={styles.legalDivider} />
-
-          <div className={styles.legalContactCard}>
+          <div className={styles.legalContact}>
             <h2 id="contact">Contact</h2>
             <p>Questions about this policy or your data? We're happy to help.</p>
-            <a href={`mailto:${site.footer.email}`} className={styles.legalContactBtn}>
-              Start the conversation
-              <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
-            </a>
+            <p>
+              Email us at <a href={`mailto:${site.footer.email}`}>{site.footer.email}</a>.
+            </p>
           </div>
         </div>
       </div>
