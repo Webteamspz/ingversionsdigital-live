@@ -45,7 +45,7 @@ const AboutUs = () => (
   <>
     <SEO {...seo.aboutUs} />
     <Layout header={1} footer={1}>
-      <main>
+      <div>
         <section className={styles.hero}>
           <div className={`container ${styles.heroGrid}`}>
             <div>
@@ -212,7 +212,7 @@ const AboutUs = () => (
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </Layout>
   </>
 );

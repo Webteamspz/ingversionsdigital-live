@@ -15,7 +15,7 @@ const CaseStudy = ({ slug }) => {
     <>
       <SEO {...Object.values(seo).find((p) => p.path === `/case-studies/${slug}`)} />
       <Layout header={1} footer={1}>
-        <main>
+        <div>
           <section className={styles.hero}>
             <div className={`container ${styles.grid}`}>
               <div>
@@ -63,7 +63,7 @@ const CaseStudy = ({ slug }) => {
             </div>
           </section>
           <CaseStudies only={slug} />
-        </main>
+        </div>
       </Layout>
     </>
   );

@@ -74,7 +74,7 @@ const ServicePage = ({ slug }) => {
     <>
       <SEO {...seo[slug]} />
       <Layout header={1} footer={1}>
-        <main>
+        <div>
           <section className={styles.hero}>
             <div className={`container ${styles.heroGrid}`}>
               <div>
@@ -281,7 +281,7 @@ const ServicePage = ({ slug }) => {
 
           <FAQ heading={page.faqHeading} list={page.faq} />
           <PricingBottomCta />
-        </main>
+        </div>
       </Layout>
     </>
   );

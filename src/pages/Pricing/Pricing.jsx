@@ -18,7 +18,7 @@ const Pricing = () => {
     <>
       <SEO {...seo.pricing} />
       <Layout header={1} footer={1}>
-        <main className="pricingPage">
+        <div className="pricingPage">
           <PricingHero track={track} setTrack={setTrack} />
           <PricingPlans track={track} />
           <ToolsMarquee />
@@ -26,7 +26,7 @@ const Pricing = () => {
           <PricingAI />
           <PricingFAQ />
           <PricingBottomCta />
-        </main>
+        </div>
       </Layout>
     </>
   );
