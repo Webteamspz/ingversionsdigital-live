@@ -607,6 +607,197 @@ export default {
       },
     ],
   },
+  "shopify-agency-surat": {
+    eyebrow: "Shopify Agency in Surat",
+    title: "Shopify Agency in Surat",
+    h1: "Shopify Development & CRO Agency in Surat",
+    keywords: [
+      "Shopify development",
+      "Shopify CRO",
+      "A/B testing",
+      "Shopify Plus",
+      "Store speed",
+      "Meet in person",
+    ],
+    intro:
+      "A Shopify agency based in Sachin, Surat that builds custom stores and then keeps improving them with A/B tests. Surat brands can meet the team in person; brands anywhere else work with us online.",
+    seoKeywords: [
+      "Shopify agency Surat",
+      "Shopify development company Surat",
+      "Shopify developer Surat",
+      "Shopify experts Surat",
+      "Shopify website development Surat",
+      "ecommerce website development Surat",
+      "CRO agency in Surat",
+      "Shopify agency Gujarat",
+    ],
+    seoTitle: "Shopify Development Company in Surat | Ingversions Digital",
+    seoDescription:
+      "Shopify development and CRO agency in Sachin, Surat: custom Shopify and Shopify Plus stores, A/B testing and full QA. Meet us in person or book a free call.",
+    flow: "shopify",
+    pricing: "engagement",
+    pricingHeading: "Pricing that fits the project",
+    pricingSub:
+      "Every project is quoted to its scope. Choose the engagement that suits how you like to work.",
+    cta: { label: "Book A Call", href: CALENDLY },
+    includedHeading: "What a Surat Shopify agency should give you",
+    included: [
+      {
+        title: "Custom Shopify stores",
+        desc: "Themes and sections built natively in Shopify, with no page builders, so the store stays fast.",
+      },
+      {
+        title: "Shopify Plus work",
+        desc: "Checkout customisation, multi-store setups and migrations for brands that have outgrown basic Shopify.",
+      },
+      {
+        title: "A/B testing after launch",
+        desc: "We don't stop at go-live: we test changes on your real traffic and keep only what lifts sales.",
+      },
+      {
+        title: "Full QA on every build",
+        desc: "Every page and test checked across devices and browsers before your customers see it.",
+      },
+      {
+        title: "Speed and Core Web Vitals",
+        desc: "Lean code and optimised images so the store loads fast on mobile data, not just office Wi-Fi.",
+      },
+      {
+        title: "A team you can meet",
+        desc: "Our office is in Kansad, Sachin, Surat 394230. Surat businesses can sit with the team that builds their store.",
+      },
+    ],
+    related: {
+      heading: "Services and results",
+      links: [
+        { label: "Custom Shopify development", href: "/shopify-development" },
+        { label: "Shopify CRO agency", href: "/shopify-cro-agency" },
+        { label: "Shopify Plus development and QA", href: "/shopify-plus-development-qa" },
+        { label: "Shopify CRO and A/B testing case studies", href: "/case-studies" },
+      ],
+    },
+    faqHeading: "Shopify Agency in Surat: FAQs",
+    faq: [
+      {
+        q: "Where is your office in Surat?",
+        a: "Our office is at 2599, Shiv Krupa Association, Kansad, Sachin, Surat 394230, Gujarat. Surat businesses are welcome to meet us in person; book a call first so the right people are there.",
+      },
+      {
+        q: "Do you only work with Surat businesses?",
+        a: "No. We work with brands in Surat, across India and worldwide. Being local just means Surat clients can also meet us face to face.",
+      },
+      {
+        q: "What is the difference between you and a regular Shopify development company?",
+        a: "Most Shopify development companies hand over the store at launch. We build the store and then run A/B tests on it, so changes are kept only when they measurably lift conversions.",
+      },
+      {
+        q: "Can you work on my existing Shopify store?",
+        a: "Yes. We can extend and fix your current theme, speed it up, or build a new theme if that is the better long-term option.",
+      },
+      {
+        q: "How much does Shopify development cost?",
+        a: "Every project is quoted to its scope. See the engagement options on this page or our pricing page, or book a free 30-minute call for a quote.",
+      },
+    ],
+  },
+  "shopify-cro-agency-india": {
+    eyebrow: "CRO Agency in India",
+    title: "Shopify CRO Agency in India",
+    h1: "Shopify CRO Agency in India for D2C Brands",
+    keywords: [
+      "Conversion rate optimization",
+      "A/B testing",
+      "D2C brands",
+      "Shopify Plus",
+      "Product page testing",
+      "Full QA",
+    ],
+    intro:
+      "Indian D2C brands spend more every year on Meta and Google ads, but most of that traffic leaves without buying. We are a Shopify CRO agency in India that finds where shoppers drop off, tests the fix and builds the winners into your theme.",
+    seoKeywords: [
+      "Shopify CRO agency India",
+      "CRO agency India",
+      "conversion rate optimization agency India",
+      "ecommerce CRO agency India",
+      "A/B testing agency India",
+      "D2C CRO agency",
+      "Shopify conversion rate optimization India",
+    ],
+    seoTitle: "Shopify CRO Agency in India for D2C Brands | Ingversions",
+    seoDescription:
+      "Shopify CRO agency in India: conversion research, A/B tests designed in Figma, clean builds, full QA and winners shipped into your theme. First test build free.",
+    flow: "ab-testing",
+    pricing: "plans",
+    pricingHeading: "CRO plans with clear prices",
+    pricingSub:
+      "Pick the testing speed that fits your traffic. Every plan includes full QA on every test.",
+    cta: { label: "Claim Your Free Test Build", href: CALENDLY },
+    includedHeading: "What our CRO program covers",
+    included: [
+      {
+        title: "Conversion research",
+        desc: "Analytics, heatmaps, session recordings and reviews to find where shoppers drop off and why.",
+      },
+      {
+        title: "Mobile-first test ideas",
+        desc: "Most Indian shoppers buy on their phones, so every idea is designed and checked on mobile first.",
+      },
+      {
+        title: "Figma variant designs",
+        desc: "Every variation designed for mobile and desktop before any code is written.",
+      },
+      {
+        title: "Clean test builds",
+        desc: "Variants coded, pushed to Git and set up in your testing tool, such as Convert.com.",
+      },
+      {
+        title: "Full QA on every test",
+        desc: "Checked across devices and browsers so your test data can be trusted.",
+      },
+      {
+        title: "Winners shipped",
+        desc: "Winning variations built permanently into your Shopify theme so the lift sticks.",
+      },
+    ],
+    related: {
+      heading: "Proof and next steps",
+      links: [
+        {
+          label: "Rapid Radios: 52 A/B tests, conversion 24% to 41.5%",
+          href: "/case-studies/rapid-radios-shopify-cro-case-study",
+        },
+        {
+          label: "Trust badges vs guarantee copy: +58.62% add-to-cart",
+          href: "/case-studies/shopify-pdp-trust-badges-ab-test",
+        },
+        { label: "Free A/B test calculator", href: "/ab-test-calculator" },
+        { label: "Shopify agency in Surat", href: "/shopify-agency-surat" },
+      ],
+    },
+    faqHeading: "CRO Agency in India: FAQs",
+    faq: [
+      {
+        q: "Where in India are you based?",
+        a: "We are based in Surat, Gujarat, and work with D2C and ecommerce brands across India and worldwide.",
+      },
+      {
+        q: "What does a CRO agency do for a Shopify store?",
+        a: "We find where your store loses buyers, test fixes with A/B tests, and keep only the changes that measurably lift conversions and revenue.",
+      },
+      {
+        q: "How much traffic does my store need for A/B testing?",
+        a: "Enough for tests to reach a reliable answer in a few weeks. Check with our free A/B test calculator, or we will check it with you on a call.",
+      },
+      {
+        q: "Do you work with Shopify Plus stores?",
+        a: "Yes, we work with both Shopify and Shopify Plus stores.",
+      },
+      {
+        q: "Is the first test really free?",
+        a: "Yes. We design, build and QA your first test at no cost, so you can judge our work before you pay.",
+      },
+    ],
+  },
   "shopify-ab-testing-services": {
     eyebrow: "Shopify A/B Testing",
     title: "Shopify A/B Testing Services",
@@ -1149,200 +1340,110 @@ export default {
     },
   },
   "ada-compliance": {
-    eyebrow: "Accessibility",
-    title: "ADA Compliance for Shopify Stores",
-    h1: "ADA & WCAG 2.2 Accessibility Fixes for Shopify",
-    keywords: [
-      "WCAG 2.2 AA",
-      "ADA website accessibility",
-      "Shopify accessibility",
-      "Screen reader testing",
-      "Keyboard navigation",
-      "Colour contrast",
-      "Alt text",
-    ],
+    eyebrow: "ADA Lens",
+    title: "ADA Compliance Checker",
+    h1: "The free accessibility checker that also writes the fix.",
     intro:
-      "Accessibility problems block real shoppers from buying and expose your store to complaints. We audit your Shopify store against WCAG 2.2 Level AA, fix the issues in your theme code, and re-test, so more people can browse, add to cart and check out.",
+      "ADA Lens, the free accessibility checker from Ingversions Digital, checks any web page against WCAG 2.2 AA, finds the ADA accessibility issues that lock people out, and hands you the exact fix for each one, ready to paste into Cursor, Claude Code or your Shopify theme.",
     seoKeywords: [
-      "ADA compliance Shopify",
-      "Shopify accessibility audit",
-      "WCAG 2.2 audit",
-      "ADA website compliance services",
-      "ecommerce accessibility",
-      "website accessibility agency India",
-      "accessibility remediation",
+      "free accessibility checker",
+      "ADA compliance checker",
+      "WCAG 2.2 checker",
+      "Shopify accessibility checker",
+      "accessibility Chrome extension",
+      "ADA audit tool",
     ],
-    seoTitle: "ADA Compliance & WCAG 2.2 Fixes for Shopify | Ingversions",
+    seoTitle: "Free Accessibility Checker & ADA Audit | Ingversions Digital",
     seoDescription:
-      "Shopify accessibility audit and fixes for WCAG 2.2 AA: automated and manual testing, screen reader checks, theme code fixes and a re-test report.",
-    flow: "qa",
-    assure: ["Free 30-minute call", "Free Chrome extension", "No long contract"],
-    cta: { label: "Book A Free Accessibility Call", href: CALENDLY },
-    includedHeading: "What our accessibility service covers",
-    included: [
-      {
-        title: "Automated WCAG scan",
-        desc: "Every key template (home, collection, product, cart and checkout steps you control) scanned against WCAG 2.2 Level A and AA rules with our ADA Lens checker.",
-      },
-      {
-        title: "Manual expert review",
-        desc: "Keyboard-only navigation, focus order, screen reader checks (NVDA and VoiceOver), zoom to 200% and mobile gestures, which automated tools can't judge.",
-      },
-      {
-        title: "Prioritised issue report",
-        desc: "Each issue listed with the WCAG criterion it fails, where it happens, how serious it is for shoppers, and the fix.",
-      },
-      {
-        title: "Theme code fixes",
-        desc: "We fix the issues in your Shopify Liquid theme: labels, alt text, contrast, headings, focus states, modals, menus and product option pickers.",
-      },
-      {
-        title: "Re-test and sign-off",
-        desc: "Every fix re-tested on real devices and browsers, with a before-and-after report you can keep on file.",
-      },
-      {
-        title: "Ongoing monitoring",
-        desc: "Optional monthly re-scans so new apps, sections and content don't bring issues back.",
-      },
-    ],
-    faqHeading: "ADA Compliance FAQs",
+      "ADA Lens by Ingversions Digital is a free accessibility checker for Chrome. Test any page against WCAG 2.2 AA, find ADA issues and get the exact fix.",
+    faqHeading: "Accessibility checker FAQ",
     faq: [
-      {
-        q: "Does the ADA apply to Shopify stores?",
-        a: "In the US, courts and the Department of Justice have treated many business websites as places that must be accessible to people with disabilities, and WCAG Level AA is the standard most often used to measure that. We're not lawyers and can't give legal advice, but meeting WCAG 2.2 AA is the practical way to lower your risk and serve more shoppers.",
-      },
-      {
-        q: "What is WCAG 2.2 Level AA?",
-        a: "The Web Content Accessibility Guidelines are the international standard for accessible websites. Level AA covers things like readable colour contrast, full keyboard use, clear form labels, text alternatives for images and content that works with screen readers.",
-      },
-      {
-        q: "Will an accessibility overlay or widget make my store compliant?",
-        a: "No. Overlays sit on top of the page and don't fix the underlying code, and many disability advocates find they make sites harder to use. We fix the theme itself.",
-      },
-      {
-        q: "Can you guarantee full ADA compliance?",
-        a: "No one can honestly certify a site as legally compliant. What we deliver is a store that meets WCAG 2.2 AA on the pages we test, with a report that documents the work.",
-      },
-      {
-        q: "Does accessibility help conversion rate?",
-        a: "Usually, yes. Clearer labels, better contrast, larger tap targets and working keyboard flows make the store easier for every shopper, not only those using assistive technology.",
-      },
       {
         q: "Is ADA Lens really free?",
         a: "Yes. The extension and every check in it are free, with no account and no limit on scans. The optional AI features use your own AI key, and several providers (Google Gemini, Groq, OpenRouter, Mistral) have free tiers.",
       },
       {
-        q: "Do I need an AI key to use ADA Lens?",
-        a: "No. Every check, score, report and copy-paste fix prompt works without one. An AI key adds an AI review of what to fix first, AI checks on alt text, link text, headings, labels and captions, and AI-written fixes for individual issues.",
+        q: "Is ADA Lens an ADA compliance checker?",
+        a: "It checks your pages against WCAG 2.2 Level AA, the technical standard used to judge web accessibility under the ADA, and shows exactly what to fix. No tool can certify a website as ADA compliant on its own: automated checks cover part of WCAG, and some criteria need a person to review them. ADA Lens marks those items separately, and with an AI key it does a first pass on them for you.",
       },
       {
-        q: "Can I check my store myself first?",
-        a: "Yes. Our free ADA Lens Chrome extension (see above) scans any page against WCAG 2.2 AA and suggests a fix for each issue it finds.",
+        q: "Which WCAG version does it check?",
+        a: "WCAG 2.0, 2.1 and 2.2 at Level A and AA, plus best practices. WCAG 2.2 includes everything in 2.1, so a page that passes the 2.2 checks also covers WCAG 2.1 AA, the level named in the US Department of Justice rule for state and local government websites.",
+      },
+      {
+        q: "Does it work on Shopify stores?",
+        a: "Yes. ADA Lens works on any website you can open in Chrome, and it was built for Shopify. It recognises Shopify themes, writes fixes in Liquid when the page is on Shopify, and checks store-specific things like the buy button, product images, reviews and checkout forms.",
+      },
+      {
+        q: "Can an automated accessibility checker find every issue?",
+        a: "No. Automated tools reliably find problems like missing alt text, low colour contrast and unlabelled form fields, but they can’t judge whether alt text actually describes the image or whether a link makes sense out of context. ADA Lens shows those as Needs review, never counts them in the score, and with your AI key it judges them and writes the fix.",
+      },
+      {
+        q: "Does ADA Lens send my website data anywhere?",
+        a: "No. Scans run inside your browser and nothing is sent to Ingversions Digital. If you add your own AI key, sanitized findings and element text go only to the AI provider you chose, never images, form values, emails or tokens.",
+      },
+      {
+        q: "How is it different from an accessibility overlay widget?",
+        a: "Overlay widgets add a script on top of your site and leave the underlying code unchanged. ADA Lens finds the problems in your actual code and gives you, your developer or your AI coding tool the exact change to make, so the fix lives in the site itself.",
+      },
+      {
+        q: "Do I need an AI key?",
+        a: "No. Every check, score, report and copy-paste fix prompt works without one. An AI key adds an AI review of what to fix first, AI checks on alt text, link text, headings, labels and captions, and AI-written fixes for individual issues.",
       },
     ],
     related: {
-      heading: "Start with a free check",
+      heading: "More free tools",
       links: [
-        { label: "ADA Lens privacy policy", href: "/ada-compliance/privacy" },
-        { label: "Quality assurance for Shopify releases", href: "/quality-assurance" },
-        { label: "Shopify development", href: "/shopify-development" },
+        { label: "Funnel Lens: free CRO audit extension", href: "/cro-audit" },
         { label: "Free QA checklist (PDF)", href: "/free-qa-checklist" },
+        { label: "Free A/B test calculator", href: "/ab-test-calculator" },
+        { label: "ADA Lens privacy policy", href: "/ada-compliance/privacy" },
       ],
     },
   },
+
   "cro-audit": {
-    eyebrow: "CRO Audit",
-    title: "Shopify CRO Audit",
-    h1: "Shopify CRO Audit: Find Where Your Store Loses Sales",
-    keywords: [
-      "Conversion audit",
-      "Funnel analysis",
-      "Heatmaps",
-      "Session recordings",
-      "UX review",
-      "Test roadmap",
-      "GA4",
-    ],
+    eyebrow: "Funnel Lens",
+    title: "CRO Audit Extension",
+    h1: "Find what stops shoppers from buying.",
     intro:
-      "Before you test or redesign anything, find out exactly where shoppers drop off and why. Our CRO audit reviews your analytics, funnel, pages and speed, then hands you a prioritised list of fixes and A/B test ideas ranked by expected revenue impact.",
+      "Funnel Lens, the free CRO audit extension from Ingversions Digital, checks any product, collection or landing page for the things that cost you sales, and gives you a ready-to-paste fix for each one.",
     seoKeywords: [
+      "free CRO audit tool",
       "Shopify CRO audit",
-      "conversion rate audit",
-      "ecommerce CRO audit",
-      "Shopify conversion audit",
-      "website conversion audit",
-      "CRO audit agency",
-      "CRO audit India",
+      "conversion audit Chrome extension",
+      "landing page audit tool",
+      "ecommerce CRO checker",
     ],
-    seoTitle: "Shopify CRO Audit | Conversion Rate Audit by Ingversions",
+    seoTitle: "Free CRO Audit Chrome Extension | Funnel Lens by Ingversions",
     seoDescription:
-      "Shopify CRO audit that finds where your store loses sales: GA4 funnel analysis, heatmaps, recordings, UX and speed review, and a prioritised test roadmap.",
-    flow: "ab-testing",
-    assure: ["Free 30-minute call", "Free Chrome extension", "No long contract"],
-    cta: { label: "Book Your CRO Audit Call", href: CALENDLY },
-    includedHeading: "What the CRO audit includes",
-    included: [
-      {
-        title: "Analytics and tracking check",
-        desc: "We confirm GA4, your testing tool and key events are tracking correctly, so every finding rests on numbers you can trust.",
-      },
-      {
-        title: "Funnel drop-off analysis",
-        desc: "Home to collection, product, cart and checkout, split by device and traffic source, to find the steps that lose the most buyers.",
-      },
-      {
-        title: "Heatmaps and recordings",
-        desc: "Clarity or Hotjar data reviewed to see where shoppers hesitate, rage-click or leave.",
-      },
-      {
-        title: "Page-by-page UX review",
-        desc: "Product pages, collections, cart, navigation and mobile layouts reviewed against proven ecommerce best practice.",
-      },
-      {
-        title: "Speed and accessibility",
-        desc: "Core Web Vitals and a WCAG 2.2 scan, because slow or hard-to-use pages lose sales before shoppers ever see your offer.",
-      },
-      {
-        title: "Prioritised test roadmap",
-        desc: "Every finding turned into a fix or an A/B test idea, scored by expected impact and effort, with a Loom walkthrough of the results.",
-      },
-    ],
-    faqHeading: "CRO Audit FAQs",
+      "Funnel Lens by Ingversions Digital is a free Chrome extension that audits any store page for conversion blockers and gives you a ready-to-paste fix for each one.",
+    faqHeading: "CRO audit extension FAQ",
     faq: [
       {
-        q: "What is a CRO audit?",
-        a: "A conversion rate optimization audit is a structured review of your store's data and pages to find what stops visitors from buying. The output is a prioritised list of fixes and A/B test ideas, not a vague list of opinions.",
+        q: "Is Funnel Lens free?",
+        a: "Yes. Funnel Lens is a free Chrome extension from Ingversions Digital.",
       },
       {
-        q: "What do I get at the end?",
-        a: "A written report with every finding, screenshots and the evidence behind it, a prioritised roadmap of fixes and tests, and a recorded walkthrough of the results.",
+        q: "What pages can I audit?",
+        a: "Any page you can open in Chrome, including Shopify product, collection, cart and landing pages.",
       },
       {
-        q: "What access do you need?",
-        a: "Read access to GA4 and Shopify analytics, your heatmap or recording tool if you have one, and your testing tool. We don't need to change anything on your store to run the audit.",
+        q: "What does a CRO audit check?",
+        a: "The things that stop shoppers from buying: the buy button, trust signals like reviews and returns information, page speed, forms and checkout, and how clearly the product is presented.",
       },
       {
-        q: "How long does an audit take?",
-        a: "We agree the timeline when we scope your store. It depends on the number of templates, markets and how much data is available.",
-      },
-      {
-        q: "Can you build the tests and fixes afterwards?",
-        a: "Yes. We can design, build and QA the tests from the roadmap, or hand the roadmap to your own team.",
-      },
-      {
-        q: "How is this different from a free automated scan?",
-        a: "Automated tools spot technical issues. An audit combines your real customer data with a human review of each step, so the recommendations are specific to your store and your shoppers.",
+        q: "Is an automated audit enough?",
+        a: "It's a fast way to find common conversion blockers on any page. It can't see your analytics, funnel or customer behaviour, so pair it with your own data before you decide what to test.",
       },
     ],
     related: {
-      heading: "Tools and results",
+      heading: "More free tools",
       links: [
-        { label: "Shopify CRO case studies", href: "/case-studies" },
+        { label: "ADA Lens: free accessibility checker", href: "/ada-compliance" },
         { label: "Free A/B test calculator", href: "/ab-test-calculator" },
         { label: "CRO revenue calculator", href: "/cro-revenue-calculator" },
-        { label: "Shopify CRO agency", href: "/shopify-cro-agency" },
-        { label: "ADA compliance for Shopify", href: "/ada-compliance" },
-        { label: "ADA Lens privacy policy", href: "/cro-audit/privacy" },
+        { label: "Funnel Lens privacy policy", href: "/cro-audit/privacy" },
       ],
     },
   },

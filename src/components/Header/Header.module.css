@@ -375,39 +375,6 @@
   padding: 4px 0 0 28px;
   box-shadow: inset 1px 0 0 0 var(--palette-border-soft);
 }
-.submenuReviewFaces {
-  display: flex;
-  padding-left: 10px;
-}
-.submenuReviewFaces img {
-  width: 40px;
-  height: 40px;
-  margin-left: -10px;
-  border: var(--border-width) solid var(--palette-border);
-  border-radius: var(--radius-full);
-  background: var(--palette-bg-800);
-  object-fit: cover;
-}
-.submenuReviewRating {
-  display: flex;
-  margin: 0;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  align-items: center;
-  color: var(--palette-text-secondary);
-  font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
-  font-size: 13px;
-}
-.submenuReviewRating strong {
-  color: var(--palette-text-primary);
-  font-weight: 800;
-}
-.submenuReviewStars {
-  display: inline-flex;
-  gap: 1px;
-  color: var(--tertiary);
-  filter: drop-shadow(0 0 0.5px var(--palette-border));
-}
 .submenuReviewEyebrow {
   margin: 0;
   font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
@@ -417,38 +384,61 @@
   text-transform: uppercase;
   color: var(--palette-text-secondary);
 }
-.submenuReviewFigure {
+.submenuExtShot {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--palette-border-soft);
+  border-radius: var(--radius-md);
+}
+.submenuExtName {
   display: flex;
-  flex-direction: column;
+  margin: 0;
   gap: 10px;
-  margin: 0;
+  align-items: center;
 }
-.submenuReviewQuote {
-  margin: 0;
+.submenuExtName img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
-.submenuReviewQuote p {
-  margin: 0;
-  font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.45;
+.submenuExtName strong {
+  display: block;
   color: var(--palette-text-primary);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
 }
-.submenuReviewBy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.submenuExtName small {
+  color: var(--palette-text-muted);
+  font-size: 12px;
 }
-.submenuReviewName {
+.submenuExtDesc {
+  margin: 0;
+  color: var(--palette-text-secondary);
   font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
   font-size: 14px;
-  font-weight: 700;
-  color: var(--palette-text-primary);
+  line-height: 1.5;
 }
-.submenuReviewRole {
+.submenuExtPoints {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+.submenuExtPoints li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--palette-text-primary);
   font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
   font-size: 13px;
-  color: var(--palette-text-muted);
+  font-weight: 600;
+}
+.submenuExtPoints svg {
+  flex: 0 0 auto;
+  color: var(--palette-accent);
 }
 .submenuReview .footerLink {
   margin-left: -10px;

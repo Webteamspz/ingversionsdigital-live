@@ -1,14 +1,45 @@
-/* Doubled class names outrank `.legalPage p { margin: 0 }` from Legal.module.css. */
-.updated.updated {
-  margin-top: 12px;
+/* Plain text privacy policy for the Chrome extensions. */
+.doc {
+  max-width: 760px;
+  padding-top: 160px;
+  padding-bottom: 96px;
+  color: var(--palette-text-secondary);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.doc h1 {
+  margin: 0 0 8px;
+  color: var(--palette-text-primary);
+  font-family: Outfit, "Outfit Fallback", system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.doc h2 {
+  margin: 32px 0 8px;
+  color: var(--palette-text-primary);
+  font-size: 20px;
+  font-weight: 800;
+}
+.doc p {
+  margin: 0 0 12px;
+}
+.doc a {
+  color: var(--palette-text-primary);
   font-weight: 700;
 }
-.back.back {
-  margin: 40px 0 96px;
-  font-weight: 700;
+.updated {
+  color: var(--palette-text-muted);
+}
+.back {
+  margin-top: 40px;
 }
 @media (max-width: 767.98px) {
-  .back.back {
-    margin: 32px 0 64px;
+  .doc {
+    padding-top: 120px;
+    padding-bottom: 64px;
+  }
+  .doc h1 {
+    font-size: 30px;
   }
 }

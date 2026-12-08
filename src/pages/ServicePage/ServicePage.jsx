@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check, Puzzle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import Layout from "../../layouts/Layout";
 import SEO from "../../components/SEO/SEO";
 import ProcessFlow from "../../components/ProcessFlow/ProcessFlow";
@@ -10,7 +10,6 @@ import seo from "../../data/seoData";
 import siteData from "../../data/siteData";
 import { brandPlans, devPlans } from "../../data/pricingData";
 import pages, { servicePageCopy as copy } from "../../data/servicePagesData";
-import extensions, { extensionCopy } from "../../data/extensionsData";
 import WasPrice from "../../components/WasPrice/WasPrice";
 import useOccasion from "../../hooks/useOccasion";
 import { planPrice } from "../../utils/occasions";
@@ -63,7 +62,6 @@ const ServicePage = ({ slug }) => {
   const page = pages[slug];
   const visual = VISUALS[page.flow];
   const occasion = useOccasion();
-  const ext = extensions[slug];
   const plans = page.pricing
     ? pricingItems(page.pricing).map((item) => ({
         ...item,
@@ -167,84 +165,6 @@ const ServicePage = ({ slug }) => {
             </div>
           </section>
 
-          {ext && (
-            <section
-              id="extension"
-              className={styles.extension}
-              aria-labelledby="extension-heading"
-            >
-              <div className="container">
-                <div className={styles.head}>
-                  <span className={styles.eyebrow}>{extensionCopy.eyebrow}</span>
-                  <h2 id="extension-heading" className={styles.h2}>
-                    {ext.heading}
-                  </h2>
-                  <p className={styles.headSub}>{ext.sub}</p>
-                </div>
-                {ext.facts && (
-                  <ul className={styles.extFacts}>
-                    {extensionCopy.facts.map((f) => (
-                      <li key={f.value}>
-                        <strong>{f.value}</strong>
-                        <span>{f.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <ul className={styles.extGrid}>
-                  {ext.features.map((f) => (
-                    <li key={f.title} className={styles.includedCard}>
-                      <h3>{f.title}</h3>
-                      <p>{f.desc}</p>
-                    </li>
-                  ))}
-                </ul>
-                {ext.steps?.length > 0 && (
-                  <>
-                    <h3 className={styles.extStepsHeading}>{extensionCopy.stepsHeading}</h3>
-                    <ol className={styles.extSteps}>
-                      {ext.steps.map((st) => (
-                        <li key={st.title}>
-                          <img
-                            src={st.img}
-                            alt={st.alt}
-                            width="400"
-                            height="800"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <h4>{st.title}</h4>
-                          <p>{st.desc}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  </>
-                )}
-                <div className={styles.extActions}>
-                  {ext.chromeStoreUrl ? (
-                    <a
-                      href={ext.chromeStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.btnPrimary}
-                      data-cta={ext.install}
-                      data-cta-loc={`${page.title} Extension`}
-                    >
-                      <Puzzle size={18} strokeWidth={2.5} aria-hidden="true" />
-                      {ext.install}
-                    </a>
-                  ) : (
-                    <span className={styles.extSoon}>{extensionCopy.comingSoon}</span>
-                  )}
-                  <Link to={`/${slug}/privacy`} className={styles.textLink}>
-                    {extensionCopy.privacyLink}
-                  </Link>
-                </div>
-                <p className={styles.extNote}>{ext.note}</p>
-              </div>
-            </section>
-          )}
-
           <ProcessFlow tabIds={[page.flow]} />
 
           {plans.length > 0 && (
@@ -315,10 +235,7 @@ const ServicePage = ({ slug }) => {
           )}
 
           {hasExplore && (
-            <section
-              className={`${styles.explore} ${plans.length ? "" : styles.exploreTight}`}
-              aria-labelledby="explore-heading"
-            >
+            <section className={styles.explore} aria-labelledby="explore-heading">
               <div className="container">
                 <div className={styles.head}>
                   <span className={styles.eyebrow}>{copy.exploreEyebrow}</span>
