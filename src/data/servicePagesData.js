@@ -607,6 +607,197 @@ export default {
       },
     ],
   },
+  "shopify-agency-surat": {
+    eyebrow: "Shopify Agency in Surat",
+    title: "Shopify Agency in Surat",
+    h1: "Shopify Development & CRO Agency in Surat",
+    keywords: [
+      "Shopify development",
+      "Shopify CRO",
+      "A/B testing",
+      "Shopify Plus",
+      "Store speed",
+      "Meet in person",
+    ],
+    intro:
+      "A Shopify agency based in Sachin, Surat that builds custom stores and then keeps improving them with A/B tests. Surat brands can meet the team in person; brands anywhere else work with us online.",
+    seoKeywords: [
+      "Shopify agency Surat",
+      "Shopify development company Surat",
+      "Shopify developer Surat",
+      "Shopify experts Surat",
+      "Shopify website development Surat",
+      "ecommerce website development Surat",
+      "CRO agency in Surat",
+      "Shopify agency Gujarat",
+    ],
+    seoTitle: "Shopify Development Company in Surat | Ingversions Digital",
+    seoDescription:
+      "Shopify development and CRO agency in Sachin, Surat: custom Shopify and Shopify Plus stores, A/B testing and full QA. Meet us in person or book a free call.",
+    flow: "shopify",
+    pricing: "engagement",
+    pricingHeading: "Pricing that fits the project",
+    pricingSub:
+      "Every project is quoted to its scope. Choose the engagement that suits how you like to work.",
+    cta: { label: "Book A Call", href: CALENDLY },
+    includedHeading: "What a Surat Shopify agency should give you",
+    included: [
+      {
+        title: "Custom Shopify stores",
+        desc: "Themes and sections built natively in Shopify, with no page builders, so the store stays fast.",
+      },
+      {
+        title: "Shopify Plus work",
+        desc: "Checkout customisation, multi-store setups and migrations for brands that have outgrown basic Shopify.",
+      },
+      {
+        title: "A/B testing after launch",
+        desc: "We don't stop at go-live: we test changes on your real traffic and keep only what lifts sales.",
+      },
+      {
+        title: "Full QA on every build",
+        desc: "Every page and test checked across devices and browsers before your customers see it.",
+      },
+      {
+        title: "Speed and Core Web Vitals",
+        desc: "Lean code and optimised images so the store loads fast on mobile data, not just office Wi-Fi.",
+      },
+      {
+        title: "A team you can meet",
+        desc: "Our office is in Kansad, Sachin, Surat 394230. Surat businesses can sit with the team that builds their store.",
+      },
+    ],
+    related: {
+      heading: "Services and results",
+      links: [
+        { label: "Custom Shopify development", href: "/shopify-development" },
+        { label: "Shopify CRO agency", href: "/shopify-cro-agency" },
+        { label: "Shopify Plus development and QA", href: "/shopify-plus-development-qa" },
+        { label: "Shopify CRO and A/B testing case studies", href: "/case-studies" },
+      ],
+    },
+    faqHeading: "Shopify Agency in Surat: FAQs",
+    faq: [
+      {
+        q: "Where is your office in Surat?",
+        a: "Our office is at 2599, Shiv Krupa Association, Kansad, Sachin, Surat 394230, Gujarat. Surat businesses are welcome to meet us in person; book a call first so the right people are there.",
+      },
+      {
+        q: "Do you only work with Surat businesses?",
+        a: "No. We work with brands in Surat, across India and worldwide. Being local just means Surat clients can also meet us face to face.",
+      },
+      {
+        q: "What is the difference between you and a regular Shopify development company?",
+        a: "Most Shopify development companies hand over the store at launch. We build the store and then run A/B tests on it, so changes are kept only when they measurably lift conversions.",
+      },
+      {
+        q: "Can you work on my existing Shopify store?",
+        a: "Yes. We can extend and fix your current theme, speed it up, or build a new theme if that is the better long-term option.",
+      },
+      {
+        q: "How much does Shopify development cost?",
+        a: "Every project is quoted to its scope. See the engagement options on this page or our pricing page, or book a free 30-minute call for a quote.",
+      },
+    ],
+  },
+  "shopify-cro-agency-india": {
+    eyebrow: "CRO Agency in India",
+    title: "Shopify CRO Agency in India",
+    h1: "Shopify CRO Agency in India for D2C Brands",
+    keywords: [
+      "Conversion rate optimization",
+      "A/B testing",
+      "D2C brands",
+      "Shopify Plus",
+      "Product page testing",
+      "Full QA",
+    ],
+    intro:
+      "Indian D2C brands spend more every year on Meta and Google ads, but most of that traffic leaves without buying. We are a Shopify CRO agency in India that finds where shoppers drop off, tests the fix and builds the winners into your theme.",
+    seoKeywords: [
+      "Shopify CRO agency India",
+      "CRO agency India",
+      "conversion rate optimization agency India",
+      "ecommerce CRO agency India",
+      "A/B testing agency India",
+      "D2C CRO agency",
+      "Shopify conversion rate optimization India",
+    ],
+    seoTitle: "Shopify CRO Agency in India for D2C Brands | Ingversions",
+    seoDescription:
+      "Shopify CRO agency in India: conversion research, A/B tests designed in Figma, clean builds, full QA and winners shipped into your theme. First test build free.",
+    flow: "ab-testing",
+    pricing: "plans",
+    pricingHeading: "CRO plans with clear prices",
+    pricingSub:
+      "Pick the testing speed that fits your traffic. Every plan includes full QA on every test.",
+    cta: { label: "Claim Your Free Test Build", href: CALENDLY },
+    includedHeading: "What our CRO program covers",
+    included: [
+      {
+        title: "Conversion research",
+        desc: "Analytics, heatmaps, session recordings and reviews to find where shoppers drop off and why.",
+      },
+      {
+        title: "Mobile-first test ideas",
+        desc: "Most Indian shoppers buy on their phones, so every idea is designed and checked on mobile first.",
+      },
+      {
+        title: "Figma variant designs",
+        desc: "Every variation designed for mobile and desktop before any code is written.",
+      },
+      {
+        title: "Clean test builds",
+        desc: "Variants coded, pushed to Git and set up in your testing tool, such as Convert.com.",
+      },
+      {
+        title: "Full QA on every test",
+        desc: "Checked across devices and browsers so your test data can be trusted.",
+      },
+      {
+        title: "Winners shipped",
+        desc: "Winning variations built permanently into your Shopify theme so the lift sticks.",
+      },
+    ],
+    related: {
+      heading: "Proof and next steps",
+      links: [
+        {
+          label: "Rapid Radios: 52 A/B tests, conversion 24% to 41.5%",
+          href: "/case-studies/rapid-radios-shopify-cro-case-study",
+        },
+        {
+          label: "Trust badges vs guarantee copy: +58.62% add-to-cart",
+          href: "/case-studies/shopify-pdp-trust-badges-ab-test",
+        },
+        { label: "Free A/B test calculator", href: "/ab-test-calculator" },
+        { label: "Shopify agency in Surat", href: "/shopify-agency-surat" },
+      ],
+    },
+    faqHeading: "CRO Agency in India: FAQs",
+    faq: [
+      {
+        q: "Where in India are you based?",
+        a: "We are based in Surat, Gujarat, and work with D2C and ecommerce brands across India and worldwide.",
+      },
+      {
+        q: "What does a CRO agency do for a Shopify store?",
+        a: "We find where your store loses buyers, test fixes with A/B tests, and keep only the changes that measurably lift conversions and revenue.",
+      },
+      {
+        q: "How much traffic does my store need for A/B testing?",
+        a: "Enough for tests to reach a reliable answer in a few weeks. Check with our free A/B test calculator, or we will check it with you on a call.",
+      },
+      {
+        q: "Do you work with Shopify Plus stores?",
+        a: "Yes, we work with both Shopify and Shopify Plus stores.",
+      },
+      {
+        q: "Is the first test really free?",
+        a: "Yes. We design, build and QA your first test at no cost, so you can judge our work before you pay.",
+      },
+    ],
+  },
   "shopify-ab-testing-services": {
     eyebrow: "Shopify A/B Testing",
     title: "Shopify A/B Testing Services",
