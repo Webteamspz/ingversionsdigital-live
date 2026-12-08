@@ -62,17 +62,19 @@ const ServicePage = ({ slug }) => {
   const page = pages[slug];
   const visual = VISUALS[page.flow];
   const occasion = useOccasion();
-  const plans = pricingItems(page.pricing).map((item) => ({
-    ...item,
-    ...planPrice(item, occasion),
-  }));
+  const plans = page.pricing
+    ? pricingItems(page.pricing).map((item) => ({
+        ...item,
+        ...planPrice(item, occasion),
+      }))
+    : [];
   const hasExplore = page.related || page.posts?.length;
 
   return (
     <>
       <SEO {...seo[slug]} />
       <Layout header={1} footer={1}>
-        <main>
+        <div>
           <section className={styles.hero}>
             <div className={`container ${styles.heroGrid}`}>
               <div>
@@ -89,17 +91,19 @@ const ServicePage = ({ slug }) => {
                     {page.cta.label}
                     <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
                   </SmartLink>
-                  <Link
-                    to={copy.secondaryCta.href}
-                    className={styles.btnGhost}
-                    data-cta={copy.secondaryCta.label}
-                    data-cta-loc={`${page.title} Hero`}
-                  >
-                    {copy.secondaryCta.label}
-                  </Link>
+                  {page.pricing && (
+                    <Link
+                      to={copy.secondaryCta.href}
+                      className={styles.btnGhost}
+                      data-cta={copy.secondaryCta.label}
+                      data-cta-loc={`${page.title} Hero`}
+                    >
+                      {copy.secondaryCta.label}
+                    </Link>
+                  )}
                 </div>
                 <ul className={styles.assure}>
-                  {copy.assure.map((a) => (
+                  {(page.assure ?? copy.assure).map((a) => (
                     <li key={a}>{a}</li>
                   ))}
                 </ul>
@@ -163,70 +167,72 @@ const ServicePage = ({ slug }) => {
 
           <ProcessFlow tabIds={[page.flow]} />
 
-          <section className={styles.pricing} aria-labelledby="service-pricing">
-            <div className="container">
-              <div className={styles.head}>
-                <span className={styles.eyebrow}>{copy.pricingEyebrow}</span>
-                <h2 id="service-pricing" className={styles.h2}>
-                  {page.pricingHeading}
-                </h2>
-                {page.pricingSub && <p className={styles.headSub}>{page.pricingSub}</p>}
-              </div>
-              <div className={`${styles.pricingGrid} ${plans.length === 3 ? styles.three : ""}`}>
-                {plans.map((item) => (
-                  <article
-                    key={item.name}
-                    className={`${styles.priceCard} ${item.badge ? styles.featured : ""}`}
-                  >
-                    {item.badge && <span className={styles.badge}>{item.badge}</span>}
-                    <h3 className={styles.priceName}>{item.name}</h3>
-                    <p className={styles.price}>
-                      {item.price}
-                      {item.period && <span className={styles.period}>{item.period}</span>}
-                      {item.originalPrice && <s className={styles.was}>{item.originalPrice}</s>}
-                      <WasPrice
-                        was={item.was}
-                        percent={item.percent}
-                        className={styles.was}
-                        corner
-                      />
-                    </p>
-                    <p className={styles.priceDesc}>{item.desc}</p>
-                    <SmartLink
-                      href={item.cta.href}
-                      className={styles.priceCta}
-                      label={item.cta.label}
-                      loc={`${page.title} Pricing`}
+          {plans.length > 0 && (
+            <section className={styles.pricing} aria-labelledby="service-pricing">
+              <div className="container">
+                <div className={styles.head}>
+                  <span className={styles.eyebrow}>{copy.pricingEyebrow}</span>
+                  <h2 id="service-pricing" className={styles.h2}>
+                    {page.pricingHeading}
+                  </h2>
+                  {page.pricingSub && <p className={styles.headSub}>{page.pricingSub}</p>}
+                </div>
+                <div className={`${styles.pricingGrid} ${plans.length === 3 ? styles.three : ""}`}>
+                  {plans.map((item) => (
+                    <article
+                      key={item.name}
+                      className={`${styles.priceCard} ${item.badge ? styles.featured : ""}`}
                     >
-                      {item.cta.label}
-                      <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
-                    </SmartLink>
-                    <ul className={styles.features}>
-                      {item.features.map((f) => (
-                        <li key={f}>
-                          <span className={styles.tick} aria-hidden="true">
-                            <Check size={12} strokeWidth={3.5} />
-                          </span>
-                          {f}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
+                      {item.badge && <span className={styles.badge}>{item.badge}</span>}
+                      <h3 className={styles.priceName}>{item.name}</h3>
+                      <p className={styles.price}>
+                        {item.price}
+                        {item.period && <span className={styles.period}>{item.period}</span>}
+                        {item.originalPrice && <s className={styles.was}>{item.originalPrice}</s>}
+                        <WasPrice
+                          was={item.was}
+                          percent={item.percent}
+                          className={styles.was}
+                          corner
+                        />
+                      </p>
+                      <p className={styles.priceDesc}>{item.desc}</p>
+                      <SmartLink
+                        href={item.cta.href}
+                        className={styles.priceCta}
+                        label={item.cta.label}
+                        loc={`${page.title} Pricing`}
+                      >
+                        {item.cta.label}
+                        <ArrowRight size={16} strokeWidth={2.5} aria-hidden="true" />
+                      </SmartLink>
+                      <ul className={styles.features}>
+                        {item.features.map((f) => (
+                          <li key={f}>
+                            <span className={styles.tick} aria-hidden="true">
+                              <Check size={12} strokeWidth={3.5} />
+                            </span>
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+                <div className={styles.seeAllRow}>
+                  <Link
+                    to="/pricing"
+                    className={styles.textLink}
+                    data-cta={copy.seeAllPricing}
+                    data-cta-loc={`${page.title} Pricing`}
+                  >
+                    {copy.seeAllPricing}
+                    <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-              <div className={styles.seeAllRow}>
-                <Link
-                  to="/pricing"
-                  className={styles.textLink}
-                  data-cta={copy.seeAllPricing}
-                  data-cta-loc={`${page.title} Pricing`}
-                >
-                  {copy.seeAllPricing}
-                  <ArrowUpRight size={18} strokeWidth={2.5} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </section>
+            </section>
+          )}
 
           {hasExplore && (
             <section className={styles.explore} aria-labelledby="explore-heading">
@@ -275,7 +281,7 @@ const ServicePage = ({ slug }) => {
 
           <FAQ heading={page.faqHeading} list={page.faq} />
           <PricingBottomCta />
-        </main>
+        </div>
       </Layout>
     </>
   );

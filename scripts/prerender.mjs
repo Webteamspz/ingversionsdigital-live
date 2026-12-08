@@ -15,7 +15,13 @@ const vite = await createServer({
 try {
   const { default: SEO } = await vite.ssrLoadModule("/src/components/SEO/SEO.jsx");
   const blog = await vite.ssrLoadModule("/src/data/blog/blogSeo.js");
-  const shell = await readFile("dist/index.html", "utf8");
+  // The <noscript> fallback in index.html repeats the home page's h1 and copy. A prerendered
+  // page already carries its real content in #root, so drop the fallback there: otherwise every
+  // page ships two h1s and the same home-page text.
+  const shell = (await readFile("dist/index.html", "utf8")).replace(
+    /\s*<noscript>[\s\S]*?<\/noscript>/,
+    "",
+  );
 
   const { render } = await vite.ssrLoadModule("/src/entry-server.jsx");
   const pages = Object.entries(seo).map(([key, props]) => [

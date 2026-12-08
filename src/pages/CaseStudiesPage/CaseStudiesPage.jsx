@@ -214,7 +214,7 @@ const CaseStudiesPage = () => {
     <>
       <SEO {...seo.caseStudies} />
       <Layout header={1} footer={1}>
-        <main>
+        <div>
           <section className={styles.hero}>
             <div className="container">
               <span className={styles.tag}>{page.tag}</span>
@@ -260,7 +260,7 @@ const CaseStudiesPage = () => {
           ))}
 
           <PricingBottomCta />
-        </main>
+        </div>
       </Layout>
     </>
   );

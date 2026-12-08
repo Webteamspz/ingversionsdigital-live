@@ -26,6 +26,18 @@ const localBusinessJsonLd = {
   "@type": "ProfessionalService",
   "@id": "https://ingversionsdigital.com/#organization",
   name: "Ingversions Digital",
+  // Spelling variants people search for the brand, so Google ties them to this business.
+  alternateName: [
+    "Ingversions",
+    "Ingversion",
+    "Ingversions Digital Pvt. Ltd.",
+    "Ingversion Digital",
+    "Ing Versions Digital",
+    "IngversionsDigital",
+    "Inversions Digital",
+    "Ingvertions Digital",
+    "Ingversions Digital Surat",
+  ],
   url: "https://ingversionsdigital.com/",
   description:
     "CRO, A/B testing and Shopify development agency in Surat, Gujarat, India, working with ecommerce brands worldwide.",
@@ -118,6 +130,10 @@ const seo = {
       "Shopify development",
       "Shopify Plus agency",
       "ecommerce CRO",
+      "Ingversions Digital",
+      "Ingversions",
+      "Ingversion Digital",
+      "Inversions Digital",
     ],
     path: "/",
     jsonLd: [faqJsonLd(data.faq.list), localBusinessJsonLd],
@@ -304,7 +320,7 @@ const seo = {
   qaChecklist: {
     title: "Free Shopify A/B Test QA Checklist (PDF) | Ingversions",
     description:
-      "Download the free 14-page QA checklist for Shopify A/B tests: 230+ checks for design, 360px to 4K responsiveness, flicker, tracking, Add to Cart, pricing and discounts.",
+      "Free 14-page QA checklist for Shopify A/B tests: 230+ checks for design, 360px to 4K responsiveness, flicker, tracking, Add to Cart, pricing and discounts.",
     keywords: [
       "QA checklist",
       "A/B test QA checklist",
