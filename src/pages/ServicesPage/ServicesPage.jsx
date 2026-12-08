@@ -46,7 +46,7 @@ const ServicesPage = () => (
   <>
     <SEO {...seo.services} />
     <Layout header={1} footer={1}>
-      <main>
+      <div>
         <section className={styles.hero}>
           <div className={`container ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
@@ -227,7 +227,7 @@ const ServicesPage = () => (
 
         <ToolsMarquee />
         <PricingBottomCta />
-      </main>
+      </div>
     </Layout>
   </>
 );

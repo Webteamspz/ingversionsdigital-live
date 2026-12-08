@@ -320,7 +320,7 @@ const seo = {
   qaChecklist: {
     title: "Free Shopify A/B Test QA Checklist (PDF) | Ingversions",
     description:
-      "Download the free 14-page QA checklist for Shopify A/B tests: 230+ checks for design, 360px to 4K responsiveness, flicker, tracking, Add to Cart, pricing and discounts.",
+      "Free 14-page QA checklist for Shopify A/B tests: 230+ checks for design, 360px to 4K responsiveness, flicker, tracking, Add to Cart, pricing and discounts.",
     keywords: [
       "QA checklist",
       "A/B test QA checklist",

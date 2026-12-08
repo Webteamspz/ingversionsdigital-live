@@ -65,7 +65,7 @@ const ExtensionPage = ({ slug }) => {
     <>
       <SEO {...seo[slug]} />
       <Layout header={1} footer={1}>
-        <main>
+        <div>
           <section className={styles.hero}>
             <div className={`container ${styles.heroGrid}`}>
               <div>
@@ -205,7 +205,7 @@ const ExtensionPage = ({ slug }) => {
           )}
 
           <FAQ heading={page.faqHeading} list={page.faq} />
-        </main>
+        </div>
 
         <dialog
           ref={dialogRef}
