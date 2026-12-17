@@ -2,9 +2,9 @@
 
 The site is static. GitHub Actions builds it and copies `dist/` to the Hostinger **web hosting**
 plan over SSH (`rsync`). Nothing is built on the host, so a failed build never touches the site.
-It ran in Docker on a VPS until December 2026; `Dockerfile`, `nginx.conf` and
-`docker-compose.*.yml` are kept only as the way back until that VPS is cancelled, and no longer
-take part in a deploy.
+It ran in Docker on a VPS until 17 December 2026; the copies there are stopped. `Dockerfile`,
+`nginx.conf` and `docker-compose.*.yml` are kept only as the way back until that VPS is
+cancelled, and no longer take part in a deploy. DNS is in Cloudflare (proxied, SSL mode Full).
 
 ## Branches
 
