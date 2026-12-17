@@ -184,11 +184,13 @@ jobs:
           rsync -rlz --checksum --chmod=D755,F644 --delete-after --exclude='/.well-known/' --exclude='/staging/' dist/ "$target"
 
       # Asks the hosting server itself, so this also works before the domain points to it
-      # and a Cloudflare cache cannot hide a failed copy. Plain http, because the host refuses
-      # https until it has a certificate for the domain; the header skips our http -> https redirect.
+      # and a Cloudflare cache cannot hide a failed copy. It starts on http, because the host
+      # refuses https until it has a certificate for the domain (the header skips our own redirect),
+      # and follows the host's redirect to https once it has one. -k: an expired certificate is not
+      # a failed copy.
       - name: Check the new version is served
         run: |
-          get() { curl -s --max-time 20 --resolve "$DOMAIN:80:$SSH_HOST" -H 'X-Forwarded-Proto: https' "$@"; }
+          get() { curl -skL --max-time 20 --resolve "$DOMAIN:80:$SSH_HOST" --resolve "$DOMAIN:443:$SSH_HOST" -H 'X-Forwarded-Proto: https' "$@"; }
           for try in 1 2 3 4 5 6; do
             live=$(get "http://$DOMAIN/healthz.txt?$GITHUB_SHA" || true)
             [ "$live" = "$GITHUB_SHA" ] && break
