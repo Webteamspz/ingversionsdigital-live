@@ -69,10 +69,10 @@ That's it — no database, no backend, no build step needed to start developing.
 | Format | Prettier 3 (`.prettierrc.json`, 100-char lines; LF line endings via `.gitattributes`) | `npm run format` |
 | Unit tests | Node's built-in `node:test` | `npm test`; runs `src/**/*.test.js`. Pure logic only (e.g. `src/utils/abtest.js` for `/ab-test-calculator`), no UI tests, no framework |
 | Image pipeline | `sharp` (dev-only script) | `scripts/convert-images.mjs`, see [Images](#images-format-and-optimization) |
-| Hosting | Docker + nginx, no SSH | see [Branches & Deployment](#branches--deployment) and `DEPLOYMENT.md` |
+| Hosting | Hostinger web hosting (static files) | see [Branches & Deployment](#branches--deployment) and `DEPLOYMENT.md` |
 
 Nothing here needs a database, a server-side runtime, or an API backend — this is a
-static site (Vite builds it to plain HTML/CSS/JS, served by nginx in a container).
+static site (Vite builds it to plain HTML/CSS/JS, served by Hostinger web hosting).
 
 ---
 
@@ -96,7 +96,7 @@ src/
 public/assets/         Static images/fonts, served as-is (webp/jpg, optimized — see below)
 scripts/convert-images.mjs   One-off script: resize+convert new images to webp
 docs/                  You are here
-DEPLOYMENT.md          Infra: Docker, Hostinger, DNS, GitHub Actions secrets
+DEPLOYMENT.md          Infra: Hostinger web hosting, DNS, GitHub Actions secrets
 ```
 
 **Component convention:** every component is a folder with a matching `.jsx` and
@@ -138,12 +138,10 @@ lazy-loading content that's needed immediately just adds a network waterfall and
 new **page**, lazy-load it like the others. If you add a new **homepage section**, import
 it eagerly like the existing ones in `Home.jsx`.
 
-**Adding a route also means editing `nginx.conf`.** nginx serves the app shell with `200`
-only for the routes in its `location ~ ^/(projects|pricing|...)` regex and returns a real
-`404` status for every other URL (the SPA still renders `NotFound`). Forget to add the new
-path there and the page will 404 in production. The blog is the exception: `/blog` and
-`/blog/<slug>` have their own two location blocks that serve the prerendered
-`blog.html` / `blog/<slug>.html`, and an unknown slug (no file) returns a real `404`.
+**A route needs its `seoData.js` entry to exist on the server.** `hosting/htaccess` serves
+`/<route>` from the `<route>.html` that `scripts/prerender.mjs` writes for that entry, and
+returns a real `404` status for every other URL (the SPA still renders `NotFound`). Forget
+the entry and the page will 404 when opened directly.
 
 `ScrollManager` (also in `App.jsx`) handles two behaviors on every navigation: scroll to
 top on a plain route change, or smooth-scroll to a `#hash` target (including waiting for
@@ -243,10 +241,8 @@ wraps the entire app in a login screen before rendering anything — credentials
 remembered in `sessionStorage` for that tab. This exists purely to keep the staging site
 private from search engines and random visitors while still being reachable at a public
 URL for review. Production builds don't set `VITE_APP_ENV=staging`, so the gate is a
-no-op there. The staging image only gets `VITE_APP_ENV`, `VITE_STAGING_USERS` and the other
-`VITE_*` values if `Dockerfile` and `docker-compose.stage.yml` pass them as build args with
-`BUILD_MODE=staging`; if those are stripped, the gate silently vanishes and the contact form
-loses its endpoint. `<SEO>` also forces `noindex` on every page when `isStaging` is true.
+no-op there. The staging build step in `.github/workflows/deploy.yml` sets `VITE_APP_ENV` and
+`VITE_STAGING_USERS`; if those are stripped, the gate silently vanishes. `<SEO>` also forces `noindex` on every page when `isStaging` is true.
 
 **`src/config/deploy.js`** exposes `isProduction` / `isStaging` / `stagingFeaturesEnabled`
 if you ever need environment-specific behavior in a component:
@@ -377,7 +373,7 @@ breadcrumb JSON-LD either: the Home page passes its FAQ via `jsonLd`, and other 
 Each route's head tags live in `src/data/seoData.js`; pages spread their entry into `<SEO>` (`<SEO {...seo.pricing} />`). After `vite build`, `scripts/prerender.mjs` renders `<SEO>` for every entry and writes `dist/<route>.html` (plus `index.html` for Home and `404.html` for NotFound) with those tags marked `data-prerender`, so crawlers that do not run JavaScript get a real title, description, canonical, and share image. `src/main.jsx` removes the `data-prerender` copies before mounting, so the live DOM still has one of each. The page body is prerendered too: `src/entry-server.jsx` renders the whole app for that URL (React's `prerenderToNodeStream`, which waits for lazy routes), so the raw HTML has the text and `<a href>` links. The body copy is wrapped in `<div id="root" data-prerendered>`, hidden by `style.css`; `main.jsx` clears it and renders the app fresh, so visitors see exactly what they did before. Components must therefore not touch `window`/`document` while rendering (read them in effects, or guard with `typeof window !== "undefined"`); the build fails with the route name if one throws.
 
 `seoData.js` is imported by plain Node in that script, so keep it free of JSX and write
-its relative imports with the `.js` extension. `nginx.conf` serves each known route from
+its relative imports with the `.js` extension. `hosting/htaccess` serves each route from
 its `<route>.html` and real 404s from `404.html`.
 
 The default share image is `public/assets/seo/og-image.jpg` (1200x630). The committed file
@@ -535,17 +531,14 @@ The `guard-production` job in `.github/workflows/deploy.yml` fails a pull reques
 `production` that would change these files, unless it carries the `allow-protected-files`
 label (the docs and `graphify-out/` rule can't be overridden). Every deploy also waits for
 the `check` job: tests, lint, repo rules (`graphify-out/`, `clamp()`, analytics in
-`index.html`, the production Dockerfile's GTM/Clarity IDs) and the build.
+`index.html`) and the build.
 
-**The `/blog` nginx rule must be added to production by hand.** Production keeps its
-own `nginx.conf`, so the first time the blog is merged to `production`, copy the two
-`/blog` location blocks from `dev`'s `nginx.conf` into production's. Without them every
-`/blog` URL returns 404 there. After `/blog` is live, the old blog project 301-redirects
+After `/blog` is live, the old blog project 301-redirects
 `blog.ingversionsdigital.com/<slug>` to `/blog/<slug>`. That redirect is set up in the old
 blog repo, not here.
 
-For the actual infrastructure — Docker images, Hostinger's no-SSH deploy API, GitHub
-Actions secrets, Cloudflare DNS records, and where to find build logs on the VPS — see
+For the actual infrastructure — the web hosting, the SSH copy, GitHub Actions secrets,
+server rules and Cloudflare DNS records — see
 **[`DEPLOYMENT.md`](../DEPLOYMENT.md)**. This guide covers the *code*; that one covers
 the *infrastructure*.
 
@@ -567,8 +560,8 @@ same shape in `src/data/pricingData.js`.
 
 ### Add a new service page
 
-1. Add an entry to `src/data/servicePagesData.js`, keyed by the URL slug. `flow` names a tab id in `data.processFlow.tabs` (`src/data/siteData.js`); `pricing` is `"plans"` (the CRO plan cards), `"dev"` (the agency / white-label plans) or `"engagement"` (the engagement models). An optional `related: { heading, links: [{ label, href }] }` adds a list of internal links above the FAQ. A case study gets its own page by adding its `siteData.caseStudies` id to `STUDY_PAGES` in `App.jsx`, a `seoData.js` entry with `path: "/case-studies/<id>"`, the nginx regex entry and a sitemap URL.
-2. That one entry generates the route in `src/App.jsx` and the head tags in `src/data/seoData.js`. Add the slug to the route regex in `nginx.conf` (on `production` too, which keeps its own copy) and to `public/sitemap.xml`.
+1. Add an entry to `src/data/servicePagesData.js`, keyed by the URL slug. `flow` names a tab id in `data.processFlow.tabs` (`src/data/siteData.js`); `pricing` is `"plans"` (the CRO plan cards), `"dev"` (the agency / white-label plans) or `"engagement"` (the engagement models). An optional `related: { heading, links: [{ label, href }] }` adds a list of internal links above the FAQ. A case study gets its own page by adding its `siteData.caseStudies` id to `STUDY_PAGES` in `App.jsx`, a `seoData.js` entry with `path: "/case-studies/<id>"` and a sitemap URL.
+2. That one entry generates the route in `src/App.jsx` and the head tags in `src/data/seoData.js`. Add the slug to `public/sitemap.xml`.
 3. To link it from the homepage Services cards, give that service `href: "/<slug>"` and a `linkLabel` in `data.services.list`.
 
 ### Add a blog post
@@ -577,12 +570,12 @@ same shape in `src/data/pricingData.js`.
 2. Add its cover to `public/assets/blog/covers/` as `.webp`, then run `node scripts/blog-thumbs.mjs` for its card thumbnail.
 3. `npm run dev`, open `/blog/<slug>`, check it at phone width, then `npm run build`.
 
-No route, sitemap, nginx or `seoData.js` change is needed.
+No route, sitemap or `seoData.js` change is needed.
 
 ### Add a brand-new page
 
 1. Create `src/pages/YourPage/YourPage.jsx` — wrap in `<Layout header={1} footer={1}>`, add an entry to `src/data/seoData.js` and render `<SEO {...seo.yourPage} />`.
-2. Add the route in `src/App.jsx`, lazy-loaded like the other non-home pages. Also add the path to the route regex in `nginx.conf`, and to `public/sitemap.xml` if it should be indexed.
+2. Add the route in `src/App.jsx`, lazy-loaded like the other non-home pages. Also add the path to `public/sitemap.xml` if it should be indexed.
 3. Build the page from new or existing components under `src/components/`.
 
 ### Add a new homepage section

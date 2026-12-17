@@ -66,9 +66,5 @@ git push -q origin "$commit:refs/heads/$branch"
 
 echo "Pushed $branch: one commit on top of production, stage $stage."
 git diff --stat origin/production "$commit" | tail -1
-if ! git diff --quiet origin/production origin/stage -- nginx.conf; then
-  echo "Note: nginx.conf differs between stage and production. If this release adds a page,"
-  echo "add its route to production's nginx.conf in this branch and use the allow-protected-files label."
-fi
 repo=$(git remote get-url origin | sed -E 's#^(https://)?([^@]*@)?#https://#; s#git@github.com:#https://github.com/#; s#\.git$##')
 echo "Open the PR: $repo/compare/production...$branch?expand=1"

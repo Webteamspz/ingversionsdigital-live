@@ -44,16 +44,13 @@ so the squash-merge PR shows only this release instead of every old commit.
 `.github/workflows/deploy.yml` enforces this on pull requests into `production`
 (`guard-production` job), and every deploy waits for the `check` job (tests, lint,
 these rules, build). Use the `allow-protected-files` label only for an intended
-production-only change, such as a new route in production's `nginx.conf`.
+production-only change.
 
 ## The blog lives at /blog
 
 The blog moved in from the old `blog.ingversionsdigital.com` Next.js app. Header,
 Footer and BlogSlider link to `/blog` directly (the old `alert()` experiment is
-gone). Because `nginx.conf` is excluded from the `stage` → `production` merge,
-the two `/blog` location blocks must be added to production's own `nginx.conf`
-the first time the blog is merged, or every `/blog` URL 404s there. Once `/blog`
-is live in production, the old blog project 301-redirects
+gone). Once `/blog` is live in production, the old blog project 301-redirects
 `blog.ingversionsdigital.com/<slug>` to `/blog/<slug>`; that is done in the old
 blog repo, not here.
 

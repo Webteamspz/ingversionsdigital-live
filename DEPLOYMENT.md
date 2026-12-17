@@ -1,64 +1,51 @@
-# Hostinger Docker Manager Deployment
+# Hostinger Web Hosting Deployment
 
-This project uses the same no-SSH Hostinger Docker Manager deployment style as `hrms-payroll`.
-
-GitHub Actions calls Hostinger's Docker API. Hostinger builds the Docker Compose project from this GitHub repository.
+The site is static. GitHub Actions builds it and copies `dist/` to the Hostinger **web hosting**
+plan over SSH (`rsync`). Nothing is built on the host, so a failed build never touches the site.
+It ran in Docker on a VPS until December 2026; `Dockerfile`, `nginx.conf` and
+`docker-compose.*.yml` are kept only as the way back until that VPS is cancelled, and no longer
+take part in a deploy.
 
 ## Branches
 
 - Push to `stage` deploys `staging.ingversionsdigital.com`
 - Push to `production` deploys `ingversionsdigital.com` and `www.ingversionsdigital.com`
-- Before deploying, the `check` job runs `npm test`, `npm run lint`, the repo rules (no committed `graphify-out/`, no `clamp()` in CSS, no analytics in `index.html`, production `Dockerfile` keeps the GTM/Clarity ID defaults) and the build. A failure stops the deploy. It also runs on pull requests into `dev`, `stage` and `production`.
-- Pull requests into `production` also run `guard-production`, which fails if the merge would change production-only files, or add or update `docs/DEVELOPER_GUIDE.md`, `docs/site-docs/` or the `graphify-out/` ignore rule. Add the `allow-protected-files` label to let an intended production-only file change through (e.g. a new route in `nginx.conf`); the docs rule has no override.
+- Before deploying, the `check` job runs `npm test`, `npm run lint`, the repo rules (no committed `graphify-out/`, no `clamp()` in CSS, no analytics in `index.html`) and the build. A failure stops the deploy. It also runs on pull requests into `dev`, `stage` and `production`.
+- The `deploy` job stops if a production build lost the GTM / Clarity IDs, or if the staging login list is empty. After the copy it asks the hosting server for `/healthz.txt` (the deployed commit) and a few pages, and fails if the new version is not served.
+- Pull requests into `production` also run `guard-production`, which fails if the merge would change production-only files, or add or update `docs/DEVELOPER_GUIDE.md`, `docs/site-docs/` or the `graphify-out/` ignore rule. Add the `allow-protected-files` label to let an intended production-only file change through; the docs rule has no override.
 
 ## GitHub Settings
 
 Repository secrets:
 
 ```txt
-HOSTINGER_API_KEY
-HOSTINGER_PERSONAL_ACCESS_TOKEN
+WEBHOST_SSH_KEY       private key; its public half is in hPanel -> Advanced -> SSH Access
+STAGING_USERS_JSON    staging logins, {"username":"password"}
 ```
 
-Repository variable:
+Repository variables:
 
 ```txt
-HOSTINGER_VM_ID
+WEBHOST_SSH_HOST          IP address of the web hosting
+WEBHOST_SSH_PORT          65002
+WEBHOST_SSH_USER          hosting account username
+WEBHOST_KNOWN_HOSTS       output of: ssh-keyscan -p 65002 -t ed25519 <host>
+WEBHOST_PATH_PRODUCTION   .../domains/ingversionsdigital.com/public_html
+WEBHOST_PATH_STAGING      .../domains/ingversionsdigital.com/public_html/staging
 ```
 
-The current workflow uses `HOSTINGER_API_KEY` and `HOSTINGER_VM_ID` directly. `HOSTINGER_PERSONAL_ACCESS_TOKEN` may still be needed by Hostinger for private repo access, matching the existing HRMS setup.
+The plan (Single Web Hosting) holds one website, so staging is a subdomain whose folder sits
+inside the live site. The live deploy skips that folder, and `hosting/htaccess` answers 404 for
+`ingversionsdigital.com/staging`.
 
-## Docker Projects
-
-Production:
-
-```txt
-project: ingversionsdigital-live
-compose: docker-compose.production.yml
-direct test: http://72.62.226.183:8090
-```
-
-Staging:
-
-```txt
-project: ingversionsdigital-live-stage
-compose: docker-compose.stage.yml
-direct test: http://72.62.226.183:8091
-```
+**A deploy deletes every file on the host that is not in `dist/`** (except `.well-known/` and
+`staging/`). Never put files in `public_html` by hand; keep backups outside it.
 
 ## Build Modes
 
-Production Docker builds use:
-
-```bash
-npm run build:production
-```
-
-Staging Docker builds use:
-
-```bash
-npm run build:staging
-```
+Production uses `npm run build:production`, staging uses `npm run build:staging` with
+`VITE_APP_ENV=staging`. Public values such as `VITE_GTM_ID` and `VITE_CLARITY_ID` are set in the
+build steps of `.github/workflows/deploy.yml`, so check there if analytics stop working.
 
 Use this helper when adding staging-only behavior:
 
@@ -71,53 +58,34 @@ if (stagingFeaturesEnabled) {
 ```
 
 Adjust the relative import path based on the component file location.
+`VITE_DEPLOY_ENV` and `VITE_ENABLE_STAGING_FEATURES` are optional overrides read in
+`src/config/deploy.js`; no tracked `.env.*` file sets them (real `.env` files are gitignored).
 
-The environment is the Vite build mode (`--mode production` / `--mode staging`), chosen by
-`BUILD_MODE` in the compose file. `VITE_DEPLOY_ENV` and `VITE_ENABLE_STAGING_FEATURES` are
-optional overrides read in `src/config/deploy.js`; no tracked `.env.*` file sets them (real
-`.env` files are gitignored). Public values such as `VITE_GTM_ID` and `VITE_CLARITY_ID` must reach the Docker build as compose build args, so check the
-Hostinger project environment if analytics stop working. The contact form needs no build arg: it writes to Firestore
-(project `ingversions-digital`, default in `src/utils/submitLead.js`), so check the Firestore
-rules in the Firebase console if submissions fail.
+The contact form needs no build value: it writes to Firestore (project `ingversions-digital`,
+default in `src/utils/submitLead.js`), so check the Firestore rules in the Firebase console if
+submissions fail.
 
-## nginx routing
+## Server rules: `hosting/htaccess`
 
-`nginx.conf` serves the app shell with `200` only for known routes (the
-`location ~ ^/(projects|pricing|...)` block) and returns a real `404` for everything else,
-so soft-404s are not indexed. Add any new route from `src/App.jsx` to that regex.
-Known routes are served from the `<route>.html` files that `scripts/prerender.mjs` writes
-at build time (falling back to `index.html`), and 404s from `404.html`.
-`www.ingversionsdigital.com` is redirected (301) to the apex domain in the same file.
+The workflow copies `hosting/htaccess` to the site root as `.htaccess`. It travels from `stage` to
+`production` like any other code. It does these jobs:
+
+- Serves `/pricing` from `pricing.html`, and so on. A page exists exactly when
+  `scripts/prerender.mjs` wrote its file, so **a new route needs no change here**, and everything
+  else is a real `404` with `404.html`.
+- Redirects `www` to the main domain, http to https, and old addresses to their new pages.
+- Sends the security headers. The Content-Security-Policy lists every outside domain the site may
+  call: add a new one there or the browser will block it.
+- Caches hashed assets for a year; pages are checked on every visit.
 
 ## Cloudflare DNS
 
 ```txt
-A      ingversionsdigital.com          72.62.226.183           Proxied
-A      staging                         72.62.226.183           Proxied
+A      ingversionsdigital.com          <web hosting IP>        Proxied
+A      staging                         <web hosting IP>        Proxied
 CNAME  www                             ingversionsdigital.com  Proxied
 ```
 
-Remove the old website records:
-
-```txt
-A      ingversionsdigital.com          86.38.243.134
-AAAA   ingversionsdigital.com          2a02:4780:11:1434:0:2fdc:424c:2
-```
-
-Only add an `AAAA` record if the new VPS has an IPv6 address.
-
-## VPS Logs
-
-Staging:
-
-```bash
-cat /docker/ingversionsdigital-live-stage/.build.log
-docker ps -a --filter name=ingversionsdigital-live-stage
-```
-
-Production:
-
-```bash
-cat /docker/ingversionsdigital-live/.build.log
-docker ps -a --filter name=ingversionsdigital-live-production
-```
+Do not touch the Microsoft 365 records (MX, TXT, autodiscover, DKIM); email depends on them.
+The hosting's own SSL certificate must be valid too, because Cloudflare connects to it over https:
+hPanel -> Security -> SSL.
