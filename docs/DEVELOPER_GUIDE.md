@@ -241,12 +241,8 @@ wraps the entire app in a login screen before rendering anything — credentials
 remembered in `sessionStorage` for that tab. This exists purely to keep the staging site
 private from search engines and random visitors while still being reachable at a public
 URL for review. Production builds don't set `VITE_APP_ENV=staging`, so the gate is a
-<<<<<<< HEAD
-no-op there.
-=======
 no-op there. The staging build step in `.github/workflows/deploy.yml` sets `VITE_APP_ENV` and
 `VITE_STAGING_USERS`; if those are stripped, the gate silently vanishes. `<SEO>` also forces `noindex` on every page when `isStaging` is true.
->>>>>>> 8a18430 (Deploy to Hostinger web hosting instead of the VPS)
 
 **`src/config/deploy.js`** exposes `isProduction` / `isStaging` / `stagingFeaturesEnabled`
 if you ever need environment-specific behavior in a component:

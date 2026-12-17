@@ -78,10 +78,7 @@ A lower-priority document must not silently override an explicit higher-priority
 
 - Build modes: `development` (default), `staging`, `production`. Set via the `npm run build:staging` / `build:production` scripts.
 - `StagingLogin` gates the whole app when `VITE_APP_ENV=staging`, checking `VITE_STAGING_USERS` (a JSON `username: password` map) against `sessionStorage`.
-<<<<<<< HEAD
-=======
 - The staging build in `.github/workflows/deploy.yml` must set `VITE_APP_ENV=staging` and `VITE_STAGING_USERS`; without them the gate silently disappears. Staging pages are also forced `noindex` by `<SEO>` via `isStaging`.
->>>>>>> 8a18430 (Deploy to Hostinger web hosting instead of the VPS)
 - This gate is a review speed-bump, not a security boundary. Never rely on it to protect anything.
 - The real config values are `VITE_GTM_ID`, `VITE_CLARITY_ID` and the optional `VITE_FIREBASE_PROJECT_ID` (defaults to `ingversions-digital` in code, so forms work without a build arg). All are public browser values.
 
