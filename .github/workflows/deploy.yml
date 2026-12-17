@@ -104,27 +104,24 @@ jobs:
 
   # Builds here, then copies dist/ to Hostinger web hosting over SSH. Nothing is
   # built on the host, so a failed build never touches the site.
+  # Some GitHub runners cannot reach Hostinger at all (about 1 in 6, December 2026), and trying
+  # again on the same runner does not help. Such a runner stops early and hands over to a fresh
+  # one: deploy -> deploy-2 -> deploy-3 -> deploy-4. The last one fails if it cannot connect either.
   deploy:
     needs: check
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
+    outputs: &deploy-outputs
+      reached: ${{ steps.reach.outputs.ok }}
+    env: &deploy-env
       DOMAIN: ${{ github.ref_name == 'production' && 'ingversionsdigital.com' || 'staging.ingversionsdigital.com' }}
       SITE_PATH: ${{ github.ref_name == 'production' && vars.WEBHOST_PATH_PRODUCTION || vars.WEBHOST_PATH_STAGING }}
       SSH_HOST: ${{ vars.WEBHOST_SSH_HOST }}
       SSH_PORT: ${{ vars.WEBHOST_SSH_PORT }}
       SSH_USER: ${{ vars.WEBHOST_SSH_USER }}
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
+    steps: &deploy-steps
       - name: Check the hosting settings
         run: |
           for name in SITE_PATH SSH_HOST SSH_PORT SSH_USER; do
@@ -136,12 +133,38 @@ jobs:
             *) echo "::error::SITE_PATH must end in /public_html or /public_html/staging."; exit 1 ;;
           esac
 
-      - run: npm ci
+      - name: Can this runner reach the web hosting?
+        id: reach
+        run: |
+          for try in 1 2 3; do
+            if timeout 10 bash -c "</dev/tcp/$SSH_HOST/$SSH_PORT" 2>/dev/null; then
+              echo "ok=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            sleep 5
+          done
+          echo "ok=false" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_JOB" = deploy-4 ]; then
+            echo "::error::Four GitHub runners could not reach the web hosting. The site is unchanged. Check that the hosting is up, then re-run this job."; exit 1
+          fi
+          echo "::warning::This GitHub runner cannot reach the web hosting. Trying another one."
+
+      - name: Checkout repository
+        if: steps.reach.outputs.ok == 'true'
+        uses: actions/checkout@v5
+
+      - if: steps.reach.outputs.ok == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - if: steps.reach.outputs.ok == 'true'
+        run: npm ci
 
       # Public analytics IDs. src/gtm.js only loads them after cookie consent.
       # Losing them silently turns analytics off (the Oct 2026 incident).
       - name: Build production
-        if: github.ref_name == 'production'
+        if: steps.reach.outputs.ok == 'true' && github.ref_name == 'production'
         env:
           VITE_GTM_ID: GTM-P5BGX7H7
           VITE_CLARITY_ID: wqx46kxwy8
@@ -151,7 +174,7 @@ jobs:
             || { echo "::error::The build lost the GTM / Clarity IDs."; exit 1; }
 
       - name: Build staging
-        if: github.ref_name == 'stage'
+        if: steps.reach.outputs.ok == 'true' && github.ref_name == 'stage'
         env:
           VITE_APP_ENV: staging
           VITE_STAGING_USERS: ${{ secrets.STAGING_USERS_JSON }}
@@ -160,6 +183,7 @@ jobs:
           npm run build:staging
 
       - name: Add the server rules
+        if: steps.reach.outputs.ok == 'true'
         run: |
           cp hosting/htaccess dist/.htaccess
           echo "$GITHUB_SHA" > dist/healthz.txt
@@ -168,6 +192,7 @@ jobs:
           fi
 
       - name: Copy to the web hosting
+        if: steps.reach.outputs.ok == 'true'
         env:
           SSH_KEY: ${{ secrets.WEBHOST_SSH_KEY }}
           KNOWN_HOSTS: ${{ vars.WEBHOST_KNOWN_HOSTS }}
@@ -189,6 +214,7 @@ jobs:
       # and follows the host's redirect to https once it has one. -k: an expired certificate is not
       # a failed copy.
       - name: Check the new version is served
+        if: steps.reach.outputs.ok == 'true'
         run: |
           get() { curl -skL --max-time 20 --resolve "$DOMAIN:80:$SSH_HOST" --resolve "$DOMAIN:443:$SSH_HOST" -H 'X-Forwarded-Proto: https' "$@"; }
           for try in 1 2 3 4 5 6; do
@@ -207,3 +233,30 @@ jobs:
           check /blog 200
           check /case-studies 200
           check /no-such-page 404
+
+  deploy-2:
+    needs: deploy
+    if: needs.deploy.outputs.reached == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: *deploy-outputs
+    env: *deploy-env
+    steps: *deploy-steps
+
+  deploy-3:
+    needs: deploy-2
+    if: needs.deploy-2.outputs.reached == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: *deploy-outputs
+    env: *deploy-env
+    steps: *deploy-steps
+
+  deploy-4:
+    needs: deploy-3
+    if: needs.deploy-3.outputs.reached == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: *deploy-outputs
+    env: *deploy-env
+    steps: *deploy-steps
