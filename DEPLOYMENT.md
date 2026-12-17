@@ -11,7 +11,7 @@ cancelled, and no longer take part in a deploy. DNS is in Cloudflare (proxied, S
 - Push to `stage` deploys `staging.ingversionsdigital.com`
 - Push to `production` deploys `ingversionsdigital.com` and `www.ingversionsdigital.com`
 - Before deploying, the `check` job runs `npm test`, `npm run lint`, the repo rules (no committed `graphify-out/`, no `clamp()` in CSS, no analytics in `index.html`) and the build. A failure stops the deploy. It also runs on pull requests into `dev`, `stage` and `production`.
-- The `deploy` job stops if a production build lost the GTM / Clarity IDs, or if the staging login list is empty. After the copy it asks the hosting server for `/healthz.txt` (the deployed commit) and a few pages, and fails if the new version is not served.
+- The `deploy` job stops if a production build lost the GTM / Clarity IDs, or if the staging login list is empty. Some GitHub runners cannot reach Hostinger; the job then hands over to a fresh runner (`deploy-2` to `deploy-4`), so skipped or extra deploy jobs in a run are normal. After the copy it asks the hosting server for `/healthz.txt` (the deployed commit) and a few pages, and fails if the new version is not served.
 - Pull requests into `production` also run `guard-production`, which fails if the merge would change production-only files, or add or update `docs/DEVELOPER_GUIDE.md`, `docs/site-docs/` or the `graphify-out/` ignore rule. Add the `allow-protected-files` label to let an intended production-only file change through; the docs rule has no override.
 
 ## GitHub Settings
