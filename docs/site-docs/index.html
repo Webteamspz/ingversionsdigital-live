@@ -112,7 +112,7 @@ npm run build:production   # mode=production, the real public build</code></pre>
             </li>
             <li>docs/ — DEVELOPER_GUIDE.md (full onboarding doc) and this documentation page</li>
             <li>scripts/convert-images.mjs — resizes/converts images to .webp via sharp</li>
-            <li>Dockerfile, nginx.conf, docker-compose.*.yml — production/staging container build</li>
+            <li>hosting/htaccess — server rules on the web hosting (pages, redirects, 404s, headers)</li>
             <li>DEPLOYMENT.md — Hostinger + GitHub Actions deploy setup</li>
             <li>package.json — scripts and dependencies</li>
             <li>node_modules/ — installed packages (gitignored)</li>
@@ -192,17 +192,17 @@ npm run build:production   # mode=production, the real public build</code></pre>
       <section id="deploy">
         <div class="page-header"><h3>Deploy</h3></div>
         <p>
-          This project does not deploy via FTP upload — it ships as a Docker image behind nginx,
-          deployed to Hostinger through GitHub Actions. The flow:
+          Nobody uploads files by hand — GitHub Actions builds the site and copies it to Hostinger
+          web hosting. The flow:
         </p>
         <ol>
           <li>Work happens on <code>dev</code>.</li>
-          <li>Merge/cherry-pick into <code>stage</code> → pushing it triggers <code>.github/workflows/deploy.yml</code>, which builds the Docker image and deploys the staging container.</li>
+          <li>Merge/cherry-pick into <code>stage</code> → pushing it triggers <code>.github/workflows/deploy.yml</code>, which builds the site and copies it to the staging folder.</li>
           <li>Once verified on staging, merge <code>stage</code> into <code>production</code> (PR, since this repo doesn't use the <code>gh</code> CLI) → pushing triggers the production deploy the same way.</li>
         </ol>
         <p>To produce a static build locally (for inspection, not for manual upload):</p>
         <pre class="line-numbers"><code class="language-markup">npm run build:production</code></pre>
-        <p>Outputs to <code>dist/</code>. Full infra details (Docker, Hostinger API, GitHub Actions secrets, nginx CSP) live in <code>DEPLOYMENT.md</code> at the repo root.</p>
+        <p>Outputs to <code>dist/</code>. Full infra details (web hosting, GitHub Actions secrets, server rules) live in <code>DEPLOYMENT.md</code> at the repo root.</p>
       </section>
 
       <section id="credits">

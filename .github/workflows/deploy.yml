@@ -1,4 +1,4 @@
-name: Deploy to Hostinger VPS
+name: Deploy to Hostinger web hosting
 
 on:
   push:
@@ -58,15 +58,6 @@ jobs:
             echo "::error::Analytics load from src/gtm.js after consent, never from index.html."; exit 1
           fi
 
-      # Production builds take the GTM/Clarity IDs from the Dockerfile ARG defaults.
-      # Empty defaults silently turn analytics off (the Oct 2026 incident).
-      - name: Production Dockerfile keeps the analytics IDs
-        if: env.TARGET == 'production'
-        run: |
-          grep -Eq '^ARG VITE_GTM_ID=GTM-[A-Z0-9]+' Dockerfile \
-            && grep -Eq '^ARG VITE_CLARITY_ID=[a-z0-9]+' Dockerfile \
-            || { echo "::error::Dockerfile lost the VITE_GTM_ID / VITE_CLARITY_ID defaults."; exit 1; }
-
       - name: Build
         run: |
           if [ "$TARGET" = stage ]; then npm run build:staging; else npm run build:production; fi
@@ -111,103 +102,105 @@ jobs:
 
           exit $fail
 
+  # Builds here, then copies dist/ to Hostinger web hosting over SSH. Nothing is
+  # built on the host, so a failed build never touches the site.
   deploy:
     needs: check
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      DOMAIN: ${{ github.ref_name == 'production' && 'ingversionsdigital.com' || 'staging.ingversionsdigital.com' }}
+      SITE_PATH: ${{ github.ref_name == 'production' && vars.WEBHOST_PATH_PRODUCTION || vars.WEBHOST_PATH_STAGING }}
+      SSH_HOST: ${{ vars.WEBHOST_SSH_HOST }}
+      SSH_PORT: ${{ vars.WEBHOST_SSH_PORT }}
+      SSH_USER: ${{ vars.WEBHOST_SSH_USER }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Deploy production Docker project
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check the hosting settings
+        run: |
+          for name in SITE_PATH SSH_HOST SSH_PORT SSH_USER; do
+            [ -n "${!name}" ] || { echo "::error::$name is empty. Set the WEBHOST_* repository variables (DEPLOYMENT.md)."; exit 1; }
+          done
+          # The copy deletes files that are not in dist/, so only ever point it at a website root.
+          case "$SITE_PATH" in
+            */public_html | */public_html/staging) ;;
+            *) echo "::error::SITE_PATH must end in /public_html or /public_html/staging."; exit 1 ;;
+          esac
+
+      - run: npm ci
+
+      # Public analytics IDs. src/gtm.js only loads them after cookie consent.
+      # Losing them silently turns analytics off (the Oct 2026 incident).
+      - name: Build production
         if: github.ref_name == 'production'
         env:
-          HOSTINGER_API_KEY: ${{ secrets.HOSTINGER_API_KEY }}
-          HOSTINGER_VM_ID: ${{ vars.HOSTINGER_VM_ID }}
-          PROJECT_URL: ${{ github.server_url }}/${{ github.repository }}/blob/production/docker-compose.production.yml
-          PROJECT_NAME: ingversionsdigital-live
-          DEPLOY_ENVIRONMENT: |
-            COMPOSE_PROJECT_NAME=ingversionsdigital-live
-            CONTAINER_NAME=ingversionsdigital-live-production
-            DOCKER_NETWORK_NAME=ingversionsdigital-live-network
-            TRAEFIK_ROUTER_NAME=ingversionsdigital-live
-            TRAEFIK_SERVICE_NAME=ingversionsdigital-live
-            WEBSITE_PUBLIC_PORT=8090
-            WEBSITE_DOMAIN=ingversionsdigital.com
-            WWW_DOMAIN=www.ingversionsdigital.com
+          VITE_GTM_ID: GTM-P5BGX7H7
+          VITE_CLARITY_ID: wqx46kxwy8
         run: |
-          BODY=$(jq -n \
-            --arg content "$PROJECT_URL" \
-            --arg project_name "$PROJECT_NAME" \
-            --arg environment "$DEPLOY_ENVIRONMENT" \
-            '{
-              project_name: $project_name,
-              content: $content,
-              environment: $environment
-            }')
+          npm run build:production
+          grep -rqF "$VITE_GTM_ID" dist/assets && grep -rqF "$VITE_CLARITY_ID" dist/assets \
+            || { echo "::error::The build lost the GTM / Clarity IDs."; exit 1; }
 
-          RESPONSE=$(curl -s -w "\n%{http_code}" -X POST \
-            -H "Authorization: Bearer $HOSTINGER_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d "$BODY" \
-            "https://developers.hostinger.com/api/vps/v1/virtual-machines/$HOSTINGER_VM_ID/docker")
-
-          HTTP_BODY=$(echo "$RESPONSE" | sed '$d')
-          HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
-
-          if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
-            echo "Production deployment initiated successfully."
-            echo "Project URL: $PROJECT_URL"
-          else
-            echo "Production deployment failed with status code: $HTTP_STATUS"
-            echo "$HTTP_BODY"
-            exit 1
-          fi
-
-      - name: Deploy staging Docker project
+      - name: Build staging
         if: github.ref_name == 'stage'
         env:
-          HOSTINGER_API_KEY: ${{ secrets.HOSTINGER_API_KEY }}
-          HOSTINGER_VM_ID: ${{ vars.HOSTINGER_VM_ID }}
-          PROJECT_URL: ${{ github.server_url }}/${{ github.repository }}/blob/stage/docker-compose.stage.yml
-          PROJECT_NAME: ingversionsdigital-live-stage
-          DEPLOY_ENVIRONMENT: |
-            COMPOSE_PROJECT_NAME=ingversionsdigital-live-stage
-            CONTAINER_NAME=ingversionsdigital-live-stage
-            DOCKER_NETWORK_NAME=ingversionsdigital-live-stage-network
-            TRAEFIK_ROUTER_NAME=ingversionsdigital-live-stage
-            TRAEFIK_SERVICE_NAME=ingversionsdigital-live-stage
-            WEBSITE_PUBLIC_PORT=8091
-            WEBSITE_DOMAIN=staging.ingversionsdigital.com
-            VITE_APP_ENV=staging
-            VITE_STAGING_USERS=${{ secrets.STAGING_USERS_JSON }}
+          VITE_APP_ENV: staging
+          VITE_STAGING_USERS: ${{ secrets.STAGING_USERS_JSON }}
         run: |
-          BODY=$(jq -n \
-            --arg content "$PROJECT_URL" \
-            --arg project_name "$PROJECT_NAME" \
-            --arg environment "$DEPLOY_ENVIRONMENT" \
-            '{
-              project_name: $project_name,
-              content: $content,
-              environment: $environment
-            }')
+          [ -n "$VITE_STAGING_USERS" ] || { echo "::error::STAGING_USERS_JSON is empty, so nobody could sign in to staging."; exit 1; }
+          npm run build:staging
 
-          RESPONSE=$(curl -s -w "\n%{http_code}" -X POST \
-            -H "Authorization: Bearer $HOSTINGER_API_KEY" \
-            -H "Content-Type: application/json" \
-            -d "$BODY" \
-            "https://developers.hostinger.com/api/vps/v1/virtual-machines/$HOSTINGER_VM_ID/docker")
-
-          HTTP_BODY=$(echo "$RESPONSE" | sed '$d')
-          HTTP_STATUS=$(echo "$RESPONSE" | tail -n1)
-
-          if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 300 ]; then
-            echo "Staging deployment initiated successfully."
-            echo "Project URL: $PROJECT_URL"
-          else
-            echo "Staging deployment failed with status code: $HTTP_STATUS"
-            echo "$HTTP_BODY"
-            exit 1
+      - name: Add the server rules
+        run: |
+          cp hosting/htaccess dist/.htaccess
+          echo "$GITHUB_SHA" > dist/healthz.txt
+          if [ "$GITHUB_REF_NAME" = stage ]; then
+            printf '\n# Staging stays out of search engines.\nHeader always set X-Robots-Tag "noindex, nofollow"\n' >> dist/.htaccess
           fi
+
+      - name: Copy to the web hosting
+        env:
+          SSH_KEY: ${{ secrets.WEBHOST_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.WEBHOST_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/webhost && chmod 600 ~/.ssh/webhost
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          export RSYNC_RSH="ssh -i $HOME/.ssh/webhost -p $SSH_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          target="$SSH_USER@$SSH_HOST:$SITE_PATH/"
+          # New assets first, then the pages that use them, then remove old files:
+          # a visitor never gets a page whose files are not there yet.
+          # /staging/ is the staging site (a folder inside the live one): a live deploy must not delete it.
+          rsync -rlz --checksum --chmod=D755,F644 --exclude='*.html' --exclude='.htaccess' --exclude='healthz.txt' dist/ "$target"
+          rsync -rlz --checksum --chmod=D755,F644 --delete-after --exclude='/.well-known/' --exclude='/staging/' dist/ "$target"
+
+      # Asks the hosting server itself, so this also works before the domain points to it
+      # and a Cloudflare cache cannot hide a failed copy.
+      - name: Check the new version is served
+        run: |
+          get() { curl -sk --max-time 20 --resolve "$DOMAIN:443:$SSH_HOST" "$@"; }
+          for try in 1 2 3 4 5 6; do
+            live=$(get "https://$DOMAIN/healthz.txt?$GITHUB_SHA" || true)
+            [ "$live" = "$GITHUB_SHA" ] && break
+            sleep 10
+          done
+          [ "$live" = "$GITHUB_SHA" ] || { echo "::error::$DOMAIN does not serve commit $GITHUB_SHA."; exit 1; }
+          check() {
+            code=$(get -o /dev/null -w '%{http_code}' "https://$DOMAIN$1")
+            echo "$code $1"
+            [ "$code" = "$2" ] || { echo "::error::$1 answered $code, expected $2."; exit 1; }
+          }
+          check / 200
+          check /pricing 200
+          check /blog 200
+          check /case-studies 200
+          check /no-such-page 404

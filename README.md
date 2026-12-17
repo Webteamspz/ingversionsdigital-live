@@ -1,8 +1,8 @@
 # Ingversions Digital Website
 
 Marketing website for Ingversions Digital, a Shopify CRO and A/B-testing agency.
-Single-page React application, built with Vite and served as a static site from a
-Docker/Nginx image.
+Single-page React application, built with Vite and served as a static site from
+Hostinger web hosting.
 
 ## Stack
 
@@ -18,7 +18,7 @@ Docker/Nginx image.
 - Contact form: Firebase Cloud Firestore (REST, no SDK)
 - Analytics: Google Tag Manager and Microsoft Clarity, wired through `src/gtm.js`
 - Image pipeline: `sharp` (dev dependency) via `scripts/convert-images.mjs`
-- Deployment: multi-stage Docker build (`node:22-alpine` to `nginx:1.27-alpine`), deployed to a Hostinger VPS by GitHub Actions
+- Deployment: built by GitHub Actions and copied to Hostinger web hosting over SSH
 
 ## What Is Included
 
@@ -98,7 +98,8 @@ npm run build:production    # mode=production, the public build
 | `scripts/blog-thumbs.mjs` | pre-build step: writes an 800px card thumbnail of every blog cover into `public/assets/blog/covers/thumbs/` (skips existing ones) |
 | `scripts/prerender.mjs` | post-build step: writes per-route HTML with static head tags and the rendered page body (for crawlers) into `dist/` (including `blog.html` and `blog/<slug>.html`), and appends every blog URL to `dist/sitemap.xml` |
 | `docs/` | `DEVELOPER_GUIDE.md` and the `site-docs/` HTML documentation page |
-| `Dockerfile`, `nginx.conf`, `docker-compose.*.yml` | container build and serve |
+| `hosting/htaccess` | server rules on the web hosting: pages, redirects, 404s, security headers |
+| `Dockerfile`, `nginx.conf`, `docker-compose.*.yml` | the old VPS setup, unused; kept until that VPS is cancelled |
 
 ## Content Editing
 
@@ -139,9 +140,9 @@ dev  ->  stage  ->  production
 - `dev` is the working branch for features and fixes.
 - Pushing `stage` deploys `staging.ingversionsdigital.com`.
 - Pushing `production` deploys `ingversionsdigital.com` and `www.ingversionsdigital.com`.
-- Both deploys are triggered by `.github/workflows/deploy.yml`, which calls the Hostinger Docker API. Hostinger builds the Compose project from the repo.
-- Before deploying, the `check` job runs `npm test`, `npm run lint`, the repo rules (no committed `graphify-out/`, no `clamp()` in CSS, no analytics in `index.html`, production `Dockerfile` keeps the GTM/Clarity ID defaults) and the build. A failure stops the deploy. It also runs on pull requests into `dev`, `stage` and `production`.
-- Pull requests into `production` also run `guard-production`, which fails if the merge would change production-only files, or add or update `docs/DEVELOPER_GUIDE.md`, `docs/site-docs/` or the `graphify-out/` ignore rule. Add the `allow-protected-files` label to let an intended production-only file change through (e.g. a new route in `nginx.conf`); the docs rule has no override.
+- Both deploys are triggered by `.github/workflows/deploy.yml`, which builds the site and copies it to Hostinger web hosting.
+- Before deploying, the `check` job runs `npm test`, `npm run lint`, the repo rules (no committed `graphify-out/`, no `clamp()` in CSS, no analytics in `index.html`) and the build. A failure stops the deploy. It also runs on pull requests into `dev`, `stage` and `production`.
+- Pull requests into `production` also run `guard-production`, which fails if the merge would change production-only files, or add or update `docs/DEVELOPER_GUIDE.md`, `docs/site-docs/` or the `graphify-out/` ignore rule. Add the `allow-protected-files` label to let an intended production-only file change through; the docs rule has no override.
 
 Run `bash scripts/release-pr.sh`, then open the PR from the `release/<date>` branch it pushes (it prints the link) and squash-merge it. `production` is squash-merged, so a PR straight from `stage` lists every commit since the branches split and also tries to change production's own files; the release branch is one commit on top of `production` with stage's code and production's protected files, so the PR shows only this release.
 
@@ -162,10 +163,6 @@ docs/site-docs/
 
 The `.gitignore` `graphify-out/` rule also stays off `production`. The developer
 docs and that ignore rule live on `dev` and `stage` only.
-
-Because production keeps its own `nginx.conf`, the two `/blog` location blocks
-from `dev`'s `nginx.conf` must be added to production's copy when the blog is first
-merged to `production`. Without them every `/blog` URL returns 404 there.
 
 Full infrastructure detail is in `DEPLOYMENT.md`.
 

@@ -1,0 +1,83 @@
+# Rules for Hostinger web hosting (LiteSpeed/Apache). The deploy workflow copies
+# this file to the site root as .htaccess. It does the same job nginx.conf did on the VPS.
+
+Options -Indexes
+DirectoryIndex index.html
+# blog/, case-studies/ and similar folders exist next to blog.html, case-studies.html.
+# Without this, /blog would redirect to /blog/ instead of serving blog.html.
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+<Files ".ht*">
+  Require all denied
+</Files>
+
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Hostinger renews the SSL certificate through this folder. Never rewrite it.
+  RewriteRule ^\.well-known/ - [L]
+
+  # The plan holds one website, so staging is a folder inside it (public_html/staging).
+  # It must open on staging.ingversionsdigital.com only, never as ingversionsdigital.com/staging.
+  RewriteCond %{HTTP_HOST} !^staging\. [NC]
+  RewriteCond %{REQUEST_URI} ^/staging(/|$)
+  RewriteRule ^ - [R=404,L]
+
+  # www -> main domain.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # http -> https. The second condition stops a loop behind Cloudflare.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Old site's service template (Search Console reported it as a soft 404).
+  RewriteRule ^services-details https://%{HTTP_HOST}/services [R=301,L]
+
+  # Extension pages moved under the service pages. Only where those pages are released.
+  RewriteCond %{DOCUMENT_ROOT}/ada-compliance.html -f
+  RewriteRule ^ada-lens(/.*)?$ https://%{HTTP_HOST}/ada-compliance$1 [R=301,L]
+  RewriteCond %{DOCUMENT_ROOT}/cro-audit.html -f
+  RewriteRule ^cro-lens(/.*)?$ https://%{HTTP_HOST}/cro-audit$1 [R=301,L]
+
+  # healthz.txt holds the deployed commit. The deploy workflow writes and checks it.
+  RewriteRule ^healthz$ /healthz.txt [END]
+
+  # /404 and /index are files, not pages.
+  RewriteRule ^(404|index)/?$ - [R=404,L]
+
+  # Every page is prerendered to <route>.html by scripts/prerender.mjs, so a page
+  # exists exactly when its file does. A new route needs no change here.
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([a-z0-9/-]+?)/?$ /$1.html [END]
+
+  # A folder without its own page is a 404, not a 403.
+  RewriteCond %{REQUEST_URI} !^/$
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net https://*.clarity.ms https://firestore.googleapis.com https://cloudflareinsights.com; frame-src https://www.googletagmanager.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+
+  # Pages are checked on every visit, so a deploy shows at once.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(js|css|png|jpg|jpeg|gif|webp|svg|ico|woff|woff2|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
