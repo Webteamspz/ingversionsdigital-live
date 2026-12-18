@@ -375,6 +375,39 @@
   padding: 4px 0 0 28px;
   box-shadow: inset 1px 0 0 0 var(--palette-border-soft);
 }
+.submenuReviewFaces {
+  display: flex;
+  padding-left: 10px;
+}
+.submenuReviewFaces img {
+  width: 40px;
+  height: 40px;
+  margin-left: -10px;
+  border: var(--border-width) solid var(--palette-border);
+  border-radius: var(--radius-full);
+  background: var(--palette-bg-800);
+  object-fit: cover;
+}
+.submenuReviewRating {
+  display: flex;
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  align-items: center;
+  color: var(--palette-text-secondary);
+  font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
+  font-size: 13px;
+}
+.submenuReviewRating strong {
+  color: var(--palette-text-primary);
+  font-weight: 800;
+}
+.submenuReviewStars {
+  display: inline-flex;
+  gap: 1px;
+  color: var(--tertiary);
+  filter: drop-shadow(0 0 0.5px var(--palette-border));
+}
 .submenuReviewEyebrow {
   margin: 0;
   font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
@@ -384,61 +417,38 @@
   text-transform: uppercase;
   color: var(--palette-text-secondary);
 }
-.submenuExtShot {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--palette-border-soft);
-  border-radius: var(--radius-md);
-}
-.submenuExtName {
+.submenuReviewFigure {
   display: flex;
-  margin: 0;
+  flex-direction: column;
   gap: 10px;
-  align-items: center;
-}
-.submenuExtName img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-.submenuExtName strong {
-  display: block;
-  color: var(--palette-text-primary);
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-.submenuExtName small {
-  color: var(--palette-text-muted);
-  font-size: 12px;
-}
-.submenuExtDesc {
   margin: 0;
-  color: var(--palette-text-secondary);
+}
+.submenuReviewQuote {
+  margin: 0;
+}
+.submenuReviewQuote p {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--palette-text-primary);
+}
+.submenuReviewBy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.submenuReviewName {
   font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
   font-size: 14px;
-  line-height: 1.5;
-}
-.submenuExtPoints {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  flex-direction: column;
-  gap: 6px;
-  list-style: none;
-}
-.submenuExtPoints li {
-  display: flex;
-  gap: 6px;
-  align-items: center;
+  font-weight: 700;
   color: var(--palette-text-primary);
+}
+.submenuReviewRole {
   font-family: "Plus Jakarta Sans", "Jakarta Fallback", sans-serif;
   font-size: 13px;
-  font-weight: 600;
-}
-.submenuExtPoints svg {
-  flex: 0 0 auto;
-  color: var(--palette-accent);
+  color: var(--palette-text-muted);
 }
 .submenuReview .footerLink {
   margin-left: -10px;

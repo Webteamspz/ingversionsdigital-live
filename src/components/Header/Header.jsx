@@ -13,6 +13,7 @@ import {
   Globe,
   Mail,
   Phone,
+  Star,
 } from "lucide-react";
 import data from "../../data/siteData";
 import logoDay from "/assets/logos/main-logo-violet.png";
@@ -23,6 +24,9 @@ import { isExternalHref } from "../../utils/url";
 import OccasionBanner from "../OccasionBanner/OccasionBanner.jsx";
 
 const { servicesMenu, mobileMenu } = data.header;
+const MENU_REVIEW = data.review.testimonials.find(
+  (t) => t.reviewer === servicesMenu.review.reviewer,
+);
 const { email, phone } = data.footer;
 const SERVICE_HREFS = servicesMenu.groups.flatMap((g) => g.items.map((i) => i.href));
 
@@ -424,45 +428,43 @@ const Header = () => {
         ))}
 
         <div className={styles.submenuReview}>
-          <p className={styles.submenuReviewEyebrow}>{servicesMenu.extension.eyebrow}</p>
-          <img
-            src={servicesMenu.extension.image}
-            alt={servicesMenu.extension.imageAlt}
-            className={styles.submenuExtShot}
-            width="1200"
-            height="630"
-            loading="lazy"
-          />
-          <p className={styles.submenuExtName}>
-            <img src={servicesMenu.extension.icon} alt="" width="28" height="28" loading="lazy" />
-            <span>
-              <strong>{servicesMenu.extension.name}</strong>
-              <small>{servicesMenu.extension.tagline}</small>
-            </span>
-          </p>
-          <p className={styles.submenuExtDesc}>{servicesMenu.extension.desc}</p>
-          <ul className={styles.submenuExtPoints}>
-            {servicesMenu.extension.points.map((pt) => (
-              <li key={pt}>
-                <CheckCircle2 size={14} strokeWidth={2.5} aria-hidden="true" />
-                {pt}
-              </li>
+          <p className={styles.submenuReviewEyebrow}>{servicesMenu.review.eyebrow}</p>
+          <div className={styles.submenuReviewFaces} aria-hidden="true">
+            {servicesMenu.review.avatars.map((src) => (
+              <img key={src} src={src} alt="" width="40" height="40" loading="lazy" />
             ))}
-          </ul>
+          </div>
+          <p className={styles.submenuReviewRating}>
+            <span className={styles.submenuReviewStars} aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} size={14} strokeWidth={0} fill="currentColor" />
+              ))}
+            </span>
+            <strong>{servicesMenu.review.rating}</strong> {servicesMenu.review.ratingLabel}
+          </p>
+          <figure className={styles.submenuReviewFigure}>
+            <blockquote className={styles.submenuReviewQuote}>
+              <p>&ldquo;{MENU_REVIEW.quote}&rdquo;</p>
+            </blockquote>
+            <figcaption className={styles.submenuReviewBy}>
+              <span className={styles.submenuReviewName}>{MENU_REVIEW.reviewer}</span>
+              <span className={styles.submenuReviewRole}>{MENU_REVIEW.reviewerRole}</span>
+            </figcaption>
+          </figure>
           <Link
-            to={servicesMenu.extension.href}
+            to={servicesMenu.review.href}
             className={styles.footerLink}
-            data-cta={servicesMenu.extension.linkLabel}
+            data-cta={servicesMenu.review.linkLabel}
             data-cta-loc="Header Services Dropdown"
             onClick={() =>
               handleNavClick(
-                servicesMenu.extension.linkLabel,
+                servicesMenu.review.linkLabel,
                 "Header Services Dropdown",
-                servicesMenu.extension.href,
+                servicesMenu.review.href,
               )
             }
           >
-            <span>{servicesMenu.extension.linkLabel}</span>
+            <span>{servicesMenu.review.linkLabel}</span>
             <ArrowRight
               size={14}
               strokeWidth={2.5}
