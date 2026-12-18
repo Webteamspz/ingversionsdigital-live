@@ -39,6 +39,10 @@ AddType font/woff2 .woff2
   # Old site's service template (Search Console reported it as a soft 404).
   RewriteRule ^services-details https://%{HTTP_HOST}/services [R=301,L]
 
+  # The ADA Lens privacy page is released ahead of the extension page: send the old link there.
+  RewriteCond %{DOCUMENT_ROOT}/ada-compliance/privacy.html -f
+  RewriteRule ^ada-lens/privacy/?$ https://%{HTTP_HOST}/ada-compliance/privacy [R=301,L]
+
   # Extension pages moved under the service pages. Only where those pages are released.
   RewriteCond %{DOCUMENT_ROOT}/ada-compliance.html -f
   RewriteRule ^ada-lens(/.*)?$ https://%{HTTP_HOST}/ada-compliance$1 [R=301,L]
