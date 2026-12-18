@@ -331,6 +331,28 @@ const seo = {
     path: "/free-qa-checklist",
     breadcrumb: [home, { name: "Free QA Checklist", path: "/free-qa-checklist" }],
   },
+  "ada-compliance/privacy": {
+    title: "ADA Lens Privacy Policy | Ingversions Digital",
+    description:
+      "ADA Lens collects no data. What the extension reads, what it stores in your browser, and how optional AI fixes work.",
+    path: "/ada-compliance/privacy",
+    breadcrumb: [
+      home,
+      { name: "ADA Lens", path: "/ada-compliance" },
+      { name: "Privacy", path: "/ada-compliance/privacy" },
+    ],
+  },
+  "cro-audit/privacy": {
+    title: "Funnel Lens Privacy Policy | Ingversions Digital",
+    description:
+      "Privacy policy for Funnel Lens, the free CRO audit Chrome extension from Ingversions Digital.",
+    path: "/cro-audit/privacy",
+    breadcrumb: [
+      home,
+      { name: "Funnel Lens", path: "/cro-audit" },
+      { name: "Privacy", path: "/cro-audit/privacy" },
+    ],
+  },
   thankYou: {
     title: "Thank You | Ingversions Digital",
     description: "Thanks for getting in touch with Ingversions Digital.",
