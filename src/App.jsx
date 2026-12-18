@@ -6,7 +6,6 @@ import PromoBar from "./components/PromoBar/PromoBar.jsx";
 import ScrollToTopButton from "./components/ScrollToTopButton/ScrollToTopButton.jsx";
 import Home from "./pages/Home/Home.jsx";
 import servicePages from "./data/servicePagesData.js";
-import extensions from "./data/extensionsData.js";
 import tools from "./data/toolsData.js";
 
 const NotFound = lazy(() => import("./pages/NotFound/NotFound.jsx"));
@@ -118,13 +117,10 @@ const App = () => (
         {Object.keys(servicePages).map((slug) => (
           <Route key={slug} path={`/${slug}`} element={<ServicePage key={slug} slug={slug} />} />
         ))}
-        {Object.keys(extensions).map((slug) => (
-          <Route
-            key={`${slug}-privacy`}
-            path={`/${slug}/privacy`}
-            element={<ExtensionPrivacy key={slug} slug={slug} />}
-          />
-        ))}
+        <Route
+          path="/ada-compliance/privacy"
+          element={<ExtensionPrivacy slug="ada-compliance" />}
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>

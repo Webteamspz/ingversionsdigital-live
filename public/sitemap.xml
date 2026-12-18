@@ -230,10 +230,4 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-  <url>
-    <loc>https://ingversionsdigital.com/cro-audit/privacy</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
 </urlset>
