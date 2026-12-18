@@ -1339,4 +1339,112 @@ export default {
       ],
     },
   },
+  "ada-compliance": {
+    eyebrow: "ADA Lens",
+    title: "ADA Compliance Checker",
+    h1: "The free accessibility checker that also writes the fix.",
+    intro:
+      "ADA Lens, the free accessibility checker from Ingversions Digital, checks any web page against WCAG 2.2 AA, finds the ADA accessibility issues that lock people out, and hands you the exact fix for each one, ready to paste into Cursor, Claude Code or your Shopify theme.",
+    seoKeywords: [
+      "free accessibility checker",
+      "ADA compliance checker",
+      "WCAG 2.2 checker",
+      "Shopify accessibility checker",
+      "accessibility Chrome extension",
+      "ADA audit tool",
+    ],
+    seoTitle: "Free Accessibility Checker & ADA Audit | Ingversions Digital",
+    seoDescription:
+      "ADA Lens by Ingversions Digital is a free accessibility checker for Chrome. Test any page against WCAG 2.2 AA, find ADA issues and get the exact fix.",
+    faqHeading: "Accessibility checker FAQ",
+    faq: [
+      {
+        q: "Is ADA Lens really free?",
+        a: "Yes. The extension and every check in it are free, with no account and no limit on scans. The optional AI features use your own AI key, and several providers (Google Gemini, Groq, OpenRouter, Mistral) have free tiers.",
+      },
+      {
+        q: "Is ADA Lens an ADA compliance checker?",
+        a: "It checks your pages against WCAG 2.2 Level AA, the technical standard used to judge web accessibility under the ADA, and shows exactly what to fix. No tool can certify a website as ADA compliant on its own: automated checks cover part of WCAG, and some criteria need a person to review them. ADA Lens marks those items separately, and with an AI key it does a first pass on them for you.",
+      },
+      {
+        q: "Which WCAG version does it check?",
+        a: "WCAG 2.0, 2.1 and 2.2 at Level A and AA, plus best practices. WCAG 2.2 includes everything in 2.1, so a page that passes the 2.2 checks also covers WCAG 2.1 AA, the level named in the US Department of Justice rule for state and local government websites.",
+      },
+      {
+        q: "Does it work on Shopify stores?",
+        a: "Yes. ADA Lens works on any website you can open in Chrome, and it was built for Shopify. It recognises Shopify themes, writes fixes in Liquid when the page is on Shopify, and checks store-specific things like the buy button, product images, reviews and checkout forms.",
+      },
+      {
+        q: "Can an automated accessibility checker find every issue?",
+        a: "No. Automated tools reliably find problems like missing alt text, low colour contrast and unlabelled form fields, but they can’t judge whether alt text actually describes the image or whether a link makes sense out of context. ADA Lens shows those as Needs review, never counts them in the score, and with your AI key it judges them and writes the fix.",
+      },
+      {
+        q: "Does ADA Lens send my website data anywhere?",
+        a: "No. Scans run inside your browser and nothing is sent to Ingversions Digital. If you add your own AI key, sanitized findings and element text go only to the AI provider you chose, never images, form values, emails or tokens.",
+      },
+      {
+        q: "How is it different from an accessibility overlay widget?",
+        a: "Overlay widgets add a script on top of your site and leave the underlying code unchanged. ADA Lens finds the problems in your actual code and gives you, your developer or your AI coding tool the exact change to make, so the fix lives in the site itself.",
+      },
+      {
+        q: "Do I need an AI key?",
+        a: "No. Every check, score, report and copy-paste fix prompt works without one. An AI key adds an AI review of what to fix first, AI checks on alt text, link text, headings, labels and captions, and AI-written fixes for individual issues.",
+      },
+    ],
+    related: {
+      heading: "More free tools",
+      links: [
+        { label: "Funnel Lens: free CRO audit extension", href: "/cro-audit" },
+        { label: "Free QA checklist (PDF)", href: "/free-qa-checklist" },
+        { label: "Free A/B test calculator", href: "/ab-test-calculator" },
+        { label: "ADA Lens privacy policy", href: "/ada-compliance/privacy" },
+      ],
+    },
+  },
+
+  "cro-audit": {
+    eyebrow: "Funnel Lens",
+    title: "CRO Audit Extension",
+    h1: "Find what stops shoppers from buying.",
+    intro:
+      "Funnel Lens, the free CRO audit extension from Ingversions Digital, checks any product, collection or landing page for the things that cost you sales, and gives you a ready-to-paste fix for each one.",
+    seoKeywords: [
+      "free CRO audit tool",
+      "Shopify CRO audit",
+      "conversion audit Chrome extension",
+      "landing page audit tool",
+      "ecommerce CRO checker",
+    ],
+    seoTitle: "Free CRO Audit Chrome Extension | Funnel Lens by Ingversions",
+    seoDescription:
+      "Funnel Lens by Ingversions Digital is a free Chrome extension that audits any store page for conversion blockers and gives you a ready-to-paste fix for each one.",
+    faqHeading: "CRO audit extension FAQ",
+    faq: [
+      {
+        q: "Is Funnel Lens free?",
+        a: "Yes. Funnel Lens is a free Chrome extension from Ingversions Digital.",
+      },
+      {
+        q: "What pages can I audit?",
+        a: "Any page you can open in Chrome, including Shopify product, collection, cart and landing pages.",
+      },
+      {
+        q: "What does a CRO audit check?",
+        a: "The things that stop shoppers from buying: the buy button, trust signals like reviews and returns information, page speed, forms and checkout, and how clearly the product is presented.",
+      },
+      {
+        q: "Is an automated audit enough?",
+        a: "It's a fast way to find common conversion blockers on any page. It can't see your analytics, funnel or customer behaviour, so pair it with your own data before you decide what to test.",
+      },
+    ],
+    related: {
+      heading: "More free tools",
+      links: [
+        { label: "ADA Lens: free accessibility checker", href: "/ada-compliance" },
+        { label: "Free A/B test calculator", href: "/ab-test-calculator" },
+        { label: "CRO revenue calculator", href: "/cro-revenue-calculator" },
+        { label: "Funnel Lens privacy policy", href: "/cro-audit/privacy" },
+      ],
+    },
+  },
 };
