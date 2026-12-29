@@ -409,8 +409,10 @@ We build and optimise Shopify themes, custom sections and Shopify Plus stores. I
       "A/B/n testing",
       "split testing ecommerce",
     ],
-    content: `## Stop Guessing Which Test to Run
-A/B testing and multivariate testing (MVT) both compare versions of a page to see which converts better. They answer different questions and need very different amounts of traffic. Picking the wrong one is a common reason tests run for months and never reach a clear result.
+    content: `## A/B Testing or Multivariate Testing: The Short Answer
+Use an A/B test if you want to know which of two versions of a page sells more. Use a multivariate test if you want to know which combination of several small changes works best. A/B testing needs far less traffic, so it is the right choice for most Shopify stores. Multivariate testing (MVT) only makes sense on very busy pages that already perform well.
+
+The two methods answer different questions. Picking the wrong one is a common reason tests run for months and never reach a clear result.
 
 ## What Is A/B Testing?
 An **A/B test** (also called a split test) shows visitors one of two versions of a page: the original (control) and a variant. Traffic is split randomly and you compare a primary metric such as conversion rate or revenue per visitor.
@@ -445,7 +447,7 @@ Use an [A/B test calculator](/ab-test-calculator) to check the sample size befor
 For most ecommerce brands, the answer is A/B testing. It gets clear answers faster, and bigger changes usually produce bigger effects. Use A/B/n when you have several strong ideas for the same page. Save multivariate testing for pages with very high traffic, once you have already found the big wins.
 
 ## Run Every Test Properly
-Whichever method you use, the rules are the same: one primary metric, a pre-calculated sample size, full weeks of data and a check for [sample ratio mismatch](/blog/sample-ratio-mismatch-ab-testing). Read [how long to run an A/B test](/blog/how-long-to-run-ab-test) for the details. If you want a team to plan, build and QA your experiments, see our [A/B testing services](/ab-testing).`,
+Whichever method you use, the rules are the same: one primary metric, a pre-calculated sample size, full weeks of data and a check for [sample ratio mismatch](/blog/sample-ratio-mismatch-ab-testing). Read [how long to run an A/B test](/blog/how-long-to-run-ab-test) for the details. If you want a team to plan, build and QA your experiments, see our [Shopify A/B testing agency](/shopify-ab-testing-services) page, or read how [52 A/B tests for Rapid Radios](/case-studies/rapid-radios-shopify-cro-case-study) turned out.`,
   },
 
   "micro-commitments-better-funnels": {
