@@ -13,7 +13,8 @@ import { brandPlans, devPlans } from "../../data/pricingData";
 import pages, { servicePageCopy as copy } from "../../data/servicePagesData";
 import WasPrice from "../../components/WasPrice/WasPrice";
 import useOccasion from "../../hooks/useOccasion";
-import { planPrice } from "../../utils/occasions";
+import { NEW_CLIENT, planPrice } from "../../utils/occasions";
+import { newClientNote } from "../../data/occasionsData";
 import styles from "./ServicePage.module.css";
 
 const VISUALS = Object.fromEntries(
@@ -27,6 +28,7 @@ const pricingItems = (type) =>
         price: p.price,
         originalPrice: p.originalPrice,
         sale: p.sale,
+        offer: p.offer,
         period: p.period,
         desc: p.description,
         features: p.highlights,
@@ -218,6 +220,11 @@ const ServicePage = ({ slug }) => {
                     {page.pricingHeading}
                   </h2>
                   {page.pricingSub && <p className={styles.headSub}>{page.pricingSub}</p>}
+                  {page.pricing === "plans" && occasion === NEW_CLIENT && (
+                    <p className={styles.headSub}>
+                      <strong>{newClientNote}</strong>
+                    </p>
+                  )}
                 </div>
                 <div className={`${styles.pricingGrid} ${plans.length === 3 ? styles.three : ""}`}>
                   {plans.map((item) => (

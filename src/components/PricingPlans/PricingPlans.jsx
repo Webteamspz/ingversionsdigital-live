@@ -1,7 +1,8 @@
 import { ArrowRight, Check } from "lucide-react";
 import WasPrice from "../WasPrice/WasPrice";
 import useOccasion from "../../hooks/useOccasion";
-import { planPrice } from "../../utils/occasions";
+import { NEW_CLIENT, planPrice } from "../../utils/occasions";
+import { newClientNote } from "../../data/occasionsData";
 import styles from "./PricingPlans.module.css";
 import { brandPlans, devPlans, pricingGuarantee as guarantee } from "../../data/pricingData";
 
@@ -43,10 +44,14 @@ const PricingPlans = ({ track }) => {
   const plans = track === "dev" ? devPlans : brandPlans;
   const standard = plans.slice(0, 3);
   const wide = plans[3];
+  const occasion = useOccasion();
 
   return (
     <section className={styles.section} id="pricingPlans">
       <div className="container">
+        {track !== "dev" && occasion === NEW_CLIENT && (
+          <p className={styles.offerNote}>{newClientNote}</p>
+        )}
         <div className={styles.grid}>
           {standard.map((plan, idx) => (
             <article

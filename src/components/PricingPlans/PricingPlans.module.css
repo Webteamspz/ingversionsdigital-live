@@ -2,6 +2,13 @@
   padding: 88px 0 96px;
   background: var(--palette-bg-950);
 }
+.offerNote {
+  margin: 0 0 32px;
+  color: var(--palette-text-primary);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
 .grid {
   position: relative;
   z-index: 1;
