@@ -623,6 +623,16 @@ export default {
         { label: "Free A/B test calculator", href: "/ab-test-calculator" },
       ],
     },
+    posts: [
+      {
+        slug: "cro-agency-cost",
+        title: "How Much Does a CRO Agency Cost in the US, UK and India?",
+      },
+      {
+        slug: "shopify-conversion-rate-benchmarks",
+        title: "What Is a Good Shopify Conversion Rate in 2026?",
+      },
+    ],
     faqHeading: "Shopify CRO FAQs",
     faq: [
       {
@@ -849,6 +859,16 @@ export default {
         { label: "Shopify agency in Surat", href: "/shopify-agency-surat" },
       ],
     },
+    posts: [
+      {
+        slug: "cro-agency-cost",
+        title: "How Much Does a CRO Agency Cost in the US, UK and India?",
+      },
+      {
+        slug: "shopify-conversion-rate-benchmarks",
+        title: "What Is a Good Shopify Conversion Rate in 2026?",
+      },
+    ],
     faqHeading: "CRO Agency in India: FAQs",
     faq: [
       {
@@ -975,6 +995,16 @@ export default {
         },
       ],
     },
+    posts: [
+      {
+        slug: "cro-agency-cost",
+        title: "How Much Does a CRO Agency Cost in the US, UK and India?",
+      },
+      {
+        slug: "shopify-conversion-rate-benchmarks",
+        title: "What Is a Good Shopify Conversion Rate in 2026?",
+      },
+    ],
     faqHeading: "Conversion Rate Optimisation FAQs for UK Stores",
     faq: [
       {

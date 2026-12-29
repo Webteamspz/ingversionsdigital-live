@@ -27,6 +27,7 @@
 - [Case Studies](https://ingversionsdigital.com/case-studies): Shopify A/B test and SEO results measured in GA4, with the challenge, the work and the numbers.
 - [About Us](https://ingversionsdigital.com/about-us)
 - [Blog](https://ingversionsdigital.com/blog): Shopify development, CRO, A/B testing, and Claude + MCP for ecommerce.
+- [How much a CRO agency costs in the US, UK and India](https://ingversionsdigital.com/blog/cro-agency-cost): Published monthly price ranges with sources, what the fee should include, and how to check if it pays for itself.
 - [Free QA Checklist (PDF)](https://ingversionsdigital.com/free-qa-checklist): 14-page, 230+ point QA checklist for Shopify A/B tests (free download, email required).
 - [A/B Test Calculator](https://ingversionsdigital.com/ab-test-calculator): Free sample size, MDE and significance calculator.
 - [Live A/B Test Simulator](https://ingversionsdigital.com/ab-test-simulator): Interactive 3D simulation of a real Shopify homepage A/B test.
