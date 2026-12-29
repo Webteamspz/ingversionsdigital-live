@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import Layout from "../../layouts/Layout";
 import SEO from "../../components/SEO/SEO";
 import ProcessFlow from "../../components/ProcessFlow/ProcessFlow";
+import CaseResults from "../../components/CaseResults/CaseResults";
 import FAQ from "../../components/FAQ/FAQ";
 import PricingBottomCta from "../../components/PricingBottomCta/PricingBottomCta";
 import ServiceVisual from "../../components/ServiceVisual/ServiceVisual";
@@ -164,6 +165,8 @@ const ServicePage = ({ slug }) => {
               )}
             </div>
           </section>
+
+          {page.showResults && <CaseResults ctaLoc={`${page.title} Results`} />}
 
           <ProcessFlow tabIds={[page.flow]} />
 

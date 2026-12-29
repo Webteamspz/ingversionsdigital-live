@@ -45,6 +45,7 @@ export default {
     seoTitle: "A/B Testing & CRO Experiments for Shopify | Ingversions",
     seoDescription:
       "A/B testing agency in Surat, India for Shopify and ecommerce brands: research-led hypotheses, designed and coded variants, full QA and clear results.",
+    showResults: true,
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "Simple monthly plans",
@@ -554,6 +555,7 @@ export default {
     seoTitle: "Shopify CRO Agency for DTC Brands | Ingversions",
     seoDescription:
       "Shopify CRO agency for DTC brands. We research, design, build and QA your A/B tests. 52 tests run for Rapid Radios. Your first test build is free.",
+    showResults: true,
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "CRO plans with clear prices",
@@ -726,6 +728,7 @@ export default {
     seoTitle: "CRO Agency in India for D2C Shopify Brands | Ingversions",
     seoDescription:
       "CRO agency in India for D2C brands on Shopify. Research, A/B tests, clean builds and full QA from our team in Surat. First test build is free.",
+    showResults: true,
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "CRO plans with clear prices",
@@ -826,6 +829,7 @@ export default {
     seoTitle: "Shopify A/B Testing Agency: Services and Prices",
     seoDescription:
       "Shopify A/B testing agency. We plan, design, build and QA 4 to 8 tests a month in your testing tool. See real results. First test build is free.",
+    showResults: true,
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "A/B testing plans",
@@ -966,6 +970,7 @@ export default {
     seoTitle: "White-Label CRO and A/B Testing for Agencies",
     seoDescription:
       "White-label CRO and A/B test development for agencies. Built and QA'd under your brand in 3 to 5 days. Single tests, monthly hours or a full developer.",
+    showResults: true,
     flow: "ab-testing",
     pricing: "dev",
     pricingHeading: "Agency pricing",
