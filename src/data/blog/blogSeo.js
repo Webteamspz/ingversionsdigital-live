@@ -17,14 +17,14 @@ export const legacyHeroImage = (slug, article) =>
   fallbackImagesByCategory[article.categorySlug] ||
   fallbackImagesByCategory.cro;
 
-const postingJsonLd = ({ headline, description, image, date, url }) => ({
+const postingJsonLd = ({ headline, description, image, date, updated, url }) => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline,
   description,
   image: [`${SITE_URL}${image}`],
   datePublished: toIso(date),
-  dateModified: toIso(date),
+  dateModified: toIso(updated ?? date),
   author: { "@type": "Organization", name: "Ingversions Digital" },
   publisher: {
     "@type": "Organization",
@@ -142,18 +142,27 @@ export const getPostSeo = (slug) => {
   const image = legacyHeroImage(slug, article);
 
   return {
-    title: article.title.length > 42 ? article.title : `${article.title} | Ingversions Blog`,
+    title:
+      article.seoTitle ??
+      (article.title.length > 42 ? article.title : `${article.title} | Ingversions Blog`),
     description,
     keywords: article.keywords || [article.category.toLowerCase(), "Shopify", "CRO", "A/B testing"],
     path,
     image: `${SITE_URL}${image}`,
     breadcrumb: [home, blog, { name: article.title, path }],
-    jsonLd: postingJsonLd({ headline: article.title, description, image, date: article.date, url }),
+    jsonLd: postingJsonLd({
+      headline: article.title,
+      description,
+      image,
+      date: article.date,
+      updated: article.updated,
+      url,
+    }),
   };
 };
 
 export const allPosts = [
   ...templatePosts.map((p) => ({ slug: p.slug, date: p.updatedDate ?? p.publishedDate })),
-  ...Object.entries(articles).map(([slug, a]) => ({ slug, date: a.date })),
+  ...Object.entries(articles).map(([slug, a]) => ({ slug, date: a.updated ?? a.date })),
   ...structuredPosts.map((p) => ({ slug: p.slug, date: p.meta.date })),
 ];

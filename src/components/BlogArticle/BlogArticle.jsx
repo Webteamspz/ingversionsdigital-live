@@ -77,7 +77,7 @@ const BlogArticle = ({ slug, article }) => (
         <h1 className={styles["article-title"]}>{article.title}</h1>
 
         <div className={styles["article-meta"]}>
-          <span>{article.date}</span>
+          <span>{article.updated ? `Updated ${article.updated}` : article.date}</span>
           <span className={styles["meta-dot"]}>•</span>
           <span>{article.readTime}</span>
         </div>
