@@ -763,7 +763,7 @@ export default {
       heading: "Proof and next steps",
       links: [
         {
-          label: "Rapid Radios: 52 A/B tests, conversion 24% to 41.5%",
+          label: "Rapid Radios: five winning tests raised conversion rate by 24% to 41.5%",
           href: "/case-studies/rapid-radios-shopify-cro-case-study",
         },
         {
