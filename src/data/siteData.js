@@ -1776,6 +1776,7 @@ export default {
           { name: "About Us", href: "/about-us" },
           { name: "Blog", href: "/blog" },
           { name: "Shopify Agency in Surat", href: "/shopify-agency-surat" },
+          { name: "Shopify Company in India", href: "/shopify-development-company-india" },
           { name: "CRO Agency in India", href: "/shopify-cro-agency-india" },
           { name: "CRO for UK Brands", href: "/shopify-cro-agency-uk" },
         ],

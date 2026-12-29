@@ -228,6 +228,18 @@ export default {
         title: "Shopify Canvas vs the Theme Editor: What Actually Changes?",
       },
     ],
+    related: {
+      heading: "More on Shopify development",
+      links: [
+        {
+          label: "Shopify development company in India",
+          href: "/shopify-development-company-india",
+        },
+        { label: "Shopify Plus development and QA", href: "/shopify-plus-development-qa" },
+        { label: "Shopify CRO agency", href: "/shopify-cro-agency" },
+        { label: "Case studies", href: "/case-studies" },
+      ],
+    },
     faqHeading: "Shopify Development FAQs",
     faq: [
       {
@@ -767,6 +779,114 @@ export default {
       {
         q: "How much does Shopify development cost?",
         a: "Every project is quoted to its scope. See the engagement options on this page or our pricing page, or book a free 30-minute call for a quote.",
+      },
+    ],
+  },
+  "shopify-development-company-india": {
+    eyebrow: "Shopify Development in India",
+    title: "Shopify Development Company in India",
+    keywords: [
+      "Custom Shopify themes",
+      "Shopify Plus",
+      "D2C stores",
+      "Store speed",
+      "A/B testing",
+      "Full QA",
+    ],
+    intro:
+      "We are a Shopify development company in Surat, India. We build custom Shopify stores and sections for D2C brands, check every page before launch, and can keep improving the store with A/B tests.",
+    seoKeywords: [
+      "Shopify development company in India",
+      "Shopify agency India",
+      "Shopify developer India",
+      "Shopify experts India",
+      "Shopify website development India",
+      "D2C Shopify development",
+      "Shopify Plus agency India",
+    ],
+    seoTitle: "Shopify Development Company in India | Ingversions",
+    seoDescription:
+      "Shopify development company in India for D2C brands. Custom themes with no page builders, full QA before launch, and A/B testing after. Free 30-minute call.",
+    showResults: true,
+    flow: "shopify",
+    fit: {
+      yes: [
+        "You sell your own products and want a store that fits your brand.",
+        "Your theme is slow, or your team can't edit it without a developer.",
+        "You want the same team to build the store and then test it.",
+      ],
+      no: [
+        "You need a store live this week from a ready-made theme. You can set that up yourself in Shopify.",
+        "You only need one app installed. The app's own support team can help you faster.",
+      ],
+    },
+    pricing: "engagement",
+    pricingHeading: "Pricing that fits the project",
+    pricingSub:
+      "Every project is quoted to its scope. Choose the engagement that suits how you like to work.",
+    cta: { label: "Book A Call", href: CALENDLY },
+    includedHeading: "What we build for D2C brands",
+    included: [
+      {
+        title: "Custom Shopify themes",
+        desc: "Designed for your brand and built natively in Shopify, with no page builders.",
+      },
+      {
+        title: "Sections your team can edit",
+        desc: "Reusable sections for the theme editor, so you can change a page without a developer.",
+      },
+      {
+        title: "Product, cart and store features",
+        desc: "Custom features built around how your store sells.",
+      },
+      {
+        title: "Speed on mobile",
+        desc: "Lean code and optimised images, so pages load fast on mobile data.",
+      },
+      {
+        title: "Full QA before launch",
+        desc: "Every page checked across devices and browsers before your customers see it.",
+      },
+      {
+        title: "A/B testing after launch",
+        desc: "We test changes on real traffic and keep only what raises sales.",
+      },
+    ],
+    related: {
+      heading: "Services and results",
+      links: [
+        { label: "Custom Shopify development", href: "/shopify-development" },
+        { label: "CRO agency in India for D2C brands", href: "/shopify-cro-agency-india" },
+        { label: "Shopify agency in Surat: meet us in person", href: "/shopify-agency-surat" },
+        { label: "Shopify Plus development and QA", href: "/shopify-plus-development-qa" },
+        { label: "Case studies", href: "/case-studies" },
+      ],
+    },
+    faqHeading: "Shopify Development in India: FAQs",
+    faq: [
+      {
+        q: "How much does Shopify development cost in India?",
+        a: "It depends on the scope: how many page types you need, which features are custom, and whether you are moving from another platform. We quote every project after a free 30-minute call. You can choose a fixed project price, a block of hours or a monthly retainer.",
+      },
+      {
+        q: "What does Shopify itself cost in India?",
+        a: "Shopify's India price list starts at ₹1,994 a month for Basic, ₹7,447 for Grow and ₹30,164 for Advanced when you pay monthly. Paying yearly costs less. Shopify Plus starts at ₹1,75,000 a month. We checked these on December 29, 2026.",
+      },
+      {
+        q: "Can I use Shopify Payments in India?",
+        a: "Not yet. India is not on Shopify's list of supported countries, so you connect an Indian payment provider instead. Shopify then adds a fee to each order: 2% on Basic, 1% on Grow, 0.6% on Advanced and 0.2% on Plus. Count this in your margins before you choose a plan.",
+      },
+      {
+        q: "What should an Indian D2C store check before launch?",
+        a: "Place real test orders on a phone. Check that UPI, cards and cash on delivery all work, that GST is right on the order, that delivery charges show before checkout, and that pages load quickly on mobile data.",
+      },
+      {
+        q: "Do you work with brands outside Surat?",
+        a: "Yes. We work online with brands across India, the US and the UK. Surat brands can also meet us at our office.",
+      },
+      {
+        q: "Can you improve my current Shopify store?",
+        a: "Yes. We can fix and speed up your current theme, add sections, or build a new theme if that is the better long-term option.",
       },
     ],
   },
