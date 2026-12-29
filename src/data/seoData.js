@@ -116,7 +116,7 @@ const seo = {
   home: {
     title: "Ingversions Digital | Shopify, CRO and A/B Testing Agency",
     description:
-      "CRO agency in Surat, India, building high-converting Shopify stores with A/B testing, conversion optimization and custom Shopify development for ecommerce brands.",
+      "Shopify CRO and A/B testing agency. We research, design, build and QA your tests so more of your visitors buy. First test build is free.",
     keywords: [
       "CRO agency in Surat",
       "A/B testing agency Surat",

@@ -551,9 +551,9 @@ export default {
       "conversion rate optimization agency",
       "best Shopify CRO agency",
     ],
-    seoTitle: "Shopify CRO Agency | Conversion Rate Optimization",
+    seoTitle: "Shopify CRO Agency for DTC Brands | Ingversions",
     seoDescription:
-      "Shopify CRO agency in Surat, India: research, A/B tests designed in Figma, clean builds, full QA and winners shipped into your theme. First test build free.",
+      "Shopify CRO agency for DTC brands. We research, design, build and QA your A/B tests. 52 tests run for Rapid Radios. Your first test build is free.",
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "CRO plans with clear prices",
@@ -703,7 +703,7 @@ export default {
   "shopify-cro-agency-india": {
     eyebrow: "CRO Agency in India",
     title: "Shopify CRO Agency in India",
-    h1: "Shopify CRO Agency in India for D2C Brands",
+    h1: "CRO Agency in India for D2C Shopify Brands",
     keywords: [
       "Conversion rate optimization",
       "A/B testing",
@@ -723,9 +723,9 @@ export default {
       "D2C CRO agency",
       "Shopify conversion rate optimization India",
     ],
-    seoTitle: "Shopify CRO Agency in India for D2C Brands | Ingversions",
+    seoTitle: "CRO Agency in India for D2C Shopify Brands | Ingversions",
     seoDescription:
-      "Shopify CRO agency in India: conversion research, A/B tests designed in Figma, clean builds, full QA and winners shipped into your theme. First test build free.",
+      "CRO agency in India for D2C brands on Shopify. Research, A/B tests, clean builds and full QA from our team in Surat. First test build is free.",
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "CRO plans with clear prices",
@@ -801,6 +801,7 @@ export default {
   "shopify-ab-testing-services": {
     eyebrow: "Shopify A/B Testing",
     title: "Shopify A/B Testing Services",
+    h1: "Shopify A/B Testing Agency",
     keywords: [
       "Shopify A/B testing",
       "Split testing",
@@ -822,9 +823,9 @@ export default {
       "A/B testing services Gujarat",
       "Shopify split testing agency",
     ],
-    seoTitle: "Shopify A/B Testing Services | Ingversions Digital",
+    seoTitle: "Shopify A/B Testing Agency: Services and Prices",
     seoDescription:
-      "Shopify A/B testing services from Surat, India: hypotheses from real data, Figma variants, clean builds, full QA and clear results. First test build free.",
+      "Shopify A/B testing agency. We plan, design, build and QA 4 to 8 tests a month in your testing tool. See real results. First test build is free.",
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "A/B testing plans",
@@ -943,6 +944,7 @@ export default {
   "white-label-ab-testing-development-for-agencies": {
     eyebrow: "For Agencies",
     title: "White-Label A/B Testing Development for Agencies",
+    h1: "White-Label CRO and A/B Testing for Agencies",
     keywords: [
       "White label",
       "Test development",
@@ -961,9 +963,9 @@ export default {
       "white label Shopify development",
       "test development for agencies",
     ],
-    seoTitle: "White-Label A/B Testing Development for Agencies",
+    seoTitle: "White-Label CRO and A/B Testing for Agencies",
     seoDescription:
-      "White-label A/B test development for agencies: tests built in VWO, Optimizely, Convert, AB Tasty, Intelligems or Shoplift, with full QA. Complex tests 50% off.",
+      "White-label CRO and A/B test development for agencies. Built and QA'd under your brand in 3 to 5 days. Single tests, monthly hours or a full developer.",
     flow: "ab-testing",
     pricing: "dev",
     pricingHeading: "Agency pricing",
