@@ -9,7 +9,7 @@ import PricingBottomCta from "../../components/PricingBottomCta/PricingBottomCta
 import ServiceVisual from "../../components/ServiceVisual/ServiceVisual";
 import seo from "../../data/seoData";
 import siteData from "../../data/siteData";
-import { brandPlans, devPlans } from "../../data/pricingData";
+import { brandPlans, devPlans, projectCta } from "../../data/pricingData";
 import pages, { servicePageCopy as copy } from "../../data/servicePagesData";
 import WasPrice from "../../components/WasPrice/WasPrice";
 import useOccasion from "../../hooks/useOccasion";
@@ -21,7 +21,7 @@ const VISUALS = Object.fromEntries(
   siteData.services.list.filter((s) => s.visual).map((s) => [s.icon, s.visual]),
 );
 
-const pricingItems = (type) =>
+const pricingItems = (type, showPrices) =>
   type === "plans" || type === "dev"
     ? (type === "dev" ? devPlans : brandPlans).map((p) => ({
         name: p.name,
@@ -39,8 +39,8 @@ const pricingItems = (type) =>
         name: m.title,
         price: m.priceLabel,
         desc: m.desc,
-        features: m.features,
-        cta: { label: m.cta.label, href: m.cta.href === "#contact" ? "/#contact" : m.cta.href },
+        features: showPrices ? [...m.prices, ...m.features] : m.features,
+        cta: { ...m.cta, href: m.cta.href === "#contact" ? "/#contact" : m.cta.href },
       }));
 
 const SmartLink = ({ href, className, children, label, loc }) =>
@@ -66,7 +66,7 @@ const ServicePage = ({ slug }) => {
   const visual = VISUALS[page.flow];
   const occasion = useOccasion();
   const plans = page.pricing
-    ? pricingItems(page.pricing).map((item) => ({
+    ? pricingItems(page.pricing, !page.hidePrices).map((item) => ({
         ...item,
         ...planPrice(item, occasion),
       }))
@@ -249,7 +249,7 @@ const ServicePage = ({ slug }) => {
                       <SmartLink
                         href={item.cta.href}
                         className={styles.priceCta}
-                        label={item.cta.label}
+                        label={item.cta.track ?? item.cta.label}
                         loc={`${page.title} Pricing`}
                       >
                         {item.cta.label}
@@ -329,7 +329,7 @@ const ServicePage = ({ slug }) => {
           )}
 
           <FAQ heading={page.faqHeading} list={page.faq} />
-          <PricingBottomCta />
+          <PricingBottomCta cta={page.pricing === "engagement" ? projectCta : undefined} />
         </div>
       </Layout>
     </>
