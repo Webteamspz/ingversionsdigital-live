@@ -337,6 +337,7 @@ Launch QA is not a one-off. Every theme update, new app and A/B test can break s
     category: "Shopify Development",
     categorySlug: "shopify",
     date: "April 18, 2026",
+    updated: "December 29, 2026",
     readTime: "3 min read",
     description:
       "Headless Shopify explained: how a custom Hydrogen or Next.js frontend works with Shopify, when it pays off, the real costs, and when a theme is better.",
@@ -347,10 +348,12 @@ Launch QA is not a one-off. Every theme update, new app and A/B test can break s
       "Shopify Storefront API",
       "Shopify Plus development",
     ],
-    content: `## What Is Headless Shopify?
+    content: `**Short answer: most Shopify brands don't need headless.** A fast, well-built theme does the job for less money. Headless is worth it when your design can't be built in a theme, when you sell through several channels from one backend, or when you already have developers who can maintain a separate frontend.
+
+## What Is Headless Shopify?
 In a standard Shopify store, the theme controls everything shoppers see, and Shopify hosts it. In **headless Shopify**, you keep Shopify as the backend for products, inventory, customers and checkout, but build your own frontend. That frontend talks to Shopify through the Storefront API and is usually built with Shopify Hydrogen, Next.js or another React framework.
 
-Headless can give you full design freedom and very fast pages. It also adds cost and complexity that many brands don't need. Here is how to decide.
+Headless can give you full design freedom and very fast pages. It also adds cost and complexity.
 
 ## How a Headless Shopify Store Works
 - **Backend:** Shopify manages products, prices, inventory, orders, discounts and checkout.
@@ -1315,9 +1318,9 @@ An exit popup should feel like a helpful nudge, not a last-ditch bribe. Get the 
     categorySlug: "cro",
     date: "June 19, 2026",
     readTime: "6 min read",
-    content: `"Personalized" often just means someone's first name in an email. Real personalization changes what the customer actually sees — and it's one of the highest-leverage CRO tactics available.
+    content: `Personalization means changing what a shopper sees based on where they came from or what they did before. Good places to start are simple: match the page to the ad, greet returning visitors with what they last looked at, and show local currency and delivery times.
 
-Here's what actually moves the needle, without veering into "creepy" territory.
+Here is what to try, what to avoid, and how to test whether it works.
 
 ### Start With Behavior, Not Just Data Fields
 The simplest personalization is reacting to what someone just did.
@@ -1800,9 +1803,12 @@ Don't just track response time. Track **edit distance**, how much agents change 
     category: "AI & Automation",
     categorySlug: "ai-automation",
     date: "August 2, 2026",
-    readTime: "6 min read",
-    content: `## Skip the Brand Loyalty, Match the Task
-This isn't a "which one is better" post, that question doesn't have a real answer. Both are capable general-purpose AI assistants. What actually matters for a Shopify store is which one fits a specific task better, and most teams end up using both.
+    updated: "December 29, 2026",
+    readTime: "3 min read",
+    description:
+      "Claude or ChatGPT for your online store? Use Claude for long documents, store data and theme code, and ChatGPT for images and quick ideas. See which fits each task.",
+    content: `## The Short Answer
+**Use Claude when the task needs careful reading: long documents, live store data or Shopify theme code. Use ChatGPT when you need an image, a quick idea or a voice chat on your phone.** Both are good general assistants, so pick by the task in front of you. Many stores can use both.
 
 \`\`\`mermaid
 graph TD
@@ -1824,13 +1830,15 @@ graph TD
 - **A larger plugin/app ecosystem.** More third-party integrations exist out of the box.
 - **Voice and mobile-first use.** If your workflow is mostly on your phone between tasks.
 
-### A Practical Way to Decide
-Ask yourself two questions before picking a tool for a given task:
+### Two Questions That Settle It
+Ask these before you start a task:
 1. **Does this need to read something long or connect to real data?** → Claude.
 2. **Do I need an image, or is this a 30-second brainstorm?** → ChatGPT.
 
 ### Don't Overthink the Switching Cost
-Neither tool requires you to "pick a side." A common, sensible setup: Claude connected to your store via MCP for anything touching real data or long documents, ChatGPT open in a tab for quick ideation and image concepts. Optimize per task, not per subscription.`,
+Neither tool requires you to "pick a side." A common, sensible setup: Claude connected to your store via MCP for anything touching real data or long documents, ChatGPT open in a tab for quick ideas and image concepts.
+
+If you want Claude to read your store and test data, read our guide to [Claude and MCP reporting for Shopify](/claude-mcp-shopify-cro-reporting).`,
   },
 
   "ai-powered-shopify-reporting-claude-mcp": {
