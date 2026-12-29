@@ -5,7 +5,7 @@ const qaChecklist = {
     tag: "Free download",
     title: "Claim your free Final QA Checklist",
     subtitle:
-      "The 14-page playbook we use to ship Shopify A/B tests and CRO experiments with zero broken layouts, zero flicker and zero lost revenue.",
+      "The 14-page list we go through before a Shopify A/B test goes live, so you catch broken layouts, flicker and wrong prices before your shoppers do.",
   },
   stats: [
     { value: "230+", label: "Tick-box checkpoints" },
@@ -14,12 +14,12 @@ const qaChecklist = {
   ],
   insideTitle: "What's inside",
   inside: [
-    "Task setup and a blocker gate before full QA starts",
+    "Task setup, and the problems to fix before full QA can start",
     "Pixel-level design checks against the Figma mock-up",
     "Control vs. variant comparison and side-effect checks",
     "Breakpoints from 360px to 4K, plus a Mac, Windows, iPhone, Android and tablet matrix",
     "Flicker and tracking checks: Add to Cart, click goals, GA4 and Meta Pixel events",
-    "Shopify QA: ATC, cart, checkout, prices, offers, discounts, Markets and apps",
+    "Shopify QA: add to cart, cart, checkout, prices, offers, discounts, Markets and apps",
     "Bug report template, severity scale and a go-live sign-off sheet",
   ],
   previews: [

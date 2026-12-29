@@ -96,7 +96,7 @@ export default {
               label: "Black Friday QA Testing",
               href: "/shopify-bfcm-load-and-qa-testing-service",
               short: "Black Friday QA",
-              desc: "Load and checkout testing before BFCM",
+              desc: "Checkout, discount and speed checks before BFCM",
             },
           ],
         },
@@ -316,7 +316,7 @@ export default {
         href: "/ab-testing",
         linkLabel: "Learn More",
         eyebrow: "Experimentation",
-        desc: "Data-driven experiments to boost conversions and optimize user journeys on your website.",
+        desc: "We find where shoppers drop off, design and build a fix, and test it against your current page. Only winners stay.",
         icon: "ab-testing",
         visual: { a: "Control", b: "Variant", winner: "Winner" },
       },
@@ -325,7 +325,7 @@ export default {
         href: "/shopify-development",
         linkLabel: "Learn More",
         eyebrow: "Shopify & Shopify Plus",
-        desc: "Custom Shopify template and theme design and development tailored for performance and scalability.",
+        desc: "Custom themes, sections and features built natively in Shopify, so your store loads fast and your team can edit it.",
         icon: "shopify",
         visual: { button: "Add to cart" },
       },
@@ -334,7 +334,7 @@ export default {
         href: "/quality-assurance",
         linkLabel: "Learn More",
         eyebrow: "Ship With Confidence",
-        desc: "End-to-end quality assurance to ensure flawless functionality, usability, and bug-free experiences.",
+        desc: "We check your pages, devices and checkout before launch, log what is broken and retest every fix.",
         icon: "qa",
         visual: { checks: ["Desktop", "Mobile", "Safari", "Checkout"] },
       },
@@ -343,7 +343,7 @@ export default {
         href: "/landing-page-personalization",
         linkLabel: "Learn More",
         eyebrow: "Personalization",
-        desc: "Deliver tailored experiences that adapt to user behaviour, boosting engagement and conversions.",
+        desc: "Landing pages that match the ad or audience a visitor came from, tested against your default page.",
         icon: "landing-page",
         visual: {
           segments: [
@@ -363,9 +363,9 @@ export default {
   },
   processFlow: {
     eyebrow: "How every project runs",
-    heading: "Every project runs on a",
-    highlight: "system.",
-    sub: "Nothing gets built on a guess. Each service follows the same tracked flow, from the first brief to the final sign-off, so every stage sets up the next one.",
+    heading: "You see every step",
+    highlight: "before it goes live.",
+    sub: "Every project follows the same steps, from the first brief to launch. Nothing is built on a guess, and nothing goes live unchecked.",
     tabs: [
       {
         id: "ab-testing",
@@ -375,51 +375,51 @@ export default {
           {
             icon: "brief",
             title: "Brief",
-            tag: "the hypothesis",
-            desc: "A task with the test ID, page and goal.",
+            tag: "the idea",
+            desc: "What we want to change, on which page, and why.",
           },
           {
             icon: "loom",
-            title: "Loom",
+            title: "Record",
             tag: "the walkthrough",
-            desc: "A recorded walkthrough of the idea.",
+            desc: "A short Loom video explains the idea before we build.",
           },
           {
             icon: "figma",
-            title: "Figma",
-            tag: "the design",
-            desc: "Each variant designed for mobile and desktop.",
+            title: "Design",
+            tag: "the variants",
+            desc: "Each version designed in Figma for mobile and desktop.",
           },
           {
             icon: "variants",
-            title: "Variants",
-            tag: "the options",
-            desc: "V1, V2, V3, each building on the last.",
+            title: "Refine",
+            tag: "the versions",
+            desc: "V1, V2 and V3, each building on the last.",
           },
           {
             icon: "code",
             title: "Build",
             tag: "the code",
-            desc: "Variants coded and pushed to Git.",
+            desc: "Variants coded, reviewed and kept in Git.",
           },
           {
             icon: "qa",
-            title: "QA",
-            tag: "the check",
-            desc: "Checked across devices before going live.",
+            title: "Check",
+            tag: "every device",
+            desc: "Tested on real browsers and devices before launch.",
           },
           {
             icon: "launch",
             title: "Launch",
             tag: "the test",
-            desc: "Live in the testing tool, tracked to a winner.",
+            desc: "Live in your testing tool until the result is clear.",
           },
         ],
       },
       {
         id: "shopify",
         label: "Shopify",
-        note: "Your store is built in your own theme, reviewed with you at each step and handed over with support, so the work keeps paying off after launch.",
+        note: "Your store is built in your own theme, reviewed with you at each step and handed over with support after launch.",
         steps: [
           {
             icon: "brief",
@@ -435,32 +435,32 @@ export default {
           },
           {
             icon: "store",
-            title: "Theme",
-            tag: "the build",
+            title: "Build",
+            tag: "the theme",
             desc: "Built natively in Shopify, no page builders.",
           },
           {
             icon: "qa",
-            title: "QA",
-            tag: "the check",
-            desc: "Tested on every device and browser.",
+            title: "Check",
+            tag: "every device",
+            desc: "Tested on the browsers and devices your visitors use.",
           },
           {
             icon: "review",
             title: "Review",
-            tag: "the feedback",
+            tag: "it together",
             desc: "You review, we refine until it's right.",
           },
           {
             icon: "launch",
             title: "Launch",
-            tag: "the go-live",
+            tag: "the site",
             desc: "Published live with a full handover.",
           },
           {
             icon: "support",
             title: "Support",
-            tag: "the follow-up",
+            tag: "after launch",
             desc: "We stay on hand for fixes and updates.",
           },
         ],
@@ -468,7 +468,7 @@ export default {
       {
         id: "qa",
         label: "QA",
-        note: "Every bug is logged with steps to reproduce, fixed and retested, so nothing ships until it works for every visitor.",
+        note: "Every bug is logged with steps to reproduce, fixed and retested, so known problems never reach your customers.",
         steps: [
           {
             icon: "scope",
@@ -478,14 +478,14 @@ export default {
           },
           {
             icon: "devices",
-            title: "Devices",
-            tag: "the matrix",
-            desc: "Browsers and devices your visitors use.",
+            title: "Choose",
+            tag: "the devices",
+            desc: "The browsers and devices your visitors use.",
           },
           {
             icon: "checklist",
             title: "Test",
-            tag: "the run",
+            tag: "each flow",
             desc: "Each flow tested against a checklist.",
           },
           {
@@ -497,18 +497,18 @@ export default {
           {
             icon: "code",
             title: "Fix",
-            tag: "the patch",
-            desc: "Issues fixed and pushed for review.",
+            tag: "the issues",
+            desc: "Issues fixed and sent for review.",
           },
           {
             icon: "retest",
             title: "Retest",
-            tag: "the confirm",
+            tag: "each fix",
             desc: "Each fix retested before it's closed.",
           },
           {
             icon: "signoff",
-            title: "Sign-off",
+            title: "Approve",
             tag: "the release",
             desc: "Approved and cleared to go live.",
           },
@@ -539,26 +539,26 @@ export default {
           },
           {
             icon: "qa",
-            title: "QA",
-            tag: "the check",
-            desc: "Tested on every device and browser.",
+            title: "Check",
+            tag: "every device",
+            desc: "Tested on the browsers and devices your visitors use.",
           },
           {
             icon: "review",
             title: "Review",
-            tag: "the feedback",
+            tag: "it together",
             desc: "You review, we refine until it's right.",
           },
           {
             icon: "launch",
             title: "Launch",
-            tag: "the go-live",
+            tag: "the site",
             desc: "Published live with a full handover.",
           },
           {
             icon: "support",
             title: "Support",
-            tag: "the follow-up",
+            tag: "after launch",
             desc: "We stay on hand for fixes and updates.",
           },
         ],
@@ -570,14 +570,14 @@ export default {
         steps: [
           {
             icon: "scope",
-            title: "Audiences",
-            tag: "the who",
+            title: "Pick",
+            tag: "the audiences",
             desc: "Which visitors and traffic sources to target.",
           },
           {
             icon: "brief",
-            title: "Message",
-            tag: "the angle",
+            title: "Write",
+            tag: "the message",
             desc: "Copy and offers matched to each audience.",
           },
           {
@@ -589,13 +589,13 @@ export default {
           {
             icon: "code",
             title: "Build",
-            tag: "the logic",
+            tag: "the pages",
             desc: "Pages built with the right content for each visitor.",
           },
           {
             icon: "qa",
-            title: "QA",
-            tag: "the check",
+            title: "Check",
+            tag: "each version",
             desc: "Every version checked before going live.",
           },
           {
@@ -606,8 +606,8 @@ export default {
           },
           {
             icon: "retest",
-            title: "Refine",
-            tag: "the lift",
+            title: "Improve",
+            tag: "the pages",
             desc: "Pages refined as the results come in.",
           },
         ],
@@ -615,49 +615,46 @@ export default {
     ],
   },
   engagement: {
-    heading: "Flexible Engagement Models",
-    sub: "We recognize that every business has unique needs and priorities. That's why we offer flexible engagement models to deliver the support and expertise you need, when you need it.",
+    heading: "Three ways to work with us",
+    sub: "Work with us every month, buy a block of hours, or get one project done at a fixed price. There is no long contract.",
     list: [
       {
-        title: "Retainer-Based Partnerships",
+        title: "Monthly Retainer",
         priceLabel: "Fixed monthly fee",
-        desc: "Ideal for businesses with ongoing development needs, including eCommerce companies and CRO agencies.",
+        desc: "For stores and agencies that need testing or development every month.",
         icon: "retainer",
-        features: [
-          "Predictable Costs",
-          "Dedicated Resources",
-          "Priority Service",
-          "Long-Term Collaboration",
-        ],
+        prices: ["CRO plans from $999 a month", "Agency pod: 80 hours for $1,800 a month"],
+        features: ["Full QA on every build", "Cancel with 30 days' notice"],
         cta: {
-          label: "Learn more about this model",
+          label: "See monthly plans",
+          track: "Learn more about this model",
           href: "/pricing",
         },
       },
       {
         title: "Block of Hours",
         priceLabel: "Prepaid hours",
-        desc: "Perfect for businesses looking to start testing development, establish a testing culture, or require on-demand services without a long-term commitment.",
+        desc: "For smaller jobs that come up now and then. Buy the hours once and use them when you need them.",
         icon: "hoursblock",
-        features: ["Flexibility", "On-Demand Support", "Budget Control", "Trial Opportunity"],
+        prices: ["Shopify work: 20 hours for $600", "Shopify work: 50 hours for $1,400"],
+        features: ["Valid for 90 days", "No monthly commitment"],
         cta: {
-          label: "Contact Us",
+          label: "Ask for a quote",
+          track: "Contact Us",
           href: "#contact",
         },
       },
       {
-        title: "Project-Based Engagements",
+        title: "Fixed-Price Project",
+        source: "Project-Based Engagements",
         priceLabel: "Fixed project price",
-        desc: "Designed for one-time projects or specific initiatives with clearly defined scopes and timelines.",
+        desc: "For one clear job, such as a theme build, a migration or speed fixes. We agree the scope and the price before we start.",
         icon: "projectengagement",
-        features: [
-          "Defined Scope and Timeline",
-          "Focused Expertise",
-          "Transparent Pricing",
-          "Specialized Solutions",
-        ],
+        prices: ["Shopify projects from $1,500"],
+        features: ["One scope, one price", "Full QA before launch", "Handover when it goes live"],
         cta: {
-          label: "Contact Us",
+          label: "Ask for a quote",
+          track: "Contact Us",
           href: "#contact",
         },
       },
@@ -666,7 +663,7 @@ export default {
   caseStudiesPage: {
     tag: "Case Studies",
     title: "Shopify CRO case studies: real tests, real lifts.",
-    sub: "What was holding each store back, what we built to fix it, and what GA4 said after launch. No mockups, no made-up results.",
+    sub: "What was holding each store back, what we built to fix it, and the numbers before and after, taken from the test and analytics reports.",
     primaryCta: {
       label: "Get my free test build",
       href: "https://calendly.com/ingversionsdigital/30min",
@@ -690,9 +687,9 @@ export default {
     },
     metrics: [
       { value: "+58.62%", label: "Add-to-cart lift" },
-      { value: "3.2x", label: "Daily users after SEO fixes" },
+      { value: "106", label: "A/B tests run for two Shopify brands" },
       { value: "43,933", label: "Visitors in one test" },
-      { value: "100%", label: "Confidence on the winner" },
+      { value: "17", label: "Clear winners at 95%+ confidence" },
     ],
   },
   caseStudies: {
@@ -1299,6 +1296,7 @@ export default {
       },
       {
         id: "seo-3x-daily-traffic",
+        hideOnHome: true,
         client: "Ingversions Digital",
         title: "3x More Daily Traffic in 4 Days After SEO Fixes",
         tags: ["SEO", "Early results"],
@@ -1323,10 +1321,9 @@ export default {
           stats: [
             { label: "Users", before: "~4/day", after: "13/day", lift: "3.2x" },
             { label: "Events (engagement)", before: "~53/day", after: "189/day", lift: "3.6x" },
-            { label: "Key events (conversions)", before: "~7/day", after: "22/day", lift: "3.4x" },
           ],
           totals:
-            "Totals: 45 users, 581 events and 73 key events in the 11 days before, compared with 52 users, 756 events and 90 key events in the 4 days after.",
+            "Totals: 45 users and 581 events in the 11 days before, compared with 52 users and 756 events in the 4 days after.",
           screenshots: [
             {
               src: "/assets/case-studies/seo-ga4-before.webp",
@@ -1358,13 +1355,13 @@ export default {
             heading: "Early Days",
             icon: "timing",
             paragraphs: [
-              "These are early results from a short 4-day window, and Oct 14 was a strong spike day. We're tracking the full 30 days and will update this case study with the longer-term numbers.",
+              "These are results from a short 4-day window, and Oct 14 was an unusually strong day. Read them as an early sign, not as a long-term result.",
             ],
           },
         ],
         cta: {
           heading: "Want Results Like This?",
-          text: "Ingversions Digital helps Shopify and e-commerce brands grow with CRO, A/B testing and SEO.",
+          text: "Ingversions Digital helps Shopify and ecommerce brands grow with CRO, A/B testing and SEO.",
           buttonText: "Book a free 30-minute call",
           buttonLink: "https://calendly.com/ingversionsdigital/30min",
         },
@@ -1400,8 +1397,8 @@ export default {
   },
   review: {
     eyebrow: "Client reviews",
-    heading: "What store owners say after working with us",
-    sub: "Founders and product teams on what changed once we started testing their stores.",
+    heading: "What clients say after working with us",
+    sub: "Founders, directors and product leads on what changed once the work started.",
     channel: "#client-wins",
     members: "6 clients",
     cta: { label: "Get my free test build", href: "https://calendly.com/ingversionsdigital/30min" },
@@ -1458,7 +1455,13 @@ export default {
       href: "/privacy-policy",
     },
     form: {
-      title: "Ready To Scale Your Conversions ?",
+      title: "Tell us about your store.",
+      text: "Send us your store link and what you want to improve, and we will reply by email. If you would rather talk, book a free 30-minute call.",
+      emailCta: "Send us an email",
+      callCta: {
+        label: "Book a free call",
+        href: "https://calendly.com/ingversionsdigital/30min",
+      },
       country: { flag: "🇮🇳", dial: "+91" },
       fields: [
         {
@@ -1514,36 +1517,44 @@ export default {
     heading: "Frequently Asked Questions",
     list: [
       {
-        q: "What is Conversion Rate Optimization?",
-        a: "Conversion Rate Optimization (CRO) is the process of refining a website to better convert visitors into customers or subscribers. Essentially, it involves boosting the percentage of visitors who complete a specific action—whether that's making a purchase, signing up for a newsletter, or downloading a file. By carefully analyzing user behavior and employing techniques such as A/B testing, design adjustments, and improved navigation, businesses can create a more engaging and effective online experience.",
+        q: "What is conversion rate optimization (CRO)?",
+        a: "CRO means getting more sales from the visitors you already have. We look at your data to see where shoppers leave, change that part of the page, and run an A/B test. The change stays only if more visitors buy.",
       },
       {
-        q: "How can a CRO agency help your business?",
-        a: "We identify and prioritize high-impact opportunities, run experiments, and ship iterative improvements that lift revenue and lead quality.",
+        q: "How much does it cost to work with you?",
+        a: "Monthly CRO plans start at $999. That includes 4 A/B tests, up to 15 hours of Shopify development and full QA. There is no long contract, and you can cancel with 30 days' notice.",
       },
       {
-        q: "Where is Ingversions Digital based?",
-        a: "We are a CRO, A/B testing and Shopify development agency in Surat, Gujarat, India. Our office is at 2599, Shiv Krupa Association, Kansad, Sachin, Surat 394230. We work with brands in Surat, across India and worldwide, and Surat businesses can meet us in person.",
+        q: "Is the first test build really free?",
+        a: "Yes. Book a free 30-minute call and tell us about your store. We design, build and QA one test at no cost, so you can judge the work before you pay for anything.",
       },
       {
-        q: "What services do you offer as a CRO agency?",
-        a: "A/B testing, UX research, analytics, Shopify/WordPress development, QA, personalization, and performance fixes.",
+        q: "How much traffic do I need for A/B testing?",
+        a: "About 30,000 sessions a month for reliable results. With less traffic, start with an audit or development work. Our free A/B test calculator shows how long a test would take on your store.",
       },
       {
-        q: "How long does it take to see results from CRO efforts?",
-        a: "Usually 2–4 weeks for directional signal (depending on traffic) and 6–8 weeks for stronger confidence.",
+        q: "How long does it take to see results?",
+        a: "Usually 2 to 4 weeks for a first signal and 6 to 8 weeks for stronger confidence, depending on your traffic. We suggest planning for 3 months.",
       },
       {
-        q: "Do I need to redesign my entire website for CRO?",
-        a: "Not necessarily. We start with targeted improvements and experiments before considering a full redesign.",
+        q: "Where are you based, and which countries do you work with?",
+        a: "Our team and office are in Surat, India: 2599, Shiv Krupa Association, Kansad, Sachin, Surat 394230. We work with ecommerce brands in the US, the UK and India. Calls are online, and you get a recorded Loom walkthrough of every test idea before we build it. Surat businesses can also meet us in person.",
       },
       {
-        q: "Will CRO impact my website's SEO?",
-        a: "We follow technical best practices; CRO and SEO often complement each other when implemented correctly.",
+        q: "What services do you offer?",
+        a: "Shopify CRO and A/B testing, Shopify and Shopify Plus development, quality assurance, landing page personalization and WordPress development.",
       },
       {
-        q: "Can you integrate CRO with my existing marketing strategies?",
-        a: "Yes. We integrate with your existing analytics, ad platforms, and CRM to track end-to-end outcomes.",
+        q: "Do I need to redesign my website first?",
+        a: "No. We start with small changes on the pages where you lose the most shoppers, and look at a full redesign only after that.",
+      },
+      {
+        q: "Will A/B testing hurt my SEO?",
+        a: "Not when it is set up properly. Google allows A/B testing as long as you don't show its crawler different content on purpose and you end each test once you have a result.",
+      },
+      {
+        q: "Can you work with the tools I already use?",
+        a: "Yes. We build tests in VWO, Optimizely, Convert, AB Tasty, Intelligems, Shoplift and more, and check your GA4 tracking before we start.",
       },
     ],
   },
@@ -1755,7 +1766,7 @@ export default {
   footer: {
     logo: "/assets/logos/main-logo.png",
     company: "Ingversions Digital",
-    bio: "Ingversions is a digital agency focused on CRO-driven websites. We help e-commerce brands scale conversions with data-backed design and development.",
+    bio: "Ingversions Digital is a Shopify CRO, A/B testing and development agency. We test changes on your store and keep the ones that sell more.",
     contactTitle: "Get in touch",
     linkGroups: [
       {
@@ -1767,7 +1778,9 @@ export default {
           { name: "About Us", href: "/about-us" },
           { name: "Blog", href: "/blog" },
           { name: "Shopify Agency in Surat", href: "/shopify-agency-surat" },
+          { name: "Shopify Company in India", href: "/shopify-development-company-india" },
           { name: "CRO Agency in India", href: "/shopify-cro-agency-india" },
+          { name: "CRO for UK Brands", href: "/shopify-cro-agency-uk" },
         ],
       },
       {
