@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   TrendingDown,
@@ -150,16 +150,33 @@ const CaseStudies = ({ only }) => {
         </div>
 
         {only &&
-          study.tests?.map((t) => (
-            <section key={t.heading} className={styles.test}>
-              <h2 className={styles.testHeading}>{t.heading}</h2>
-              {t.points.map(([lead, text]) => (
-                <p key={lead} className={styles.text}>
-                  <strong>{lead}.</strong> {text}
-                </p>
-              ))}
-              {t.screenshots.length > 0 && renderShots(t.screenshots)}
-            </section>
+          study.tests?.map((t, i) => (
+            <Fragment key={t.heading}>
+              <section className={styles.test}>
+                <h2 className={styles.testHeading}>{t.heading}</h2>
+                {t.points.map(([lead, text]) => (
+                  <p key={lead} className={styles.text}>
+                    <strong>{lead}.</strong> {text}
+                  </p>
+                ))}
+                {t.screenshots.length > 0 && renderShots(t.screenshots)}
+              </section>
+              {i === 1 && study.tests.length > 2 && (
+                <div className={styles.midCta}>
+                  <a
+                    href={study.cta.buttonLink}
+                    className={styles.ctaButton}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta={study.cta.buttonText}
+                    data-cta-loc="Case Study Middle"
+                  >
+                    {study.cta.buttonText}
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
+                </div>
+              )}
+            </Fragment>
           ))}
 
         {only && (
