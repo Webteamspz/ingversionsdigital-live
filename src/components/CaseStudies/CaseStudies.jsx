@@ -38,7 +38,7 @@ const StoryCard = ({ heading, icon, paragraphs }) => {
       >
         <Icon />
       </span>
-      <h4 className={styles.storyHeading}>{heading}</h4>
+      <h2 className={styles.storyHeading}>{heading}</h2>
       {paragraphs.map((p) => (
         <p key={p} className={styles.text}>
           {p}
@@ -132,7 +132,7 @@ const CaseStudies = ({ only }) => {
         )}
 
         <div className={styles.results}>
-          <h4 className={styles.resultsHeading}>{study.results.heading}</h4>
+          <h2 className={styles.resultsHeading}>{study.results.heading}</h2>
           <ul className={styles.kpis}>
             {study.results.stats.map((s) => (
               <li key={s.label} className={styles.kpi}>
@@ -173,7 +173,7 @@ const CaseStudies = ({ only }) => {
 
       <div className={styles.cta}>
         <div>
-          <h4 className={styles.ctaHeading}>{study.cta.heading}</h4>
+          <h2 className={styles.ctaHeading}>{study.cta.heading}</h2>
           <p className={styles.ctaText}>{study.cta.text}</p>
         </div>
         <a
