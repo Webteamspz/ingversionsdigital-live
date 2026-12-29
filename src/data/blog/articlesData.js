@@ -399,9 +399,10 @@ We build and optimise Shopify themes, custom sections and Shopify Plus stores. I
     category: "A/B Testing",
     categorySlug: "ab-testing",
     date: "April 20, 2026",
-    readTime: "3 min read",
+    updated: "December 29, 2026",
+    readTime: "5 min read",
     description:
-      "Multivariate testing vs A/B testing: how each works, how much traffic each needs, and when an ecommerce store should use an A/B test, an A/B/n test or MVT.",
+      "Multivariate testing vs A/B testing: how each works, how much traffic each needs, and which testing tools support multivariate tests.",
     keywords: [
       "multivariate testing vs A/B testing",
       "multivariate testing",
@@ -442,6 +443,23 @@ Use an [A/B test calculator](/ab-test-calculator) to check the sample size befor
 - **Traffic needed:** lower for A/B testing, much higher for multivariate testing.
 - **Best for:** A/B testing suits big changes and clear hypotheses; MVT suits fine-tuning high-traffic pages.
 - **What you learn:** A/B testing tells you which version wins; MVT tells you which combination wins and why.
+
+## Which Testing Tools Support Multivariate Tests?
+We build tests in all the tools below. This is what each company's own help pages said when we checked on December 29, 2026.
+
+- **[Convert](https://www.convert.com/features/multivariate-testing/):** yes. It measures every combination (full factorial). Included in the Pro and Enterprise plans, not in Growth.
+- **[Optimizely Web Experimentation](https://docs.optimizely.com/web-experimentation/docs/multivariate-tests-for-optimizely-web-experimentation):** yes. It can test every combination or only the ones you choose (partial factorial), up to 64 combinations.
+- **[AB Tasty](https://docs.abtasty.com/web-experimentation-and-personalization/campaign-creation-and-dashboard/how-to-create-a-campaign/experimentations/how-to-create-a-multivariate-test):** yes. It builds every combination for you, but only the transaction goal is available in this test type.
+- **[VWO](https://wingify.com/multivariate-testing/):** yes. You create the variations in its visual editor.
+- **[Intelligems](https://www.intelligems.io/resources/blog/multivariate-testing):** partly. It has no separate multivariate test. You set up one group for each combination, with up to five groups including the control.
+
+For most Shopify stores the choice of tool matters less than traffic. If each combination can't collect enough orders, no tool can give you a reliable answer.
+
+## How Do You Read a Multivariate Test Result?
+1. **Check the split first.** Each combination should have received close to its planned share of visitors.
+2. **Compare the combinations** on one main metric, such as revenue per visitor.
+3. **Look at each element on its own.** See whether one headline did better across every image it was shown with.
+4. **Confirm the winner with a simple A/B test** against your original page. With many combinations, one can look like a winner by chance.
 
 ## Which Should Your Store Use?
 For most ecommerce brands, the answer is A/B testing. It gets clear answers faster, and bigger changes usually produce bigger effects. Use A/B/n when you have several strong ideas for the same page. Save multivariate testing for pages with very high traffic, once you have already found the big wins.
