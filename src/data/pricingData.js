@@ -30,7 +30,7 @@ export const brandPlans = [
   {
     name: "Starter",
     price: "$999",
-    sale: { off: 40 },
+    offer: { price: "$899", off: 10 },
     period: "/month",
     description: "For stores starting their first testing program.",
     highlights: [
@@ -50,8 +50,8 @@ export const brandPlans = [
   },
   {
     name: "Growth",
-    price: "$1,899",
-    sale: { price: "$1,499", off: 50 },
+    price: "$1,499",
+    offer: { price: "$1,349", off: 10 },
     period: "/month",
     description: "For brands scaling paid traffic.",
     highlights: [
@@ -70,8 +70,8 @@ export const brandPlans = [
   },
   {
     name: "Premium",
-    price: "$2,999",
-    sale: { price: "$2,299", off: 60 },
+    price: "$2,299",
+    offer: { price: "$2,069", off: 10 },
     period: "/month",
     badge: "MOST POPULAR",
     isPremium: true,
@@ -202,11 +202,11 @@ export const toolsStrip = {
 
 export const brandCompare = {
   heading: "Compare CRO Plans",
-  sub: "Every plan includes full QA on every test. Pick the one that matches your traffic and velocity.",
+  sub: "Every plan includes full QA on every test. Pick the one that matches your traffic and how fast you want to test.",
   plans: [
-    { name: "Starter", price: 999, sale: { off: 40 } },
-    { name: "Growth", price: 1899, sale: { price: 1499, off: 50 } },
-    { name: "Premium", price: 2999, sale: { price: 2299, off: 60 }, badge: "Most Popular" },
+    { name: "Starter", price: 999, offer: { price: 899, off: 10 } },
+    { name: "Growth", price: 1499, offer: { price: 1349, off: 10 } },
+    { name: "Premium", price: 2299, offer: { price: 2069, off: 10 }, badge: "Most Popular" },
     { name: "Elite", contact: { label: "Talk to us", href: CALENDLY } },
   ],
   sections: [
@@ -362,7 +362,7 @@ export const devCompare = {
 
 export const aiSection = {
   title: "Faster builds. Same human checks.",
-  text: "We use AI to speed up research and the first draft of test code. That's why our plans include more tests than before. Every test is still planned by a strategist, reviewed by a developer and checked by QA on real browsers and devices before launch.",
+  text: "We use AI to speed up research and the first draft of test code. Every test is still planned by a strategist, reviewed by a developer and checked by QA on real browsers and devices before launch.",
 };
 
 export const pricingFaq = {
@@ -410,4 +410,11 @@ export const bottomCta = {
   primaryHref: CALENDLY,
   secondaryCta: "Get a free test build",
   secondaryHref: CALENDLY,
+};
+
+export const projectCta = {
+  title: "Want a price for your project?",
+  text: "Book a free 30-minute call. Show us your site and what you want changed, and we'll tell you what it takes and what it costs.",
+  primaryCta: "Book a call",
+  primaryHref: CALENDLY,
 };

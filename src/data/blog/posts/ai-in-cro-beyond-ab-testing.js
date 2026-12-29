@@ -20,9 +20,9 @@ export default {
   ],
   author: {
     name: "Harsh Jariwala",
-    role: "Founder and CEO",
+    role: "Co-founder",
     avatar: "/assets/team/harsh.webp",
-    bio: "Harsh Jariwala is the Founder and CEO of Ingversions Digital, a Shopify CRO and A/B testing agency.",
+    bio: "Harsh Jariwala is a co-founder of Ingversions Digital, a Shopify CRO and A/B testing agency.",
     linkedin: null,
     type: "Person",
   },

@@ -44,9 +44,10 @@ export const postTemplateCopy = {
     calculatorHref: "/ab-test-calculator",
   },
   endCta: {
-    heading: "Want results like these?",
-    text: "We help Shopify stores optimize their conversion rates.",
-    buttonLabel: "Get Started",
+    heading: "Not sure what to test first on your store?",
+    text: "Book a free 30-minute call. We will find the first thing worth testing and build that test for free.",
+    buttonLabel: "Book a free call",
+    track: "Get Started",
     href: "https://calendly.com/ingversionsdigital/30min",
   },
   faqHeading: "Frequently asked questions",
