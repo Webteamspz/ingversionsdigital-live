@@ -17,7 +17,7 @@ const faqJsonLd = (list) => ({
 });
 
 const ORG = { "@id": "https://ingversionsdigital.com/#organization" };
-const AREA_SERVED = ["Surat", "Gujarat", "India", "Worldwide"];
+const AREA_SERVED = ["India", "United States", "United Kingdom", "Surat", "Gujarat", "Worldwide"];
 
 // Local business details for Surat searches. Production keeps its own index.html, so this lives
 // here and reaches every environment through the prerendered home page.
@@ -84,6 +84,14 @@ const caseStudyJsonLd = ({ title, description, path }) => ({
   publisher: ORG,
 });
 
+// The CRO page has a version for each target country. These tags tell Google which one to show where.
+const CRO_PAGES = [
+  { lang: "en-US", path: "/shopify-cro-agency" },
+  { lang: "en-GB", path: "/shopify-cro-agency-uk" },
+  { lang: "en-IN", path: "/shopify-cro-agency-india" },
+  { lang: "x-default", path: "/shopify-cro-agency" },
+];
+
 const servicePageSeo = Object.fromEntries(
   Object.entries(servicePages).map(([slug, page]) => [
     slug,
@@ -93,6 +101,7 @@ const servicePageSeo = Object.fromEntries(
       keywords: page.seoKeywords,
       path: `/${slug}`,
       breadcrumb: [home, { name: page.title, path: `/${slug}` }],
+      alternates: CRO_PAGES.some((p) => p.path === `/${slug}`) ? CRO_PAGES : undefined,
       jsonLd: [serviceJsonLd(slug, page), faqJsonLd(page.faq)],
     },
   ]),
@@ -116,7 +125,7 @@ const seo = {
   home: {
     title: "Ingversions Digital | Shopify, CRO and A/B Testing Agency",
     description:
-      "CRO agency in Surat, India, building high-converting Shopify stores with A/B testing, conversion optimization and custom Shopify development for ecommerce brands.",
+      "Shopify CRO and A/B testing agency. We research, design, build and QA your tests so more of your visitors buy. First test build is free.",
     keywords: [
       "CRO agency in Surat",
       "A/B testing agency Surat",
@@ -216,7 +225,7 @@ const seo = {
   rapidRadiosCaseStudy: {
     title: "Rapid Radios CRO Case Study: 52 A/B Tests, +41.5% Conversion",
     description:
-      "52 A/B tests on Rapid Radios' Shopify product page: a sticky add-to-cart, free-gift tiles, an add-on upsell and trust buttons lifted conversion 24% to 41.5%.",
+      "52 A/B tests for Rapid Radios on Shopify, with 11 clear winners. The top five raised conversion rate by 24% to 41.5%. See every number.",
     keywords: [
       "Shopify CRO case study",
       "product page A/B test",
@@ -236,7 +245,7 @@ const seo = {
   ruffGreensCaseStudy: {
     title: "Ruff Greens CRO Case Study: 54 A/B Tests, +19.9% Conversion",
     description:
-      "54 A/B tests on Ruff Greens' Shopify store: a benefit banner, a one-tap $0 trial unlock and feeding info on the trial page lifted conversion 8.8% to 19.9%.",
+      "54 A/B tests on Ruff Greens' Shopify store: a benefit banner, a one-tap $0 trial unlock and feeding info each raised conversion rate, by 8.8% to 19.9%.",
     keywords: [
       "Shopify CRO case study",
       "free trial page A/B test",

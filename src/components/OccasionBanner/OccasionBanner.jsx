@@ -33,8 +33,8 @@ const split = (ms) => {
   ].map(([label, v]) => [label, String(Math.floor(v)).padStart(2, "0")]);
 };
 
-// Sale banner: shows the running occasion (Black Friday, Cyber Monday, Christmas, New Year) and
-// switches straight from one to the next. Hidden on normal days. Dates: src/utils/occasions.js.
+// Sale banner: shows the running occasion if it has copy in occasionsData.js, and switches straight
+// from one to the next. Hidden on normal days. Dates: src/utils/occasions.js.
 const OccasionBanner = () => {
   const { cta, hideOn, autoOpenMs } = occasionBanner;
   const { pathname } = useLocation();
@@ -79,7 +79,7 @@ const OccasionBanner = () => {
 
   const hidden = hideOn.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   const today = Boolean(state?.today);
-  const shown = Boolean(state) && !hidden;
+  const shown = Boolean(state && occasions[state.id]) && !hidden;
   useFloaterClearance(rootRef, "left", shown);
 
   useEffect(() => {

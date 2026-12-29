@@ -12,6 +12,7 @@ const SEO = ({
   noindex: noindexProp = false,
   keywords,
   breadcrumb,
+  alternates,
   jsonLd,
 }) => {
   // Staging is never indexable, regardless of the page.
@@ -32,6 +33,10 @@ const SEO = ({
         }
       />
       {!noindex && <link rel="canonical" href={url} />}
+      {!noindex &&
+        alternates?.map(({ lang, path: to }) => (
+          <link key={lang} rel="alternate" hrefLang={lang} href={`${SITE_URL}${to}`} />
+        ))}
 
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />

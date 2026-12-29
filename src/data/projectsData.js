@@ -1,10 +1,10 @@
 const projectsData = {
   hero: {
-    tag: "Our Amazing Work",
+    tag: "Our work",
     headingPart1: "Shopify & CRO",
     headingHighlight: "Projects",
     description:
-      "Shopify stores, landing pages and websites we have designed, built and tested for ecommerce brands. Each one is built to convert, not just to look good.",
+      "Shopify stores, websites and A/B tests we have worked on for ecommerce brands. Open any project to see the store live.",
     statLabels: {
       Websites: "Websites built",
       Shopify: "Shopify stores",
@@ -126,7 +126,7 @@ const projectsData = {
     {
       id: 13,
       industry: "Wellness",
-      title: "UltimaPeak ",
+      title: "UltimaPeak",
       type: "A/B Testing",
       image: "/assets/project/ultimapeak.webp",
       beforeImage: "/assets/project/beforeultimapeak.webp",
@@ -136,7 +136,7 @@ const projectsData = {
     {
       id: 14,
       industry: "Fitness",
-      title: "Factory Weights ",
+      title: "Factory Weights",
       type: "A/B Testing",
       image: "/assets/project/factoryweights.webp",
       beforeImage: "/assets/project/beforefactoryweights.webp",
@@ -154,7 +154,7 @@ const projectsData = {
     {
       id: 16,
       industry: "Health & Wellness",
-      title: "Avantera ",
+      title: "Avantera",
       type: "A/B Testing",
       image: "/assets/project/avantera.webp",
       beforeImage: "/assets/project/beforeavantera.webp",
@@ -180,7 +180,8 @@ const projectsData = {
   ],
   cta: {
     title: "Have a project in mind?",
-    subtitle: "Let's build something that drives real impact.",
+    subtitle:
+      "Book a free 30-minute call. Show us your store and we will tell you what we would build or test first.",
     buttonText: "Schedule a call",
     buttonLink: "https://calendly.com/ingversionsdigital/30min",
   },

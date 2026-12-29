@@ -1,31 +1,34 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Minus } from "lucide-react";
 import Layout from "../../layouts/Layout";
 import SEO from "../../components/SEO/SEO";
 import ProcessFlow from "../../components/ProcessFlow/ProcessFlow";
+import CaseResults from "../../components/CaseResults/CaseResults";
 import FAQ from "../../components/FAQ/FAQ";
 import PricingBottomCta from "../../components/PricingBottomCta/PricingBottomCta";
 import ServiceVisual from "../../components/ServiceVisual/ServiceVisual";
 import seo from "../../data/seoData";
 import siteData from "../../data/siteData";
-import { brandPlans, devPlans } from "../../data/pricingData";
+import { brandPlans, devPlans, projectCta } from "../../data/pricingData";
 import pages, { servicePageCopy as copy } from "../../data/servicePagesData";
 import WasPrice from "../../components/WasPrice/WasPrice";
 import useOccasion from "../../hooks/useOccasion";
-import { planPrice } from "../../utils/occasions";
+import { NEW_CLIENT, planPrice } from "../../utils/occasions";
+import { newClientNote } from "../../data/occasionsData";
 import styles from "./ServicePage.module.css";
 
 const VISUALS = Object.fromEntries(
   siteData.services.list.filter((s) => s.visual).map((s) => [s.icon, s.visual]),
 );
 
-const pricingItems = (type) =>
+const pricingItems = (type, showPrices) =>
   type === "plans" || type === "dev"
     ? (type === "dev" ? devPlans : brandPlans).map((p) => ({
         name: p.name,
         price: p.price,
         originalPrice: p.originalPrice,
         sale: p.sale,
+        offer: p.offer,
         period: p.period,
         desc: p.description,
         features: p.highlights,
@@ -36,8 +39,8 @@ const pricingItems = (type) =>
         name: m.title,
         price: m.priceLabel,
         desc: m.desc,
-        features: m.features,
-        cta: { label: m.cta.label, href: m.cta.href === "#contact" ? "/#contact" : m.cta.href },
+        features: showPrices ? [...m.prices, ...m.features] : m.features,
+        cta: { ...m.cta, href: m.cta.href === "#contact" ? "/#contact" : m.cta.href },
       }));
 
 const SmartLink = ({ href, className, children, label, loc }) =>
@@ -63,7 +66,7 @@ const ServicePage = ({ slug }) => {
   const visual = VISUALS[page.flow];
   const occasion = useOccasion();
   const plans = page.pricing
-    ? pricingItems(page.pricing).map((item) => ({
+    ? pricingItems(page.pricing, !page.hidePrices).map((item) => ({
         ...item,
         ...planPrice(item, occasion),
       }))
@@ -165,7 +168,48 @@ const ServicePage = ({ slug }) => {
             </div>
           </section>
 
+          {page.showResults && <CaseResults ctaLoc={`${page.title} Results`} />}
+
           <ProcessFlow tabIds={[page.flow]} />
+
+          {page.fit && (
+            <section className={styles.fit} aria-labelledby="fit-heading">
+              <div className="container">
+                <div className={styles.head}>
+                  <span className={styles.eyebrow}>{copy.fitEyebrow}</span>
+                  <h2 id="fit-heading" className={styles.h2}>
+                    {copy.fitHeading}
+                  </h2>
+                </div>
+                <div className={styles.exploreGrid}>
+                  {[
+                    [
+                      copy.fitYes,
+                      page.fit.yes,
+                      <Check key="yes" size={18} strokeWidth={3} aria-hidden="true" />,
+                    ],
+                    [
+                      copy.fitNo,
+                      page.fit.no,
+                      <Minus key="no" size={18} strokeWidth={3} aria-hidden="true" />,
+                    ],
+                  ].map(([heading, items, icon]) => (
+                    <div key={heading} className={styles.linkCard}>
+                      <h3>{heading}</h3>
+                      <ul>
+                        {items.map((item) => (
+                          <li key={item} className={styles.fitItem}>
+                            {icon}
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
 
           {plans.length > 0 && (
             <section className={styles.pricing} aria-labelledby="service-pricing">
@@ -176,6 +220,11 @@ const ServicePage = ({ slug }) => {
                     {page.pricingHeading}
                   </h2>
                   {page.pricingSub && <p className={styles.headSub}>{page.pricingSub}</p>}
+                  {page.pricing === "plans" && occasion === NEW_CLIENT && (
+                    <p className={styles.headSub}>
+                      <strong>{newClientNote}</strong>
+                    </p>
+                  )}
                 </div>
                 <div className={`${styles.pricingGrid} ${plans.length === 3 ? styles.three : ""}`}>
                   {plans.map((item) => (
@@ -200,7 +249,7 @@ const ServicePage = ({ slug }) => {
                       <SmartLink
                         href={item.cta.href}
                         className={styles.priceCta}
-                        label={item.cta.label}
+                        label={item.cta.track ?? item.cta.label}
                         loc={`${page.title} Pricing`}
                       >
                         {item.cta.label}
@@ -280,7 +329,7 @@ const ServicePage = ({ slug }) => {
           )}
 
           <FAQ heading={page.faqHeading} list={page.faq} />
-          <PricingBottomCta />
+          <PricingBottomCta cta={page.pricing === "engagement" ? projectCta : undefined} />
         </div>
       </Layout>
     </>

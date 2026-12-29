@@ -337,6 +337,7 @@ Launch QA is not a one-off. Every theme update, new app and A/B test can break s
     category: "Shopify Development",
     categorySlug: "shopify",
     date: "April 18, 2026",
+    updated: "December 29, 2026",
     readTime: "3 min read",
     description:
       "Headless Shopify explained: how a custom Hydrogen or Next.js frontend works with Shopify, when it pays off, the real costs, and when a theme is better.",
@@ -347,10 +348,12 @@ Launch QA is not a one-off. Every theme update, new app and A/B test can break s
       "Shopify Storefront API",
       "Shopify Plus development",
     ],
-    content: `## What Is Headless Shopify?
+    content: `**Short answer: most Shopify brands don't need headless.** A fast, well-built theme does the job for less money. Headless is worth it when your design can't be built in a theme, when you sell through several channels from one backend, or when you already have developers who can maintain a separate frontend.
+
+## What Is Headless Shopify?
 In a standard Shopify store, the theme controls everything shoppers see, and Shopify hosts it. In **headless Shopify**, you keep Shopify as the backend for products, inventory, customers and checkout, but build your own frontend. That frontend talks to Shopify through the Storefront API and is usually built with Shopify Hydrogen, Next.js or another React framework.
 
-Headless can give you full design freedom and very fast pages. It also adds cost and complexity that many brands don't need. Here is how to decide.
+Headless can give you full design freedom and very fast pages. It also adds cost and complexity.
 
 ## How a Headless Shopify Store Works
 - **Backend:** Shopify manages products, prices, inventory, orders, discounts and checkout.
@@ -399,9 +402,10 @@ We build and optimise Shopify themes, custom sections and Shopify Plus stores. I
     category: "A/B Testing",
     categorySlug: "ab-testing",
     date: "April 20, 2026",
-    readTime: "3 min read",
+    updated: "December 29, 2026",
+    readTime: "5 min read",
     description:
-      "Multivariate testing vs A/B testing: how each works, how much traffic each needs, and when an ecommerce store should use an A/B test, an A/B/n test or MVT.",
+      "Multivariate testing vs A/B testing: how each works, how much traffic each needs, and which testing tools support multivariate tests.",
     keywords: [
       "multivariate testing vs A/B testing",
       "multivariate testing",
@@ -409,8 +413,10 @@ We build and optimise Shopify themes, custom sections and Shopify Plus stores. I
       "A/B/n testing",
       "split testing ecommerce",
     ],
-    content: `## Stop Guessing Which Test to Run
-A/B testing and multivariate testing (MVT) both compare versions of a page to see which converts better. They answer different questions and need very different amounts of traffic. Picking the wrong one is a common reason tests run for months and never reach a clear result.
+    content: `## A/B Testing or Multivariate Testing: The Short Answer
+Use an A/B test if you want to know which of two versions of a page sells more. Use a multivariate test if you want to know which combination of several small changes works best. A/B testing needs far less traffic, so it is the right choice for most Shopify stores. Multivariate testing (MVT) only makes sense on very busy pages that already perform well.
+
+The two methods answer different questions. Picking the wrong one is a common reason tests run for months and never reach a clear result.
 
 ## What Is A/B Testing?
 An **A/B test** (also called a split test) shows visitors one of two versions of a page: the original (control) and a variant. Traffic is split randomly and you compare a primary metric such as conversion rate or revenue per visitor.
@@ -441,11 +447,28 @@ Use an [A/B test calculator](/ab-test-calculator) to check the sample size befor
 - **Best for:** A/B testing suits big changes and clear hypotheses; MVT suits fine-tuning high-traffic pages.
 - **What you learn:** A/B testing tells you which version wins; MVT tells you which combination wins and why.
 
+## Which Testing Tools Support Multivariate Tests?
+We build tests in all the tools below. This is what each company's own help pages said when we checked on December 29, 2026.
+
+- **[Convert](https://www.convert.com/features/multivariate-testing/):** yes. It measures every combination (full factorial). Included in the Pro and Enterprise plans, not in Growth.
+- **[Optimizely Web Experimentation](https://docs.optimizely.com/web-experimentation/docs/multivariate-tests-for-optimizely-web-experimentation):** yes. It can test every combination or only the ones you choose (partial factorial), up to 64 combinations.
+- **[AB Tasty](https://docs.abtasty.com/web-experimentation-and-personalization/campaign-creation-and-dashboard/how-to-create-a-campaign/experimentations/how-to-create-a-multivariate-test):** yes. It builds every combination for you, but only the transaction goal is available in this test type.
+- **[VWO](https://wingify.com/multivariate-testing/):** yes. You create the variations in its visual editor.
+- **[Intelligems](https://www.intelligems.io/resources/blog/multivariate-testing):** partly. It has no separate multivariate test. You set up one group for each combination, with up to five groups including the control.
+
+For most Shopify stores the choice of tool matters less than traffic. If each combination can't collect enough orders, no tool can give you a reliable answer.
+
+## How Do You Read a Multivariate Test Result?
+1. **Check the split first.** Each combination should have received close to its planned share of visitors.
+2. **Compare the combinations** on one main metric, such as revenue per visitor.
+3. **Look at each element on its own.** See whether one headline did better across every image it was shown with.
+4. **Confirm the winner with a simple A/B test** against your original page. With many combinations, one can look like a winner by chance.
+
 ## Which Should Your Store Use?
 For most ecommerce brands, the answer is A/B testing. It gets clear answers faster, and bigger changes usually produce bigger effects. Use A/B/n when you have several strong ideas for the same page. Save multivariate testing for pages with very high traffic, once you have already found the big wins.
 
 ## Run Every Test Properly
-Whichever method you use, the rules are the same: one primary metric, a pre-calculated sample size, full weeks of data and a check for [sample ratio mismatch](/blog/sample-ratio-mismatch-ab-testing). Read [how long to run an A/B test](/blog/how-long-to-run-ab-test) for the details. If you want a team to plan, build and QA your experiments, see our [A/B testing services](/ab-testing).`,
+Whichever method you use, the rules are the same: one primary metric, a pre-calculated sample size, full weeks of data and a check for [sample ratio mismatch](/blog/sample-ratio-mismatch-ab-testing). Read [how long to run an A/B test](/blog/how-long-to-run-ab-test) for the details. If you want a team to plan, build and QA your experiments, see our [Shopify A/B testing agency](/shopify-ab-testing-services) page, or read how [52 A/B tests for Rapid Radios](/case-studies/rapid-radios-shopify-cro-case-study) turned out.`,
   },
 
   "micro-commitments-better-funnels": {
@@ -772,6 +795,7 @@ Every [A/B test](/ab-testing) variant is new code that needs the same cross-brow
     category: "Shopify Development",
     categorySlug: "shopify",
     date: "May 14, 2026",
+    updated: "December 29, 2026",
     readTime: "3 min read",
     description:
       "Shopify Liquid for dynamic pricing: show tiered, quantity-break and wholesale prices with Liquid snippets, and where Shopify Functions and B2B take over.",
@@ -790,7 +814,7 @@ Many stores install a pricing app to show tiered discounts or wholesale prices. 
 This is the most important rule. Liquid runs on Shopify's servers to build the page, so it can **show** different prices and messages. It cannot change what the customer is actually charged at checkout. To change the charged price, you need:
 - **Automatic discounts** or discount codes set up in the Shopify admin.
 - **Shopify Functions** for custom discount logic.
-- **B2B catalogs and price lists** for wholesale customers on Shopify Plus.
+- **B2B catalogs** for wholesale customers. Basic, Grow and Advanced allow up to three active catalogs, and Shopify Plus has no limit.
 
 The best setups use both: the discount logic to charge the right price, and Liquid to show shoppers clearly what they will pay.
 
@@ -834,7 +858,7 @@ For stores that don't use Shopify B2B, you can show wholesale prices to logged-i
 {% endif %}
 \`\`\`
 
-Remember to apply the matching discount at checkout, for example an automatic discount limited to that customer segment. On Shopify Plus, native B2B with company profiles and price lists is cleaner and more secure.
+Remember to apply the matching discount at checkout, for example an automatic discount limited to that customer segment. Shopify's own B2B features, with company profiles and catalogs, are cleaner and more secure. They now work on every plan from Basic up.
 
 ## Keep Pricing Snippets Fast and Safe
 - Put each snippet in its own file under \`snippets/\` and render it with \`{% render %}\`.
@@ -1010,12 +1034,14 @@ Our [Shopify BFCM load and QA testing service](/shopify-bfcm-load-and-qa-testing
 
   "migrating-to-shopify-plus": {
     title: "Migrating to Shopify Plus: What You Need to Know",
+    seoTitle: "Shopify Plus Migration: Steps, Costs and What Changes",
     category: "Shopify Development",
     categorySlug: "shopify",
     date: "May 24, 2026",
-    readTime: "3 min read",
+    updated: "December 29, 2026",
+    readTime: "5 min read",
     description:
-      "Migrating to Shopify Plus: what changes with Checkout Extensibility, Shopify Functions, B2B and automation, plus a plan to upgrade without losing sales or SEO.",
+      "Shopify Plus migration explained: what Plus costs, what it adds, what replaced Shopify Scripts, and a step-by-step plan that protects your sales and SEO.",
     keywords: [
       "migrating to Shopify Plus",
       "Shopify Plus migration",
@@ -1023,28 +1049,39 @@ Our [Shopify BFCM load and QA testing service](/shopify-bfcm-load-and-qa-testing
       "Shopify Functions",
       "Shopify Plus B2B",
     ],
-    content: `## Time to Scale Up
-Shopify Plus is Shopify's plan for high-volume and enterprise brands. Upgrading from a standard Shopify plan keeps your products, orders and theme, so it is much simpler than moving from another platform. The work is in using the Plus features properly and moving any custom logic to Shopify's current tools. Here is what you need to know.
+    content: `## Shopify Plus Migration: The Short Answer
+A Shopify Plus migration means one of two things. If you are already on Shopify, you upgrade your plan and keep your products, orders and theme. If you are on another platform, such as Magento or WooCommerce, you move your products, customers, orders and URLs to a new Shopify store, which is a much bigger project.
+
+Move to Plus when you need something the other plans don't have: full checkout customisation, expansion stores for new regions, or wholesale buyers with their own catalogs. Higher sales alone are not a reason to upgrade.
 
 ## What You Get With Shopify Plus
 - **Checkout customisation** with Checkout Extensibility: checkout UI extensions, branding and custom fields.
 - **Shopify Functions** for custom discount, shipping and payment logic.
-- **Native B2B:** company profiles, catalogs, price lists and payment terms.
-- **Expansion stores** for new regions or brands.
-- **Shopify Flow** and other automation for orders, inventory and tagging.
+- **More for wholesale:** unlimited B2B catalogs, catalogs for a single company, deposits and partial payments.
+- **Expansion stores:** up to nine extra stores for new regions or brands.
 - **Higher API limits** and access to Plus-only APIs.
+
+## What Does Shopify Plus Cost?
+Shopify lists Plus from **$2,300 a month** on a one or three year term. The Advanced plan is $399 a month when you pay monthly. If you use a third-party payment provider, Shopify's fee is 0.2% per order on Plus and 0.6% on Advanced. Check [Shopify's own pricing page](https://www.shopify.com/plus/pricing) before you decide, because prices change. We last checked these on December 29, 2026.
+
+Then add the cost of the work: theme changes, checkout extensions, app replacements and testing.
 
 ## Checkout Extensibility
 On Plus, you customise checkout with checkout UI extensions and branding settings rather than editing \`checkout.liquid\`, which Shopify has retired for the checkout steps. You can add upsells, delivery notes, gift messages, trust content and custom fields in approved places. Extensions are faster, safer and keep working when Shopify updates checkout.
 
 ## Shopify Functions Replace Shopify Scripts
-Shopify Scripts, the old Ruby-based way to customise discounts, shipping and payment rules on Plus, have been retired in favour of **Shopify Functions**. If your store relied on Scripts, each rule needs rebuilding as a Function or replacing with a native discount or app. Typical examples:
+Shopify Scripts, the old Ruby-based way to customise discounts, shipping and payment rules on Plus, [stopped running on June 30, 2026](https://shopify.dev/changelog/shopify-scripts-will-be-deprecated-on-june-30-2026). **Shopify Functions** replaced them. If your store relied on Scripts, each rule needs rebuilding as a Function or replacing with a native discount or app. Typical examples:
 - Tiered and volume discounts.
 - Hiding or renaming shipping methods.
 - Hiding payment methods for certain carts or customers.
 
 ## B2B on Shopify Plus
-Plus includes native B2B, so you can sell wholesale from the same store instead of running a separate clone store. Set up companies, locations, catalogs with custom prices and payment terms. Wholesale buyers log in and see their own prices and checkout options.
+Selling wholesale is no longer a reason on its own to move to Plus. Company profiles, quantity rules, volume prices and net payment terms now [work on Basic, Grow and Advanced too](https://help.shopify.com/en/manual/b2b/getting-started/plan-features).
+
+Plus is worth it for wholesale when you need:
+- More than three active B2B catalogs.
+- A catalog made for one company or location.
+- Deposits or partial payments.
 
 ## A Step-by-Step Shopify Plus Migration Plan
 1. **Audit what you have:** apps, theme customisations, scripts, checkout changes and integrations.
@@ -1054,6 +1091,13 @@ Plus includes native B2B, so you can sell wholesale from the same store instead 
 5. **Check tracking:** GA4 and ad pixels on the new checkout through Shopify's customer events.
 6. **Launch at a quiet time,** watch orders closely, and keep a rollback plan for theme changes.
 If you are also changing themes or URLs, protect SEO with redirects and a pre-launch check. See our [QA checklist before launching a store](/blog/qa-checklist-before-launching-store).
+
+## Moving From Another Platform? Protect Your SEO
+Missing redirects are a common reason stores lose Google traffic in a migration. Before launch:
+1. **List every URL** that gets Google clicks or has links pointing to it.
+2. **Map each one** to its new Shopify address and set up a 301 redirect.
+3. **Carry over titles, descriptions and page copy** for the pages that rank.
+4. **Submit the new sitemap** in Search Console and watch for 404 errors for the first few weeks.
 
 ## Make the Most of Plus After Migration
 Plus gives you more control over checkout, pricing and automation. Use it to test what improves conversion: checkout trust content, upsells and shipping messages are good places to start with [A/B testing](/ab-testing).
@@ -1274,9 +1318,9 @@ An exit popup should feel like a helpful nudge, not a last-ditch bribe. Get the 
     categorySlug: "cro",
     date: "June 19, 2026",
     readTime: "6 min read",
-    content: `"Personalized" often just means someone's first name in an email. Real personalization changes what the customer actually sees — and it's one of the highest-leverage CRO tactics available.
+    content: `Personalization means changing what a shopper sees based on where they came from or what they did before. Good places to start are simple: match the page to the ad, greet returning visitors with what they last looked at, and show local currency and delivery times.
 
-Here's what actually moves the needle, without veering into "creepy" territory.
+Here is what to try, what to avoid, and how to test whether it works.
 
 ### Start With Behavior, Not Just Data Fields
 The simplest personalization is reacting to what someone just did.
@@ -1759,9 +1803,12 @@ Don't just track response time. Track **edit distance**, how much agents change 
     category: "AI & Automation",
     categorySlug: "ai-automation",
     date: "August 2, 2026",
-    readTime: "6 min read",
-    content: `## Skip the Brand Loyalty, Match the Task
-This isn't a "which one is better" post, that question doesn't have a real answer. Both are capable general-purpose AI assistants. What actually matters for a Shopify store is which one fits a specific task better, and most teams end up using both.
+    updated: "December 29, 2026",
+    readTime: "3 min read",
+    description:
+      "Claude or ChatGPT for your online store? Use Claude for long documents, store data and theme code, and ChatGPT for images and quick ideas. See which fits each task.",
+    content: `## The Short Answer
+**Use Claude when the task needs careful reading: long documents, live store data or Shopify theme code. Use ChatGPT when you need an image, a quick idea or a voice chat on your phone.** Both are good general assistants, so pick by the task in front of you. Many stores can use both.
 
 \`\`\`mermaid
 graph TD
@@ -1783,13 +1830,15 @@ graph TD
 - **A larger plugin/app ecosystem.** More third-party integrations exist out of the box.
 - **Voice and mobile-first use.** If your workflow is mostly on your phone between tasks.
 
-### A Practical Way to Decide
-Ask yourself two questions before picking a tool for a given task:
+### Two Questions That Settle It
+Ask these before you start a task:
 1. **Does this need to read something long or connect to real data?** → Claude.
 2. **Do I need an image, or is this a 30-second brainstorm?** → ChatGPT.
 
 ### Don't Overthink the Switching Cost
-Neither tool requires you to "pick a side." A common, sensible setup: Claude connected to your store via MCP for anything touching real data or long documents, ChatGPT open in a tab for quick ideation and image concepts. Optimize per task, not per subscription.`,
+Neither tool requires you to "pick a side." A common, sensible setup: Claude connected to your store via MCP for anything touching real data or long documents, ChatGPT open in a tab for quick ideas and image concepts.
+
+If you want Claude to read your store and test data, read our guide to [Claude and MCP reporting for Shopify](/claude-mcp-shopify-cro-reporting).`,
   },
 
   "ai-powered-shopify-reporting-claude-mcp": {
