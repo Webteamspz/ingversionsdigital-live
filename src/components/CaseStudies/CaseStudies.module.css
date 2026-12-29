@@ -578,6 +578,10 @@
   background: var(--palette-accent);
   box-shadow: 0 calc(var(--border-width) * -1) 0 0 var(--palette-border);
 }
+.midCta {
+  display: flex;
+  justify-content: center;
+}
 .ctaHeading {
   margin: 0 0 6px;
   color: var(--palette-bg-800);

@@ -68,6 +68,7 @@
 }
 .contactActions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 18px;
@@ -93,10 +94,18 @@
     box-shadow 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
     background-color 0.2s ease;
 }
+.emailAction {
+  background: transparent;
+  box-shadow: none;
+  color: var(--palette-bg-800);
+}
 .primaryAction:hover {
   box-shadow: 6px 6px 0 var(--palette-border);
   background: var(--tertiary);
   transform: translate(-2px, -2px);
+}
+.emailAction:hover {
+  color: var(--palette-border);
 }
 .primaryAction:active {
   box-shadow: 2px 2px 0 var(--palette-border);

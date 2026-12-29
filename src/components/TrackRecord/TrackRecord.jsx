@@ -11,6 +11,8 @@ const Counter = ({ value, duration = 3000 }) => {
   useEffect(() => {
     let start = 0;
     let current = start;
+    // The prerendered HTML holds the real number for crawlers; the count-up starts from 0 here.
+    if (ref.current) ref.current.textContent = start + suffix;
     const range = numericPart - start;
     const increment = numericPart > start ? 1 : -1;
     const step = Math.abs(Math.floor(duration / range));
@@ -30,7 +32,7 @@ const Counter = ({ value, duration = 3000 }) => {
 
   return (
     <div ref={ref} className={styles.value}>
-      0{suffix}
+      {value}
     </div>
   );
 };

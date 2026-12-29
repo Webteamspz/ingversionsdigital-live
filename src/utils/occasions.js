@@ -3,6 +3,15 @@
 // then says "today"). Outside every occasion the site shows the default prices and no banner.
 const at = (y, m, d) => new Date(y, m, d);
 
+// The offer for new clients: 10% off the monthly brand plans until the end of 31 January 2027.
+export const NEW_CLIENT = "newClient";
+const newClientOffer = {
+  id: NEW_CLIENT,
+  start: at(2026, 11, 29),
+  peak: at(2027, 0, 31),
+  end: at(2027, 1, 1),
+};
+
 // Black Friday: the fourth Friday of November.
 export const blackFridayDate = (y) => {
   const firstFriday = 1 + ((5 - new Date(y, 10, 1).getDay() + 7) % 7);
@@ -31,7 +40,7 @@ export const occasionsFor = (y) => {
 // The occasion running at `now`, or null on a normal day.
 export const currentOccasion = (now = new Date()) => {
   const y = now.getFullYear();
-  for (const o of [...occasionsFor(y - 1), ...occasionsFor(y)]) {
+  for (const o of [newClientOffer, ...occasionsFor(y - 1), ...occasionsFor(y)]) {
     if (now >= o.start && now < o.end)
       return { id: o.id, today: now >= o.peak, left: Math.max(0, o.peak - now), end: o.end };
   }
@@ -40,14 +49,15 @@ export const currentOccasion = (now = new Date()) => {
 
 const amount = (v) => Number(String(v).replace(/[^0-9.]/g, ""));
 
-// What a plan shows: its default price on a normal day; during an occasion, its `sale` price (falls
-// back to the default) with `sale.off` percent off, and the struck price worked out from those two
+// What a plan shows: its default price on a normal day; during an occasion, its `sale` price (its
+// `offer` price while the new client offer runs; falls back to the default) with `sale.off` percent off, and the struck price worked out from those two
 // (sale price / (1 - off)), so changing either one updates the struck price.
 export const planPrice = (plan, occasion) => {
-  if (!occasion || !plan.sale) return { price: plan.price, priceLabel: plan.priceLabel };
-  const price = plan.sale.price ?? plan.price;
-  const priceLabel = plan.sale.priceLabel ?? plan.priceLabel;
-  const percent = plan.sale.off;
+  const sale = occasion === NEW_CLIENT ? plan.offer : plan.sale;
+  if (!occasion || !sale) return { price: plan.price, priceLabel: plan.priceLabel };
+  const price = sale.price ?? plan.price;
+  const priceLabel = sale.priceLabel ?? plan.priceLabel;
+  const percent = sale.off;
   const was = Math.round(amount(price ?? priceLabel) / (1 - percent / 100));
   return { price, priceLabel, was: `$${was.toLocaleString("en-US")}`, percent };
 };

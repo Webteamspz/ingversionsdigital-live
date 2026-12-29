@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   TrendingDown,
@@ -38,7 +38,7 @@ const StoryCard = ({ heading, icon, paragraphs }) => {
       >
         <Icon />
       </span>
-      <h4 className={styles.storyHeading}>{heading}</h4>
+      <h2 className={styles.storyHeading}>{heading}</h2>
       {paragraphs.map((p) => (
         <p key={p} className={styles.text}>
           {p}
@@ -90,7 +90,7 @@ const StudyRow = ({ study, color }) => {
 
 const CaseStudies = ({ only }) => {
   const { heading, sub, highlights } = siteData.caseStudies;
-  const list = siteData.caseStudies.list.filter((s) => !only || s.id === only);
+  const list = siteData.caseStudies.list.filter((s) => (only ? s.id === only : !s.hideOnHome));
   const dialogRef = useRef(null);
   const [zoomed, setZoomed] = useState(null);
 
@@ -132,7 +132,7 @@ const CaseStudies = ({ only }) => {
         )}
 
         <div className={styles.results}>
-          <h4 className={styles.resultsHeading}>{study.results.heading}</h4>
+          <h2 className={styles.resultsHeading}>{study.results.heading}</h2>
           <ul className={styles.kpis}>
             {study.results.stats.map((s) => (
               <li key={s.label} className={styles.kpi}>
@@ -150,16 +150,33 @@ const CaseStudies = ({ only }) => {
         </div>
 
         {only &&
-          study.tests?.map((t) => (
-            <section key={t.heading} className={styles.test}>
-              <h2 className={styles.testHeading}>{t.heading}</h2>
-              {t.points.map(([lead, text]) => (
-                <p key={lead} className={styles.text}>
-                  <strong>{lead}.</strong> {text}
-                </p>
-              ))}
-              {t.screenshots.length > 0 && renderShots(t.screenshots)}
-            </section>
+          study.tests?.map((t, i) => (
+            <Fragment key={t.heading}>
+              <section className={styles.test}>
+                <h2 className={styles.testHeading}>{t.heading}</h2>
+                {t.points.map(([lead, text]) => (
+                  <p key={lead} className={styles.text}>
+                    <strong>{lead}.</strong> {text}
+                  </p>
+                ))}
+                {t.screenshots.length > 0 && renderShots(t.screenshots)}
+              </section>
+              {i === 1 && study.tests.length > 2 && (
+                <div className={styles.midCta}>
+                  <a
+                    href={study.cta.buttonLink}
+                    className={styles.ctaButton}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta={study.cta.buttonText}
+                    data-cta-loc="Case Study Middle"
+                  >
+                    {study.cta.buttonText}
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
+                </div>
+              )}
+            </Fragment>
           ))}
 
         {only && (
@@ -173,7 +190,7 @@ const CaseStudies = ({ only }) => {
 
       <div className={styles.cta}>
         <div>
-          <h4 className={styles.ctaHeading}>{study.cta.heading}</h4>
+          <h2 className={styles.ctaHeading}>{study.cta.heading}</h2>
           <p className={styles.ctaText}>{study.cta.text}</p>
         </div>
         <a

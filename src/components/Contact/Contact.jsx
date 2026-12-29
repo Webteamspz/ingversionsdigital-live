@@ -12,15 +12,27 @@ const Contact = () => {
         <div className={styles.contactPanel}>
           <p className={styles.eyebrow}>{heading}</p>
           <h2 className={styles.contactHeading}>{form.title}</h2>
-          <p className={styles.contactCopy}>
-            Tell us where you want to grow. We&apos;ll help you find the clearest path to better
-            conversions.
-          </p>
+          <p className={styles.contactCopy}>{form.text}</p>
 
           <div className={styles.contactActions}>
-            <a className={styles.primaryAction} href={email ? `mailto:${email}` : "mailto:"}>
-              Start the conversation
+            <a
+              className={styles.primaryAction}
+              href={form.callCta.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta={form.callCta.label}
+              data-cta-loc="Home Contact"
+            >
+              {form.callCta.label}
               <ArrowRight size={18} strokeWidth={2.5} aria-hidden="true" />
+            </a>
+            <a
+              className={`${styles.primaryAction} ${styles.emailAction}`}
+              href={email ? `mailto:${email}` : "mailto:"}
+              data-cta={form.emailCta}
+              data-cta-loc="Home Contact"
+            >
+              {form.emailCta}
             </a>
           </div>
         </div>

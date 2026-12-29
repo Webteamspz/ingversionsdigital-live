@@ -23,10 +23,10 @@ const EngagementModels = () => {
   const [modalSource, setModalSource] = useState("");
   const isMobile = useIsMobile();
 
-  const handleCtaClick = (e, cta, title) => {
+  const handleCtaClick = (e, cta, source) => {
     if (cta.href === "#contact") {
       e.preventDefault();
-      setModalSource(title);
+      setModalSource(source);
       setIsModalOpen(true);
     }
   };
@@ -51,7 +51,7 @@ const EngagementModels = () => {
       <p className={styles.cardDesc}>{model.desc}</p>
 
       <ul className={styles.featureList}>
-        {model.features.map((feature, i) => (
+        {[...model.prices, ...model.features].map((feature, i) => (
           <li className={styles.featureItem} key={i}>
             <span className={styles.checkIcon}>
               <svg
@@ -78,8 +78,10 @@ const EngagementModels = () => {
       <a
         href={model.cta.href}
         className={styles.learnMoreBtn}
-        aria-label={`Learn more about our ${model.title} engagement model`}
-        onClick={(e) => handleCtaClick(e, model.cta, model.title)}
+        aria-label={`${model.cta.label}: ${model.title}`}
+        data-cta={model.cta.track}
+        data-cta-loc="Home Engagement"
+        onClick={(e) => handleCtaClick(e, model.cta, model.source ?? model.title)}
       >
         {model.cta.label}
       </a>

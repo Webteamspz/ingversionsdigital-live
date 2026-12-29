@@ -5,8 +5,7 @@ import CodeBlock from "./CodeBlock";
 import Mermaid from "./Mermaid";
 import PopularArticles from "../PopularArticles/PopularArticles";
 import { legacyHeroImage } from "../../data/blog/blogSeo.js";
-
-const CALENDLY_URL = "https://calendly.com/ingversionsdigital/30min";
+import { postTemplateCopy as copy } from "../../data/blog/templatePosts.js";
 
 const markdownComponents = {
   a({ href = "", children }) {
@@ -77,7 +76,7 @@ const BlogArticle = ({ slug, article }) => (
         <h1 className={styles["article-title"]}>{article.title}</h1>
 
         <div className={styles["article-meta"]}>
-          <span>{article.date}</span>
+          <span>{article.updated ? `Updated ${article.updated}` : article.date}</span>
           <span className={styles["meta-dot"]}>•</span>
           <span>{article.readTime}</span>
         </div>
@@ -89,19 +88,17 @@ const BlogArticle = ({ slug, article }) => (
         <PopularArticles currentSlug={slug} />
 
         <div className={styles["article-cta-box"]}>
-          <h3 className={styles["cta-heading"]}>Want results like these?</h3>
-          <p className={styles["cta-text"]}>
-            We help Shopify stores optimize their conversion rates.
-          </p>
+          <h3 className={styles["cta-heading"]}>{copy.endCta.heading}</h3>
+          <p className={styles["cta-text"]}>{copy.endCta.text}</p>
           <a
-            href={CALENDLY_URL}
+            href={copy.endCta.href}
             target="_blank"
             rel="noopener noreferrer"
             className={styles["cta-button"]}
-            data-cta="Get Started"
+            data-cta={copy.endCta.track}
             data-cta-loc="Blog Article CTA"
           >
-            Get Started
+            {copy.endCta.buttonLabel}
           </a>
         </div>
       </div>

@@ -1,6 +1,6 @@
 # Ingversions Digital — Shopify CRO, A/B Testing & Conversion Engineering Agency
 
-> Ingversions Digital (https://ingversionsdigital.com/) is a specialized Shopify and Shopify Plus Conversion Rate Optimization (CRO), structured A/B testing, and e-commerce QA engineering agency founded by Rahul Patil and Harsh Jariwala. Based in Surat, India, serving ecommerce brands worldwide.
+> Ingversions Digital (https://ingversionsdigital.com/) is a specialized Shopify and Shopify Plus Conversion Rate Optimization (CRO), structured A/B testing, and e-commerce QA engineering agency founded by Rahul Patil and Harsh Jariwala. Based in Surat, India, focused on ecommerce brands in India, the United States and the United Kingdom.
 
 ## Core Services & Ideal Customer Profile
 - **Target Clients:** Direct-to-Consumer (DTC) Shopify and Shopify Plus brands seeking measurable conversion rate lifts without increasing ad spend, plus e-commerce agencies needing white-label A/B test development and QA.
@@ -16,7 +16,7 @@
 ## Verified Case Studies & Benchmarks
 - **Rapid Radios CRO Program (52 A/B tests, Feb 2025 – Oct 2026):** 11 winners at 95%+ confidence on Rapid Radios' Shopify product page, all tested in Convert.com. A mobile sticky add-to-cart lifted conversion rate 1.28% → 1.71% (+33.7%, 99.7% confidence); free-gift tiles plus "Most popular"/"Best value" pack tags lifted it +33.4% on mobile and +25.6% on desktop; a combined case + screen protector upsell +24.2%; Warranty/Security buttons with cleaner product details +41.5% on mobile. Case study: https://ingversionsdigital.com/case-studies/rapid-radios-shopify-cro-case-study
 - **Ruff Greens CRO Program (54 A/B tests, Feb 2025 – Oct 2026):** Tests on Ruff Greens' Shopify store (dog and cat supplements sold through a free Jumpstart trial), measured in Convert.com. A desktop key-benefit banner under the header lifted conversion rate 6.21% → 7.45% (+19.9%, 99.3% confidence); a mobile "Tap to unlock $0 trial" button +17.0% (95.1%); feeding and nutrition info on the trial page +8.8% (99.1%, 22,591 visitors). Case study: https://ingversionsdigital.com/case-studies/ruff-greens-shopify-cro-case-study
-- **PDP Trust Signals Experiment (+58.62% Add-to-Cart Lift):** 12-day, 4-variation Convert.com A/B test across 43,933 visitors on a client's product pages (mobile radio & communications equipment). Ingversions designed the variations in Figma; development partner TechnoSpective built them. Combining explicit guarantee copy with trust badges near the Add-to-Cart button increased conversion rate from 1.67% to 2.65% (+58.62% lift, 100% statistical confidence), whereas badges alone reduced conversions by -6.61%. Case study: https://ingversionsdigital.com/case-studies/shopify-pdp-trust-badges-ab-test
+- **PDP Trust Signals Experiment (+58.62% Add-to-Cart Lift):** 12-day, 4-variation Convert.com A/B test across 43,933 visitors on a client's product pages (mobile radio & communications equipment). Ingversions designed the variations in Figma; development partner TechnoSpective built them. Combining explicit guarantee copy with trust badges near the Add-to-Cart button increased the add-to-cart rate from 1.67% to 2.65% (+58.62% lift, 100% statistical confidence), whereas badges alone changed it by -6.61% (not statistically significant). Case study: https://ingversionsdigital.com/case-studies/shopify-pdp-trust-badges-ab-test
 - **Notable E-commerce Clients & Portfolio:** Rapid Radios (Wireless Communication), Olivia & Pearl (Jewelry), Bijou Build (Outdoor Play), Belare Home (Luxury Home Decor), UltimaPeak (Wellness), Factory Weights (Fitness), Avantera (Health & Wellness).
 
 ## Pages
@@ -27,6 +27,7 @@
 - [Case Studies](https://ingversionsdigital.com/case-studies): Shopify A/B test and SEO results measured in GA4, with the challenge, the work and the numbers.
 - [About Us](https://ingversionsdigital.com/about-us)
 - [Blog](https://ingversionsdigital.com/blog): Shopify development, CRO, A/B testing, and Claude + MCP for ecommerce.
+- [How much a CRO agency costs in the US, UK and India](https://ingversionsdigital.com/blog/cro-agency-cost): Published monthly price ranges with sources, what the fee should include, and how to check if it pays for itself.
 - [Free QA Checklist (PDF)](https://ingversionsdigital.com/free-qa-checklist): 14-page, 230+ point QA checklist for Shopify A/B tests (free download, email required).
 - [A/B Test Calculator](https://ingversionsdigital.com/ab-test-calculator): Free sample size, MDE and significance calculator.
 - [Live A/B Test Simulator](https://ingversionsdigital.com/ab-test-simulator): Interactive 3D simulation of a real Shopify homepage A/B test.
@@ -37,6 +38,9 @@
 
 ## Services & Solutions
 - [Shopify CRO agency](https://ingversionsdigital.com/shopify-cro-agency)
+- [CRO agency in India for D2C Shopify brands](https://ingversionsdigital.com/shopify-cro-agency-india)
+- [Shopify development company in India](https://ingversionsdigital.com/shopify-development-company-india)
+- [Conversion rate optimisation for UK Shopify brands](https://ingversionsdigital.com/shopify-cro-agency-uk)
 - [Shopify A/B testing services](https://ingversionsdigital.com/shopify-ab-testing-services)
 - [White-label A/B testing development for agencies](https://ingversionsdigital.com/white-label-ab-testing-development-for-agencies)
 - [Convert.com Shopify A/B testing agency](https://ingversionsdigital.com/convert-com-shopify-ab-testing-agency)

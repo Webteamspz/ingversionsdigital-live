@@ -575,7 +575,7 @@ const BlogPostLayout = ({ post }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={articleStyles["cta-button"]}
-                data-cta={copy.endCta.buttonLabel}
+                data-cta={copy.endCta.track}
                 data-cta-loc="Blog Article CTA"
               >
                 {copy.endCta.buttonLabel}

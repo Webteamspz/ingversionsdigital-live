@@ -8,6 +8,8 @@ import data from "../../data/siteData";
 import styles from "./CaseStudy.module.css";
 
 const page = data.caseStudiesPage;
+const topStats = (stats) =>
+  [...stats].sort((a, b) => parseFloat(b.lift) - parseFloat(a.lift)).slice(0, 3);
 
 const CaseStudy = ({ slug }) => {
   const study = data.caseStudies.list.find((s) => s.id === slug);
@@ -53,7 +55,7 @@ const CaseStudy = ({ slug }) => {
               </div>
 
               <dl className={styles.proof}>
-                {study.results.stats.slice(0, 3).map((s) => (
+                {topStats(study.results.stats).map((s) => (
                   <div key={s.label} className={styles.stat}>
                     <dd>{s.lift}</dd>
                     <dt>{s.label}</dt>
