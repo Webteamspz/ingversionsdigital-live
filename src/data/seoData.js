@@ -84,6 +84,14 @@ const caseStudyJsonLd = ({ title, description, path }) => ({
   publisher: ORG,
 });
 
+// The CRO page has a version for each target country. These tags tell Google which one to show where.
+const CRO_PAGES = [
+  { lang: "en-US", path: "/shopify-cro-agency" },
+  { lang: "en-GB", path: "/shopify-cro-agency-uk" },
+  { lang: "en-IN", path: "/shopify-cro-agency-india" },
+  { lang: "x-default", path: "/shopify-cro-agency" },
+];
+
 const servicePageSeo = Object.fromEntries(
   Object.entries(servicePages).map(([slug, page]) => [
     slug,
@@ -93,6 +101,7 @@ const servicePageSeo = Object.fromEntries(
       keywords: page.seoKeywords,
       path: `/${slug}`,
       breadcrumb: [home, { name: page.title, path: `/${slug}` }],
+      alternates: CRO_PAGES.some((p) => p.path === `/${slug}`) ? CRO_PAGES : undefined,
       jsonLd: [serviceJsonLd(slug, page), faqJsonLd(page.faq)],
     },
   ]),

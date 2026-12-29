@@ -44,7 +44,7 @@ try {
     const body = (await render(props.path || "/404"))
       .replace(/<title>[\s\S]*?<\/title>/g, "")
       .replace(/<meta [^>]*\/>/g, "")
-      .replace(/<link rel="(canonical|preload)"[^>]*\/>/g, "")
+      .replace(/<link rel="(canonical|alternate|preload)"[^>]*\/>/g, "")
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
 
     await writeFile(
