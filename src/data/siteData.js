@@ -326,7 +326,7 @@ export default {
         href: "/ab-testing",
         linkLabel: "Learn More",
         eyebrow: "Experimentation",
-        desc: "Data-driven experiments to boost conversions and optimize user journeys on your website.",
+        desc: "We find where shoppers drop off, design and build a fix, and test it against your current page. Only winners stay.",
         icon: "ab-testing",
         visual: { a: "Control", b: "Variant", winner: "Winner" },
       },
@@ -335,7 +335,7 @@ export default {
         href: "/shopify-development",
         linkLabel: "Learn More",
         eyebrow: "Shopify & Shopify Plus",
-        desc: "Custom Shopify template and theme design and development tailored for performance and scalability.",
+        desc: "Custom themes, sections and features built natively in Shopify, so your store loads fast and your team can edit it.",
         icon: "shopify",
         visual: { button: "Add to cart" },
       },
@@ -344,7 +344,7 @@ export default {
         href: "/quality-assurance",
         linkLabel: "Learn More",
         eyebrow: "Ship With Confidence",
-        desc: "End-to-end quality assurance to ensure flawless functionality, usability, and bug-free experiences.",
+        desc: "We check your pages, devices and checkout before launch, log what is broken and retest every fix.",
         icon: "qa",
         visual: { checks: ["Desktop", "Mobile", "Safari", "Checkout"] },
       },
@@ -353,7 +353,7 @@ export default {
         href: "/landing-page-personalization",
         linkLabel: "Learn More",
         eyebrow: "Personalization",
-        desc: "Deliver tailored experiences that adapt to user behaviour, boosting engagement and conversions.",
+        desc: "Landing pages that match the ad or audience a visitor came from, tested against your default page.",
         icon: "landing-page",
         visual: {
           segments: [
@@ -1309,6 +1309,7 @@ export default {
       },
       {
         id: "seo-3x-daily-traffic",
+        hideOnHome: true,
         client: "Ingversions Digital",
         title: "3x More Daily Traffic in 4 Days After SEO Fixes",
         tags: ["SEO", "Early results"],
@@ -1373,7 +1374,7 @@ export default {
         ],
         cta: {
           heading: "Want Results Like This?",
-          text: "Ingversions Digital helps Shopify and e-commerce brands grow with CRO, A/B testing and SEO.",
+          text: "Ingversions Digital helps Shopify and ecommerce brands grow with CRO, A/B testing and SEO.",
           buttonText: "Book a free 30-minute call",
           buttonLink: "https://calendly.com/ingversionsdigital/30min",
         },
@@ -1409,8 +1410,8 @@ export default {
   },
   review: {
     eyebrow: "Client reviews",
-    heading: "What store owners say after working with us",
-    sub: "Founders and product teams on what changed once we started testing their stores.",
+    heading: "What clients say after working with us",
+    sub: "Founders, directors and product leads on what changed once the work started.",
     channel: "#client-wins",
     members: "6 clients",
     cta: { label: "Get my free test build", href: "https://calendly.com/ingversionsdigital/30min" },
@@ -1467,7 +1468,13 @@ export default {
       href: "/privacy-policy",
     },
     form: {
-      title: "Ready To Scale Your Conversions ?",
+      title: "Tell us about your store.",
+      text: "Send us your store link and what you want to improve, and we will reply by email. If you would rather talk, book a free 30-minute call.",
+      emailCta: "Send us an email",
+      callCta: {
+        label: "Book a free call",
+        href: "https://calendly.com/ingversionsdigital/30min",
+      },
       country: { flag: "🇮🇳", dial: "+91" },
       fields: [
         {
@@ -1523,36 +1530,44 @@ export default {
     heading: "Frequently Asked Questions",
     list: [
       {
-        q: "What is Conversion Rate Optimization?",
-        a: "Conversion Rate Optimization (CRO) is the process of refining a website to better convert visitors into customers or subscribers. Essentially, it involves boosting the percentage of visitors who complete a specific action—whether that's making a purchase, signing up for a newsletter, or downloading a file. By carefully analyzing user behavior and employing techniques such as A/B testing, design adjustments, and improved navigation, businesses can create a more engaging and effective online experience.",
+        q: "What is conversion rate optimization (CRO)?",
+        a: "CRO means getting more sales from the visitors you already have. We look at your data to see where shoppers leave, change that part of the page, and run an A/B test. The change stays only if more visitors buy.",
       },
       {
-        q: "How can a CRO agency help your business?",
-        a: "We identify and prioritize high-impact opportunities, run experiments, and ship iterative improvements that lift revenue and lead quality.",
+        q: "How much does it cost to work with you?",
+        a: "Monthly CRO plans start at $999. That includes 4 A/B tests, up to 15 hours of Shopify development and full QA. There is no long contract, and you can cancel with 30 days' notice.",
       },
       {
-        q: "Where is Ingversions Digital based?",
-        a: "We are a CRO, A/B testing and Shopify development agency in Surat, Gujarat, India. Our office is at 2599, Shiv Krupa Association, Kansad, Sachin, Surat 394230. We work with brands in Surat, across India and worldwide, and Surat businesses can meet us in person.",
+        q: "Is the first test build really free?",
+        a: "Yes. Book a free 30-minute call and tell us about your store. We design, build and QA one test at no cost, so you can judge the work before you pay for anything.",
       },
       {
-        q: "What services do you offer as a CRO agency?",
-        a: "A/B testing, UX research, analytics, Shopify/WordPress development, QA, personalization, and performance fixes.",
+        q: "How much traffic do I need for A/B testing?",
+        a: "About 30,000 sessions a month for reliable results. With less traffic, start with an audit or development work. Our free A/B test calculator shows how long a test would take on your store.",
       },
       {
-        q: "How long does it take to see results from CRO efforts?",
-        a: "Usually 2–4 weeks for directional signal (depending on traffic) and 6–8 weeks for stronger confidence.",
+        q: "How long does it take to see results?",
+        a: "Usually 2 to 4 weeks for a first signal and 6 to 8 weeks for stronger confidence, depending on your traffic. We suggest planning for 3 months.",
       },
       {
-        q: "Do I need to redesign my entire website for CRO?",
-        a: "Not necessarily. We start with targeted improvements and experiments before considering a full redesign.",
+        q: "Where are you based, and which countries do you work with?",
+        a: "Our team and office are in Surat, India: 2599, Shiv Krupa Association, Kansad, Sachin, Surat 394230. We work with ecommerce brands in the US, the UK and India. Calls are online, and you get a recorded Loom walkthrough of every test idea before we build it. Surat businesses can also meet us in person.",
       },
       {
-        q: "Will CRO impact my website's SEO?",
-        a: "We follow technical best practices; CRO and SEO often complement each other when implemented correctly.",
+        q: "What services do you offer?",
+        a: "Shopify CRO and A/B testing, Shopify and Shopify Plus development, quality assurance, landing page personalization and WordPress development.",
       },
       {
-        q: "Can you integrate CRO with my existing marketing strategies?",
-        a: "Yes. We integrate with your existing analytics, ad platforms, and CRM to track end-to-end outcomes.",
+        q: "Do I need to redesign my website first?",
+        a: "No. We start with small changes on the pages where you lose the most shoppers, and look at a full redesign only after that.",
+      },
+      {
+        q: "Will A/B testing hurt my SEO?",
+        a: "Not when it is set up properly. Google allows A/B testing as long as you don't show its crawler different content on purpose and you end each test once you have a result.",
+      },
+      {
+        q: "Can you work with the tools I already use?",
+        a: "Yes. We build tests in VWO, Optimizely, Convert, AB Tasty, Intelligems, Shoplift and more, and check your GA4 tracking before we start.",
       },
     ],
   },
@@ -1764,7 +1779,7 @@ export default {
   footer: {
     logo: "/assets/logos/main-logo.png",
     company: "Ingversions Digital",
-    bio: "Ingversions is a digital agency focused on CRO-driven websites. We help e-commerce brands scale conversions with data-backed design and development.",
+    bio: "Ingversions Digital is a Shopify CRO, A/B testing and development agency. We test changes on your store and keep the ones that sell more.",
     contactTitle: "Get in touch",
     linkGroups: [
       {

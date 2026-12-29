@@ -90,7 +90,7 @@ const StudyRow = ({ study, color }) => {
 
 const CaseStudies = ({ only }) => {
   const { heading, sub, highlights } = siteData.caseStudies;
-  const list = siteData.caseStudies.list.filter((s) => !only || s.id === only);
+  const list = siteData.caseStudies.list.filter((s) => (only ? s.id === only : !s.hideOnHome));
   const dialogRef = useRef(null);
   const [zoomed, setZoomed] = useState(null);
 
