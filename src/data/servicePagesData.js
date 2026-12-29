@@ -1508,7 +1508,7 @@ export default {
     ],
   },
   "convert-com-shopify-ab-testing-agency": {
-    eyebrow: "For Convert.com users",
+    eyebrow: "Convert.com Partner",
     title: "Convert.com Shopify A/B Testing Agency",
     keywords: [
       "Convert.com",
