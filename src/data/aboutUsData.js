@@ -3,10 +3,11 @@ export const heroData = {
   title: "A Shopify CRO agency that tests before it builds,",
   highlight: "so your store only ships what works.",
   subtitle:
-    "We are a Shopify CRO and A/B testing team helping ecommerce brands turn traffic into measurable revenue. From hypotheses to execution and post-test analysis, every experiment is designed to reduce guesswork and increase impact.",
+    "We find where shoppers leave your store, test a fix against the page you have now, and keep it only if more people buy. We work from Surat, India, with ecommerce brands in the US, the UK and India.",
   meta: [
     { label: "Founded", value: "2024" },
-    { label: "HQ", value: "Remote-first" },
+    { label: "Founders", value: "Harsh Jariwala and Rahul Patil" },
+    { label: "Office", value: "Surat, India" },
   ],
   primaryCta: {
     label: "Get my free test build",
@@ -19,89 +20,89 @@ export const heroData = {
 export const storyData = {
   eyebrow: "Why we started",
   title: "Our Story",
-  quote: "Beautiful design, expensive traffic, but no structured approach to experimentation.",
-  quoteNote: "The problem we kept seeing at fast-growing brands",
+  quote: "Good design, expensive traffic, and no way to tell whether a change helped.",
+  quoteNote: "The problem we kept seeing at growing brands",
   paragraphs: [
-    "Ingversions Digital was born out of a frustration we kept seeing across fast-growing brands: beautiful design, expensive traffic, but no structured approach to experimentation.",
-    "Teams were shipping redesigns based on gut-feel and HiPPO opinions. We set out to build a studio that sits at the intersection of UX, analytics, and engineering.",
-    "Every layout, flow, and variant we ship is grounded in research, behavioral insight, and a repeatable testing framework. Today, we partner with teams as their embedded CRO function – owning everything from opportunity mapping and test roadmaps to in-depth analysis and documentation.",
+    "We kept seeing the same thing at growing brands. The design was good and the traffic was expensive, but nobody could say whether the last change had helped sales or hurt them.",
+    "Teams launched redesigns because someone in the room liked them. We wanted to work the other way round: find out what stops shoppers from buying, change that, and measure it.",
+    "That is still how we work. Every test starts with a written hypothesis and ends with a report in plain language. If a change wins, we build it into your theme. If it loses, we tell you, and we use what we learned in the next test.",
   ],
   imageSrc: "/assets/about-story/mission.webp",
-  imageAlt: "Global experimentation partners",
+  imageAlt: "",
 };
 
 export const missionCards = [
   {
     title: "Our Mission",
-    text: "Turn every touchpoint into a measurable experiment, so brands can grow with confidence instead of guesswork.",
+    text: "Help ecommerce brands sell more by testing a change before they commit to it.",
   },
   {
     title: "Our Promise",
-    text: "No vanity case studies. No fluff decks. Only experiments that are technically sound, statistically valid, and commercially meaningful.",
+    text: "You see the real numbers, good or bad. Of the 106 A/B tests we ran for two Shopify brands, 17 won at 95% confidence or higher, and that is what our case studies say.",
   },
 ];
 
 export const expertiseIntro = {
   eyebrow: "How we work",
-  title: "Core Expertise",
-  sub: "A focused stack of capabilities designed to own experimentation from idea to implementation.",
+  title: "From first look to final result",
+  sub: "Four steps, and you can follow every one of them.",
 };
 
 export const expertiseCards = [
   {
     icon: "ai",
-    title: "Research & Insights",
-    text: "Quant + qual research, analytics deep dives, heatmaps, and user interviews to find real conversion leaks.",
+    title: "Research",
+    text: "We go through your analytics, heatmaps, session recordings and reviews to find where shoppers leave and why.",
   },
   {
     icon: "blockchain",
-    title: "Experiment Design",
-    text: "Hypothesis crafting, prioritization frameworks, and statistically sound test setups across tools like ABlyft.",
+    title: "Design",
+    text: "We rank the ideas by expected impact and effort, then design each version in Figma for mobile and desktop.",
   },
   {
     icon: "trading",
-    title: "Full-funnel Execution",
-    text: "Pixel-perfect implementation across Shopify, landing pages, and funnels, with robust QA.",
+    title: "Build and QA",
+    text: "We code the test in your testing tool and check it on real browsers and devices before launch.",
   },
   {
     icon: "analytics",
-    title: "Analysis & Learnings",
-    text: "Clear, stakeholder-ready reports with what worked, what didn’t, and how to feed learnings back into the roadmap.",
+    title: "Results",
+    text: "You get a clear report: what changed, what happened, how sure we are, and what to test next.",
   },
 ];
 
 export const valuesIntro = {
   eyebrow: "What we stand for",
-  title: "Our Value System",
-  sub: "The principles that guide every experiment, call, and recommendation.",
+  title: "What you can expect from us",
+  sub: "The same four things on every project.",
 };
 
 export const valueCards = [
   {
-    title: "Experiment First",
-    text: "We favor proving over assuming. Ideas are cheap, validated learnings are compounding assets.",
+    title: "Tests before opinions",
+    text: "We don't ask you to trust our taste. Your shoppers decide which version is better.",
     icon: "flask",
   },
   {
-    title: "Collaborative by Design",
-    text: "We work as an extension of your in-house team, not a siloed external agency.",
+    title: "Part of your team",
+    text: "We work in your tools, such as Slack, Jira and ClickUp, and record a Loom walkthrough of every test idea.",
     icon: "users",
   },
   {
-    title: "Clarity over Jargon",
-    text: "We keep your stakeholders aligned with simple language and sharp documentation.",
+    title: "Plain language",
+    text: "Our reports say what happened and what to do next, in words anyone on your team can use.",
     icon: "lightbulb",
   },
   {
-    title: "Integrity in Numbers",
-    text: "No cherry-picked screenshots. If a test loses, we document it and use it to inform the next move.",
+    title: "Free to leave",
+    text: "There is no long contract. You can cancel with 30 days' notice.",
     icon: "shield",
   },
 ];
 
 export const ctaData = {
-  title: "Ready to discuss your next experiment?",
-  text: "Share your current funnel, KPIs, and constraints. We’ll map a 90-day experimentation plan tailored to your brand.",
+  title: "Want to see what we would test on your store?",
+  text: "Book a free 30-minute call. We will find the first thing worth testing and build that test for free.",
   primaryLabel: "Schedule a call",
   primaryHref: "https://calendly.com/ingversionsdigital/30min",
   assure: ["Free 30-minute call", "First test build free", "No long contract"],
