@@ -5,6 +5,10 @@ export const servicePageCopy = {
   assure: ["Free 30-minute call", "First test build free", "No long contract"],
   includedEyebrow: "What you get",
   topicsLabel: "Also covers",
+  fitEyebrow: "Is this for you?",
+  fitHeading: "Who this works for",
+  fitYes: "A good fit",
+  fitNo: "Not yet",
   pricingEyebrow: "Pricing",
   seeAllPricing: "See full pricing",
   exploreEyebrow: "Keep exploring",
@@ -557,6 +561,19 @@ export default {
     seoDescription:
       "Shopify CRO agency for DTC brands. We research, design, build and QA your A/B tests. 52 tests run for Rapid Radios. Your first test build is free.",
     showResults: true,
+    fit: {
+      yes: [
+        "Your store is on Shopify or Shopify Plus.",
+        "You get about 30,000 sessions a month or more.",
+        "You pay for traffic and want more sales from it.",
+        "You want proof before a change goes live for everyone.",
+      ],
+      no: [
+        "You have fewer sessions. Start with an audit or development work instead.",
+        "You want a full redesign without testing it.",
+        "You need a promise that every test wins. Nobody can honestly give that.",
+      ],
+    },
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "CRO plans with clear prices",
@@ -771,6 +788,19 @@ export default {
     seoDescription:
       "CRO agency in India for D2C brands on Shopify. Research, A/B tests, clean builds and full QA from our team in Surat. First test build is free.",
     showResults: true,
+    fit: {
+      yes: [
+        "Your store is on Shopify or Shopify Plus.",
+        "You get about 30,000 sessions a month or more.",
+        "You pay for traffic and want more sales from it.",
+        "You want proof before a change goes live for everyone.",
+      ],
+      no: [
+        "You have fewer sessions. Start with an audit or development work instead.",
+        "You want a full redesign without testing it.",
+        "You need a promise that every test wins. Nobody can honestly give that.",
+      ],
+    },
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "CRO plans with clear prices",
@@ -881,6 +911,19 @@ export default {
     seoDescription:
       "Conversion rate optimisation for UK Shopify brands: research, A/B tests, clean builds and full QA. 106 tests run for two brands. First test build is free.",
     showResults: true,
+    fit: {
+      yes: [
+        "Your store is on Shopify or Shopify Plus.",
+        "You get about 30,000 sessions a month or more.",
+        "You pay for traffic and want more sales from it.",
+        "You want proof before a change goes live for everyone.",
+      ],
+      no: [
+        "You have fewer sessions. Start with an audit or development work instead.",
+        "You want a full redesign without testing it.",
+        "You need a promise that every test wins. Nobody can honestly give that.",
+      ],
+    },
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "CRO plans with clear prices",
@@ -993,6 +1036,19 @@ export default {
     seoDescription:
       "Shopify A/B testing agency. We plan, design, build and QA 4 to 8 tests a month in your testing tool. See real results. First test build is free.",
     showResults: true,
+    fit: {
+      yes: [
+        "Your store is on Shopify or Shopify Plus.",
+        "You get about 30,000 sessions a month or more.",
+        "You pay for traffic and want more sales from it.",
+        "You want proof before a change goes live for everyone.",
+      ],
+      no: [
+        "You have fewer sessions. Start with an audit or development work instead.",
+        "You want a full redesign without testing it.",
+        "You need a promise that every test wins. Nobody can honestly give that.",
+      ],
+    },
     flow: "ab-testing",
     pricing: "plans",
     pricingHeading: "A/B testing plans",

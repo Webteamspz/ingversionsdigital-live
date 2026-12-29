@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Minus } from "lucide-react";
 import Layout from "../../layouts/Layout";
 import SEO from "../../components/SEO/SEO";
 import ProcessFlow from "../../components/ProcessFlow/ProcessFlow";
@@ -169,6 +169,45 @@ const ServicePage = ({ slug }) => {
           {page.showResults && <CaseResults ctaLoc={`${page.title} Results`} />}
 
           <ProcessFlow tabIds={[page.flow]} />
+
+          {page.fit && (
+            <section className={styles.fit} aria-labelledby="fit-heading">
+              <div className="container">
+                <div className={styles.head}>
+                  <span className={styles.eyebrow}>{copy.fitEyebrow}</span>
+                  <h2 id="fit-heading" className={styles.h2}>
+                    {copy.fitHeading}
+                  </h2>
+                </div>
+                <div className={styles.exploreGrid}>
+                  {[
+                    [
+                      copy.fitYes,
+                      page.fit.yes,
+                      <Check key="yes" size={18} strokeWidth={3} aria-hidden="true" />,
+                    ],
+                    [
+                      copy.fitNo,
+                      page.fit.no,
+                      <Minus key="no" size={18} strokeWidth={3} aria-hidden="true" />,
+                    ],
+                  ].map(([heading, items, icon]) => (
+                    <div key={heading} className={styles.linkCard}>
+                      <h3>{heading}</h3>
+                      <ul>
+                        {items.map((item) => (
+                          <li key={item} className={styles.fitItem}>
+                            {icon}
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
 
           {plans.length > 0 && (
             <section className={styles.pricing} aria-labelledby="service-pricing">
