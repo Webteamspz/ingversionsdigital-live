@@ -700,9 +700,9 @@ export default {
     },
     metrics: [
       { value: "+58.62%", label: "Add-to-cart lift" },
-      { value: "3.2x", label: "Daily users after SEO fixes" },
+      { value: "106", label: "A/B tests run for two Shopify brands" },
       { value: "43,933", label: "Visitors in one test" },
-      { value: "100%", label: "Confidence on the winner" },
+      { value: "17", label: "Clear winners at 95%+ confidence" },
     ],
   },
   caseStudies: {
@@ -1333,10 +1333,9 @@ export default {
           stats: [
             { label: "Users", before: "~4/day", after: "13/day", lift: "3.2x" },
             { label: "Events (engagement)", before: "~53/day", after: "189/day", lift: "3.6x" },
-            { label: "Key events (conversions)", before: "~7/day", after: "22/day", lift: "3.4x" },
           ],
           totals:
-            "Totals: 45 users, 581 events and 73 key events in the 11 days before, compared with 52 users, 756 events and 90 key events in the 4 days after.",
+            "Totals: 45 users and 581 events in the 11 days before, compared with 52 users and 756 events in the 4 days after.",
           screenshots: [
             {
               src: "/assets/case-studies/seo-ga4-before.webp",
