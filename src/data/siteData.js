@@ -108,7 +108,7 @@ export default {
               label: "Black Friday QA Testing",
               href: "/shopify-bfcm-load-and-qa-testing-service",
               short: "Black Friday QA",
-              desc: "Load and checkout testing before BFCM",
+              desc: "Checkout, discount and speed checks before BFCM",
             },
           ],
         },

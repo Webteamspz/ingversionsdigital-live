@@ -1,5 +1,7 @@
 const CALENDLY = "https://calendly.com/ingversionsdigital/30min";
 
+const projectAssure = ["Free 30-minute call", "Price agreed before we start", "No long contract"];
+
 export const servicePageCopy = {
   secondaryCta: { label: "See pricing", href: "/pricing" },
   assure: ["Free 30-minute call", "First test build free", "No long contract"],
@@ -32,7 +34,7 @@ export default {
       "Data-backed decisions",
     ],
     intro:
-      "Stop guessing what your visitors want. We research, design, build and run structured A/B tests on your Shopify store, then scale the winners so every change is backed by data.",
+      "Stop guessing what your visitors want. We research, design, build and run structured A/B tests on your Shopify store, then build the winners into your theme.",
     seoKeywords: [
       "A/B testing services",
       "Shopify A/B testing",
@@ -54,13 +56,13 @@ export default {
     pricing: "plans",
     pricingHeading: "Simple monthly plans",
     pricingSub:
-      "Pick the testing velocity that fits your growth stage. Every plan includes strategy, test builds and reporting.",
+      "Choose by how many tests you want to run each month. Every plan includes strategy, test builds, full QA and reporting.",
     cta: { label: "Book A Call", href: CALENDLY },
     includedHeading: "What's included",
     included: [
       {
         title: "Research & hypotheses",
-        desc: "We study your data and user behaviour to find what's holding conversions back, then turn it into testable ideas.",
+        desc: "We study your data and how shoppers use the store to find what's holding conversions back, then turn it into testable ideas.",
       },
       {
         title: "Designed variants",
@@ -68,7 +70,7 @@ export default {
       },
       {
         title: "Clean test builds",
-        desc: "Variants are coded properly, version-controlled and set up in your testing tool.",
+        desc: "Variants are coded, reviewed, kept in Git and set up in your testing tool.",
       },
       {
         title: "QA before launch",
@@ -162,6 +164,7 @@ export default {
       "Shopify and Shopify Plus development agency in Surat, India: custom themes, sections and features built for speed, conversions and easy editing.",
     flow: "shopify",
     pricing: "engagement",
+    assure: projectAssure,
     pricingHeading: "Pricing that fits the project",
     pricingSub:
       "Every project is quoted to its scope. Choose the engagement that suits how you like to work.",
@@ -182,11 +185,11 @@ export default {
       },
       {
         title: "Speed & performance",
-        desc: "Lean code and optimised assets so pages load fast on every device.",
+        desc: "Lean code and optimized images so pages load fast on every device.",
       },
       {
         title: "Shopify Plus",
-        desc: "Support for Plus stores, from checkout customisation to multi-store setups.",
+        desc: "Support for Plus stores, from checkout customization to multi-store setups.",
       },
       {
         title: "Handover & support",
@@ -262,6 +265,14 @@ export default {
         q: "Do you work with Shopify Plus?",
         a: "Yes, we build for both standard Shopify and Shopify Plus stores.",
       },
+      {
+        q: "How much does Shopify development cost?",
+        a: "Small jobs fit a block of hours: 20 hours is $600 and 50 hours is $1,400, valid for 90 days. Fixed-price Shopify projects, such as theme builds, migrations and speed fixes, start at $1,500. We agree the price before we start.",
+      },
+      {
+        q: "Do you work with stores in the US and the UK?",
+        a: "Yes. We take on ecommerce brands in the US, the UK and India. Our team is based in Surat, India, and calls are online.",
+      },
     ],
   },
   "quality-assurance": {
@@ -295,6 +306,7 @@ export default {
       "Shopify and website QA testing from Surat, India: cross-device testing, clear bug reports and verified fixes before launch, for brands worldwide.",
     flow: "qa",
     pricing: "engagement",
+    assure: projectAssure,
     pricingHeading: "Pricing that fits the project",
     pricingSub:
       "Every project is quoted to its scope. Choose the engagement that suits how you like to work.",
@@ -374,6 +386,10 @@ export default {
         q: "Do you QA A/B tests?",
         a: "Yes, every test we run is QA'd before launch, and we can QA tests built by others too.",
       },
+      {
+        q: "How much does QA cost?",
+        a: "For Shopify stores, a block of 20 hours is $600 and 50 hours is $1,400, valid for 90 days. For one release or launch we can quote a fixed price. QA is already included in every A/B testing plan.",
+      },
     ],
   },
   "wordpress-development": {
@@ -401,6 +417,8 @@ export default {
       "Custom WordPress development: fast, secure themes and Gutenberg blocks your team can edit easily, built for SEO and Core Web Vitals, with full QA before launch.",
     flow: "wordpress",
     pricing: "engagement",
+    assure: projectAssure,
+    hidePrices: true,
     pricingHeading: "Pricing that fits the project",
     pricingSub:
       "Every project is quoted to its scope. Choose the engagement that suits how you like to work.",
@@ -448,6 +466,10 @@ export default {
         q: "Do you offer support after launch?",
         a: "Yes, we can handle updates, fixes and new features after go-live.",
       },
+      {
+        q: "How much does a WordPress site cost?",
+        a: "Every project is quoted to its scope, and we agree the price before we start. Show us your site on a free 30-minute call and we'll tell you what it takes.",
+      },
     ],
   },
   "landing-page-personalization": {
@@ -491,7 +513,7 @@ export default {
       },
       {
         title: "Page design",
-        desc: "Landing pages designed for mobile first and built to convert.",
+        desc: "Landing pages designed for phones first, with one clear action to take.",
       },
       {
         title: "Dynamic content",
@@ -499,7 +521,7 @@ export default {
       },
       {
         title: "Testing",
-        desc: "Personalized pages tested against the default to prove the lift.",
+        desc: "Personalized pages tested against your default page to see which one sells more.",
       },
       { title: "Ongoing optimization", desc: "We keep refining pages as results come in." },
     ],
@@ -522,7 +544,7 @@ export default {
     faq: [
       {
         q: "What is landing page personalization?",
-        a: "Landing page personalization changes what a visitor sees based on who they are or where they came from, such as matching the headline and offer to the ad they clicked. Visitors see a page that speaks to their reason for arriving, which usually lifts conversion rate. Each change is A/B tested to confirm it helps.",
+        a: "Landing page personalization changes what a visitor sees based on who they are or where they came from, such as matching the headline and offer to the ad they clicked. Visitors see a page that matches their reason for arriving. That often helps sales, but not every time, so we A/B test each change to find out.",
       },
       {
         q: "What can be personalized?",
@@ -599,7 +621,7 @@ export default {
         desc: "Analytics, heatmaps, session recordings and reviews to find where shoppers drop off and why.",
       },
       {
-        title: "Prioritised test roadmap",
+        title: "Prioritized test roadmap",
         desc: "Ideas ranked by expected impact and effort, so the biggest wins get tested first.",
       },
       {
@@ -778,7 +800,7 @@ export default {
       },
       {
         q: "How much does Shopify development cost?",
-        a: "Every project is quoted to its scope. See the engagement options on this page or our pricing page, or book a free 30-minute call for a quote.",
+        a: "Small jobs fit a block of hours: 20 hours is $600 and 50 hours is $1,400, valid for 90 days. Fixed-price Shopify projects, such as theme builds, migrations and speed fixes, start at $1,500. We agree the price before we start.",
       },
     ],
   },
@@ -1270,7 +1292,7 @@ export default {
     keywords: [
       "Shopify Plus",
       "Theme development",
-      "Checkout customisation",
+      "Checkout customization",
       "Regression testing",
       "Release QA",
       "Multi-store",
@@ -1286,16 +1308,17 @@ export default {
     ],
     seoTitle: "Shopify Plus Development & QA | Ingversions Digital",
     seoDescription:
-      "Shopify Plus development and quality assurance: native theme builds, checkout customisation and regression testing before every release.",
+      "Shopify Plus development and quality assurance: native theme builds, checkout customization and regression testing before every release.",
     flow: "qa",
     pricing: "engagement",
+    assure: projectAssure,
     pricingHeading: "Pricing that fits the work",
     pricingSub: "Ongoing retainer, a block of hours, or a fixed-price project.",
     cta: { label: "Book A Call", href: CALENDLY },
     includedHeading: "What's included",
     included: [
       { title: "Plus theme builds", desc: "Native Shopify themes and sections, no page builders." },
-      { title: "Checkout customisation", desc: "Plus checkout changes built and tested properly." },
+      { title: "Checkout customization", desc: "Plus checkout changes built and tested properly." },
       {
         title: "Multi-store support",
         desc: "Changes rolled out consistently across stores and regions.",
@@ -1327,6 +1350,10 @@ export default {
       {
         q: "Do you write automated tests?",
         a: "Where it pays off, yes, alongside manual checks of the key flows.",
+      },
+      {
+        q: "How much does Shopify Plus work cost?",
+        a: "Small jobs fit a block of hours: 20 hours is $600 and 50 hours is $1,400, valid for 90 days. Fixed-price Shopify projects, such as theme builds, migrations and speed fixes, start at $1,500. We agree the price before we start.",
       },
     ],
   },
@@ -1481,7 +1508,7 @@ export default {
     ],
   },
   "convert-com-shopify-ab-testing-agency": {
-    eyebrow: "Convert.com Partner",
+    eyebrow: "For Convert.com users",
     title: "Convert.com Shopify A/B Testing Agency",
     keywords: [
       "Convert.com",
@@ -1576,6 +1603,7 @@ export default {
       "Pre-BFCM QA for Shopify stores: checkout, discount and promo testing, regression checks and page speed checks before Black Friday traffic arrives.",
     flow: "qa",
     pricing: "engagement",
+    assure: projectAssure,
     pricingHeading: "Pricing for BFCM prep",
     pricingSub: "A fixed-scope project or a block of hours, booked ahead of your sale.",
     cta: { label: "Book Your BFCM QA", href: CALENDLY },
@@ -1623,6 +1651,10 @@ export default {
       {
         q: "Do you test apps?",
         a: "We test how your apps behave in the flows that matter: product page, cart and checkout.",
+      },
+      {
+        q: "How much does BFCM QA cost?",
+        a: "You can use a block of hours, 20 hours for $600 or 50 hours for $1,400, or ask for a fixed price. Tell us about your sale on a free 30-minute call and we'll quote it.",
       },
     ],
   },
@@ -1717,11 +1749,11 @@ export default {
           href: "/blog/ai-reporting-workflow-claude-mcp-guide",
         },
         {
-          label: "Prompting Claude for e-commerce tasks",
+          label: "Prompting Claude for ecommerce tasks",
           href: "/blog/prompting-claude-ecommerce-playbook",
         },
         {
-          label: "Claude vs ChatGPT for e-commerce",
+          label: "Claude vs ChatGPT for ecommerce",
           href: "/blog/claude-vs-chatgpt-for-ecommerce",
         },
         {
@@ -1737,7 +1769,7 @@ export default {
           href: "/blog/automating-customer-support-with-claude",
         },
         {
-          label: "AI agents in e-commerce: what merchants need to know",
+          label: "AI agents in ecommerce: what merchants need to know",
           href: "/blog/ai-agents-in-ecommerce-2026",
         },
       ],
@@ -1780,7 +1812,7 @@ export default {
       },
       {
         q: "Can an automated accessibility checker find every issue?",
-        a: "No. Automated tools reliably find problems like missing alt text, low colour contrast and unlabelled form fields, but they can’t judge whether alt text actually describes the image or whether a link makes sense out of context. ADA Lens shows those as Needs review, never counts them in the score, and with your AI key it judges them and writes the fix.",
+        a: "No. Automated tools reliably find problems like missing alt text, low color contrast and unlabeled form fields, but they can’t judge whether alt text actually describes the image or whether a link makes sense out of context. ADA Lens shows those as Needs review, never counts them in the score, and with your AI key it judges them and writes the fix.",
       },
       {
         q: "Does ADA Lens send my website data anywhere?",
@@ -1838,7 +1870,7 @@ export default {
       },
       {
         q: "Is an automated audit enough?",
-        a: "It's a fast way to find common conversion blockers on any page. It can't see your analytics, funnel or customer behaviour, so pair it with your own data before you decide what to test.",
+        a: "It's a fast way to find common conversion blockers on any page. It can't see your analytics, funnel or customer behavior, so pair it with your own data before you decide what to test.",
       },
     ],
     related: {
