@@ -1796,6 +1796,7 @@ export default {
     legal: [
       { name: "Privacy Policy", href: "/privacy-policy" },
       { name: "Terms of Service", href: "/terms-of-service" },
+      { name: "ADA Lens Privacy", href: "/ada-compliance/privacy" },
       { name: "Cookie Settings", action: "cookie-settings" },
     ],
     address: "2599, Shiv Krupa Association, Kansad, Sachin, Surat 394230 India",
