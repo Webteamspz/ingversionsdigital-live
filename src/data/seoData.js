@@ -17,7 +17,7 @@ const faqJsonLd = (list) => ({
 });
 
 const ORG = { "@id": "https://ingversionsdigital.com/#organization" };
-const AREA_SERVED = ["Surat", "Gujarat", "India", "Worldwide"];
+const AREA_SERVED = ["India", "United States", "United Kingdom", "Surat", "Gujarat", "Worldwide"];
 
 // Local business details for Surat searches. Production keeps its own index.html, so this lives
 // here and reaches every environment through the prerendered home page.

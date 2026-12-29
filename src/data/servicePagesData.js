@@ -539,9 +539,11 @@ export default {
       "Checkout optimization",
     ],
     intro:
-      "You're paying for traffic that doesn't convert. We're a Shopify CRO agency that finds why, tests the fix, and ships the winners into your theme, so your existing ad spend brings in more revenue.",
+      "You're paying for traffic that doesn't convert. We're a Shopify CRO (conversion rate optimization) agency that finds why, tests the fix, and ships the winners into your theme, so your existing ad spend brings in more revenue.",
     seoKeywords: [
       "Shopify CRO agency",
+      "conversion rate optimization agency",
+      "conversion rate optimization services",
       "Shopify conversion rate optimization",
       "ecommerce CRO agency",
       "Shopify Plus CRO",
@@ -549,7 +551,6 @@ export default {
       "CRO agency in Surat",
       "CRO agency Gujarat",
       "CRO agency India",
-      "conversion rate optimization agency",
       "best Shopify CRO agency",
     ],
     seoTitle: "Shopify CRO Agency for DTC Brands | Ingversions",
@@ -589,15 +590,35 @@ export default {
         desc: "Winning variations built permanently into your Shopify theme so the lift sticks.",
       },
     ],
+    related: {
+      heading: "Proof and next steps",
+      links: [
+        {
+          label: "Rapid Radios case study: 52 A/B tests",
+          href: "/case-studies/rapid-radios-shopify-cro-case-study",
+        },
+        {
+          label: "Ruff Greens case study: 54 A/B tests",
+          href: "/case-studies/ruff-greens-shopify-cro-case-study",
+        },
+        { label: "CRO agency for UK brands", href: "/shopify-cro-agency-uk" },
+        { label: "CRO agency in India", href: "/shopify-cro-agency-india" },
+        { label: "Free A/B test calculator", href: "/ab-test-calculator" },
+      ],
+    },
     faqHeading: "Shopify CRO FAQs",
     faq: [
+      {
+        q: "What is Shopify CRO?",
+        a: "Shopify CRO (conversion rate optimization) means getting more of the people who already visit your store to buy. You find where shoppers drop off, test a change against the current page, and keep it only if it wins.",
+      },
       {
         q: "What does a Shopify CRO agency actually do?",
         a: "We find where your store loses buyers, test fixes with A/B tests, and keep the changes that measurably lift conversions and revenue.",
       },
       {
         q: "How much traffic do I need?",
-        a: "Enough for tests to reach a reliable answer in a few weeks. Use our free A/B test calculator to check, or we'll check it on a call.",
+        a: "About 30,000 sessions a month for reliable A/B test results. Below that, start with an audit or development work. Our free A/B test calculator shows how long a test would take on your store.",
       },
       {
         q: "Do you work with Shopify Plus?",
@@ -606,6 +627,26 @@ export default {
       {
         q: "Is the first test really free?",
         a: "Yes. We design, build and QA your first test at no cost, so you can judge our work before you pay.",
+      },
+      {
+        q: "How much does a Shopify CRO agency cost?",
+        a: "Our plans start at $999 a month. That includes 4 A/B tests, up to 15 hours of Shopify development and full QA. Bigger plans run 6 or 8 tests a month. Your first test build is free.",
+      },
+      {
+        q: "What results have you had?",
+        a: "On Rapid Radios we ran 52 A/B tests, and 11 won at 95% confidence or higher. The strongest one raised mobile conversion rate from 0.93% to 1.31%. On Ruff Greens we ran 54 tests, and the best one raised desktop conversion rate from 6.21% to 7.45%. Both case studies show the designs and the test reports.",
+      },
+      {
+        q: "How long does CRO take to show results?",
+        a: "Usually 2 to 4 weeks for a first signal and 6 to 8 weeks for stronger confidence, depending on your traffic. We suggest planning for 3 months.",
+      },
+      {
+        q: "Do I have to sign a long contract?",
+        a: "No. There is no long contract. You can cancel with 30 days' notice.",
+      },
+      {
+        q: "Do you work with stores in the US and the UK?",
+        a: "Yes. We take on ecommerce brands in the US, the UK and India. Our team is based in Surat, India. Calls are online, and you get a recorded Loom walkthrough of every test idea before we build it.",
       },
     ],
   },
@@ -715,7 +756,7 @@ export default {
       "Full QA",
     ],
     intro:
-      "Indian D2C brands spend more every year on Meta and Google ads, but most of that traffic leaves without buying. We are a Shopify CRO agency in India that finds where shoppers drop off, tests the fix and builds the winners into your theme.",
+      "Indian D2C brands spend more every year on Meta and Google ads, but most of that traffic leaves without buying. We are a conversion rate optimization (CRO) agency in India that finds where shoppers drop off, tests the fix and builds the winners into your theme.",
     seoKeywords: [
       "Shopify CRO agency India",
       "CRO agency India",
@@ -723,6 +764,7 @@ export default {
       "ecommerce CRO agency India",
       "A/B testing agency India",
       "D2C CRO agency",
+      "conversion rate optimization services India",
       "Shopify conversion rate optimization India",
     ],
     seoTitle: "CRO Agency in India for D2C Shopify Brands | Ingversions",
@@ -789,11 +831,132 @@ export default {
       },
       {
         q: "How much traffic does my store need for A/B testing?",
-        a: "Enough for tests to reach a reliable answer in a few weeks. Check with our free A/B test calculator, or we will check it with you on a call.",
+        a: "About 30,000 sessions a month for reliable A/B test results. Below that, start with an audit or development work. Our free A/B test calculator shows how long a test would take on your store.",
       },
       {
         q: "Do you work with Shopify Plus stores?",
         a: "Yes, we work with both Shopify and Shopify Plus stores.",
+      },
+      {
+        q: "Is the first test really free?",
+        a: "Yes. We design, build and QA your first test at no cost, so you can judge our work before you pay.",
+      },
+      {
+        q: "How much does a CRO agency cost in India?",
+        a: "Our plans start at $999 a month. That includes 4 A/B tests, up to 15 hours of Shopify development and full QA. Bigger plans run 6 or 8 tests a month. Your first test build is free.",
+      },
+      {
+        q: "What results have you had?",
+        a: "On Rapid Radios we ran 52 A/B tests, and 11 won at 95% confidence or higher. The strongest one raised mobile conversion rate from 0.93% to 1.31%. On Ruff Greens we ran 54 tests, and the best one raised desktop conversion rate from 6.21% to 7.45%. Both case studies show the designs and the test reports.",
+      },
+      {
+        q: "How long does CRO take to show results?",
+        a: "Usually 2 to 4 weeks for a first signal and 6 to 8 weeks for stronger confidence, depending on your traffic. We suggest planning for 3 months.",
+      },
+    ],
+  },
+  "shopify-cro-agency-uk": {
+    eyebrow: "CRO for UK Brands",
+    title: "Shopify CRO Agency for UK Brands",
+    h1: "Conversion Rate Optimisation for UK Shopify Brands",
+    keywords: [
+      "Conversion rate optimisation",
+      "A/B testing",
+      "UK Shopify stores",
+      "Shopify Plus",
+      "Product page testing",
+      "Full QA",
+    ],
+    intro:
+      "We are a conversion rate optimisation (CRO) agency for UK Shopify brands. We find where your shoppers drop off, test a fix against your current page, and build the winners into your theme.",
+    seoKeywords: [
+      "conversion rate optimisation agency",
+      "Shopify CRO agency UK",
+      "Shopify conversion rate optimisation",
+      "ecommerce conversion rate optimisation",
+      "CRO agency UK",
+      "A/B testing agency UK",
+    ],
+    seoTitle: "Conversion Rate Optimisation Agency for UK Shopify Stores",
+    seoDescription:
+      "Conversion rate optimisation for UK Shopify brands: research, A/B tests, clean builds and full QA. 106 tests run for two brands. First test build is free.",
+    showResults: true,
+    flow: "ab-testing",
+    pricing: "plans",
+    pricingHeading: "CRO plans with clear prices",
+    pricingSub:
+      "Prices are in US dollars. Pick the testing speed that fits your traffic. Every plan includes full QA on every test.",
+    cta: { label: "Claim Your Free Test Build", href: CALENDLY },
+    includedHeading: "What we do for UK stores",
+    included: [
+      {
+        title: "Conversion research",
+        desc: "Analytics, heatmaps, session recordings and reviews to find where shoppers drop off and why.",
+      },
+      {
+        title: "Delivery and total cost",
+        desc: "UK rules ban adding unavoidable fees late in checkout. We check that delivery and other costs are clear early, and test how you show them.",
+      },
+      {
+        title: "Tests that respect cookie choices",
+        desc: "We set up tests to work with your cookie banner, so your consent settings are followed.",
+      },
+      {
+        title: "Figma variant designs",
+        desc: "Every variation designed for mobile and desktop before any code is written.",
+      },
+      {
+        title: "Clean builds and full QA",
+        desc: "Variants coded in your testing tool and checked across devices and browsers before launch.",
+      },
+      {
+        title: "Winners shipped",
+        desc: "Winning variations built permanently into your Shopify theme so the lift stays.",
+      },
+    ],
+    related: {
+      heading: "Proof and next steps",
+      links: [
+        {
+          label: "Rapid Radios case study: 52 A/B tests",
+          href: "/case-studies/rapid-radios-shopify-cro-case-study",
+        },
+        {
+          label: "Ruff Greens case study: 54 A/B tests",
+          href: "/case-studies/ruff-greens-shopify-cro-case-study",
+        },
+        { label: "Free A/B test calculator", href: "/ab-test-calculator" },
+        {
+          label: "White-label testing for agencies",
+          href: "/white-label-ab-testing-development-for-agencies",
+        },
+      ],
+    },
+    faqHeading: "Conversion Rate Optimisation FAQs for UK Stores",
+    faq: [
+      {
+        q: "What does a conversion rate optimisation agency do?",
+        a: "It helps more of your current visitors buy. We find where your store loses shoppers, test a change against the current page with an A/B test, and keep only the changes that raise sales.",
+      },
+      {
+        q: "Are you based in the UK?",
+        a: "No. Our team is in Surat, India, and we work with brands online. You can book calls in the UK morning and early afternoon, and you get a recorded Loom walkthrough of every test idea.",
+      },
+      {
+        q: "How much does conversion rate optimisation cost?",
+        a: "Our plans start at $999 a month. That includes 4 A/B tests, up to 15 hours of Shopify development and full QA. Bigger plans run 6 or 8 tests a month. Your first test build is free. Prices are in US dollars.",
+      },
+      {
+        q: "How much traffic do I need?",
+        a: "About 30,000 sessions a month for reliable A/B test results. Below that, start with an audit or development work. Our free A/B test calculator shows how long a test would take on your store.",
+      },
+      {
+        q: "What results have you had?",
+        a: "On Rapid Radios we ran 52 A/B tests, and 11 won at 95% confidence or higher. The strongest one raised mobile conversion rate from 0.93% to 1.31%. On Ruff Greens we ran 54 tests, and the best one raised desktop conversion rate from 6.21% to 7.45%. Both case studies show the designs and the test reports.",
+      },
+      {
+        q: "How long does it take to see results?",
+        a: "Usually 2 to 4 weeks for a first signal and 6 to 8 weeks for stronger confidence, depending on your traffic. We suggest planning for 3 months.",
       },
       {
         q: "Is the first test really free?",
@@ -876,6 +1039,22 @@ export default {
       {
         q: "Will tests slow down my store?",
         a: "Variants are built lean and checked before launch to avoid flicker and slow pages.",
+      },
+      {
+        q: "How much do Shopify A/B testing services cost?",
+        a: "Our plans start at $999 a month. That includes 4 A/B tests, up to 15 hours of Shopify development and full QA. Bigger plans run 6 or 8 tests a month. Your first test build is free.",
+      },
+      {
+        q: "How much traffic do I need for A/B testing?",
+        a: "About 30,000 sessions a month for reliable A/B test results. Below that, start with an audit or development work. Our free A/B test calculator shows how long a test would take on your store.",
+      },
+      {
+        q: "What results have you had?",
+        a: "On Rapid Radios we ran 52 A/B tests, and 11 won at 95% confidence or higher. The strongest one raised mobile conversion rate from 0.93% to 1.31%. On Ruff Greens we ran 54 tests, and the best one raised desktop conversion rate from 6.21% to 7.45%. Both case studies show the designs and the test reports.",
+      },
+      {
+        q: "What happens when a test wins or loses?",
+        a: "If it wins, we can build it into your theme so the gain stays. If it loses, we write down what we learned and use it for the next test.",
       },
     ],
   },
@@ -1011,6 +1190,18 @@ export default {
       {
         q: "Do you design variants too?",
         a: "We build from your designs, or design variants in Figma when you need us to.",
+      },
+      {
+        q: "How fast do you deliver?",
+        a: "Single tests take 3 to 5 days. On a monthly pod, we start new tests within 48 hours.",
+      },
+      {
+        q: "Which testing tools can you build in?",
+        a: "VWO, Optimizely, Convert, AB Tasty, Intelligems, Shoplift and more.",
+      },
+      {
+        q: "What test work have you done?",
+        a: "We have run 106 A/B tests for two Shopify brands, Rapid Radios and Ruff Greens, and 17 won at 95% confidence or higher. The case studies show the designs and the Convert reports.",
       },
     ],
   },
