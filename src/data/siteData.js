@@ -673,7 +673,7 @@ export default {
   caseStudiesPage: {
     tag: "Case Studies",
     title: "Shopify CRO case studies: real tests, real lifts.",
-    sub: "What was holding each store back, what we built to fix it, and what GA4 said after launch. No mockups, no made-up results.",
+    sub: "What was holding each store back, what we built to fix it, and the numbers before and after, taken from the test and analytics reports.",
     primaryCta: {
       label: "Get my free test build",
       href: "https://calendly.com/ingversionsdigital/30min",
@@ -1365,7 +1365,7 @@ export default {
             heading: "Early Days",
             icon: "timing",
             paragraphs: [
-              "These are early results from a short 4-day window, and Oct 14 was a strong spike day. We're tracking the full 30 days and will update this case study with the longer-term numbers.",
+              "These are results from a short 4-day window, and Oct 14 was an unusually strong day. Read them as an early sign, not as a long-term result.",
             ],
           },
         ],
